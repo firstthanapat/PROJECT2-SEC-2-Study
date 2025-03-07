@@ -39,3 +39,36 @@
 - 📝 ดูประวัติการโพสต์
 - ➕ ปุ่ม Follow / Unfollow
 - 🚨 ระบบรีพอร์ตโปรไฟล์ (Report Profile) หากมีการละเมิดกฎ
+
+## 📂 Project Structure
+
+```
+/src
+├── /assets                
+│   └── /images                   
+├── /components            
+│   ├── Header.vue         # คอมโพเนนต์ Header ของโปรเจกต์
+│   ├── Footer.vue         # คอมโพเนนต์ Footer
+│   ├── Profile.vue        # หน้าโปรไฟล์ 
+│   ├── PostList.vue       # รายการโพสต์ 
+│   ├── PostItem.vue       # รายการโพสต์ 
+│   ├── PostForm.vue       # ฟอร์มสร้างโพสต์
+│   ├── CommentSection.vue # ระบบคอมเมนต์ 
+│   ├── EditPost.vue       # หน้าแก้ไขโพสต์ 
+│   ├── Search.vue         # ระบบค้นหาโพสต์และผู้ใช้
+│   └── ReportProfile.vue  # หน้ารีพอร์ตโปรไฟล์
+├── /views                 
+│   ├── Home.vue           # หน้า Home 
+│   ├── Login.vue          # หน้า Login
+│   ├── SignUp.vue         # หน้า SignUp
+│   ├── MyProfile.vue      # หน้าโปรไฟล์ของตัวเอง
+│   └── OtherProfile.vue   # หน้าโปรไฟล์ของผู้ใช้อื่น
+├── /router                
+│   └── index.js           # config การใช้ Vue Router
+├── /store                 
+│   └── index.js           # LocalStorage
+├── /utils                 
+│   └── localStorage.js    # ฟังก์ชันจัดการข้อมูลใน LocalStorage
+└── App.vue                
+└── main.js                
+```            
