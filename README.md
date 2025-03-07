@@ -10,6 +10,47 @@
 | 66130500098    | Thanawat Cauynukul          | Kan             |
 | 66130500103    | Thanapat Khumpiboon         | firstthanapat   |
 
+## ภาพรวมการแบ่งงาน
+- 074 -  SignIn (save to store), SignUp, MyProfile (editable eg. firstname, lastname)
+- 078 - Viewing Other Profiles, Search feature (by content post, user name), filter post(by last updated, new post)
+- 090 - like/dislike comment reply-comment report
+- 098 - post editpost savepost save-Draft Post-Analytics
+- 103 - Notification user like comment or follow  , setting , follow unfollower button
+
+## การทำงานใน week7
+- 074
+- 078
+- 090
+- 098
+- 103 create component for my scope of work
+
+## การทำงานใน week8
+- 074
+- 078
+- 090
+- 098
+- 103
+
+## การทำงานใน week9
+- 074
+- 078
+- 090
+- 098
+- 103
+
+## การทำงานใน week10
+- 074
+- 078
+- 090
+- 098
+- 103
+
+
+## รายละเอียด Project
+
+## Study Blog
+แอพพลิเคชั่นของเราเป็นแพลตฟอร์มโซเชียลที่ให้ผู้ใช้ สมัครสมาชิก, สร้างโพสต์, แก้ไขโปรไฟล์, กดไลก์, คอมเมนต์ และติดตามผู้ใช้คนอื่นได้ 
+
 ## 🚀 Features
 
 ### 🏠 ระบบผู้ใช้ (User System)
@@ -56,7 +97,10 @@
 │   ├── CommentSection.vue # ระบบคอมเมนต์ 
 │   ├── EditPost.vue       # หน้าแก้ไขโพสต์ 
 │   ├── Search.vue         # ระบบค้นหาโพสต์และผู้ใช้
-│   └── ReportProfile.vue  # หน้ารีพอร์ตโปรไฟล์
+│   ├── ReportProfile.vue  # หน้ารีพอร์ตโปรไฟล์
+│   ├── Notification.vue   # ระบบแจ้งเตือน
+│   ├── FollowButton.vue   # ปุ่มติดตาม/เลิกติดตามผู้ใช้
+│   └── Setting.vue        # หน้าตั้งค่าของผู้ใช้
 ├── /views                 
 │   ├── Home.vue           # หน้า Home 
 │   ├── Login.vue          # หน้า Login
@@ -70,5 +114,6 @@
 ├── /utils                 
 │   └── localStorage.js    # ฟังก์ชันจัดการข้อมูลใน LocalStorage
 └── App.vue                
-└── main.js                
+└── main.js    
+              
 ```            
