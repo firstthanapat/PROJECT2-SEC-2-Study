@@ -18,7 +18,7 @@
 - 103 - Notification user like comment or follow  , setting , follow unfollower button
 
 ## การทำงานใน week7
-- 074
+- 074 add simple sign-up page
 - 078
 - 090 create comment component and add comment ui
 - 098
