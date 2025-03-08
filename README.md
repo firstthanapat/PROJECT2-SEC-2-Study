@@ -13,14 +13,14 @@
 ## ภาพรวมการแบ่งงาน
 - 074 -  SignIn (save to store), SignUp, MyProfile (editable eg. firstname, lastname)
 - 078 - Viewing Other Profiles, Search feature (by content post, user name), filter post(by last updated, new post)
-- 090 - like/dislike comment reply-comment report
+- 090 - like/dislike-comment ,reply-comment ,report-comment
 - 098 - post editpost savepost save-Draft Post-Analytics
 - 103 - Notification user like comment or follow  , setting , follow unfollower button
 
 ## การทำงานใน week7
 - 074
 - 078
-- 090
+- 090 create comment component and add comment ui
 - 098
 - 103 create component for my scope of work
 
@@ -116,4 +116,7 @@
 └── App.vue                
 └── main.js    
               
-```            
+```        
+## Inspiration
+
+[CTRL G](https://ctrlg.gg/)      
