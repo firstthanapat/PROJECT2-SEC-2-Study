@@ -21,7 +21,7 @@
 - 074 add simple sign-up page
 - 078
 - 090 create comment component and add comment ui
-- 098
+- 098 Create component posts and plan your work
 - 103 create component for my scope of work
 
 ## การทำงานใน week8
