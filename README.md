@@ -10,41 +10,6 @@
 | 66130500098    | Thanawat Cauynukul          | Kan             |
 | 66130500103    | Thanapat Khumpiboon         | firstthanapat   |
 
-## ภาพรวมการแบ่งงาน
-- 074 -  SignIn (save to store), SignUp, MyProfile (editable eg. firstname, lastname)
-- 078 - Viewing Other Profiles, Search feature (by content post, user name), filter post(by last updated, new post)
-- 090 - like/dislike-comment ,reply-comment ,report-comment
-- 098 - post editpost savepost save-Draft Post-Analytics
-- 103 - Notification user like comment or follow  , setting , follow unfollower button
-
-## การทำงานใน week7
-- 074 add simple sign-up page
-- 078 add simple NavBar, simple Search Box component and simple OtherProfile view page
-- 090 create comment component and add comment ui
-- 098 Create component posts and plan your work
-- 103 create component for my scope of work
-
-## การทำงานใน week8
-- 074
-- 078
-- 090
-- 098
-- 103
-
-## การทำงานใน week9
-- 074
-- 078
-- 090
-- 098
-- 103
-
-## การทำงานใน week10
-- 074
-- 078
-- 090
-- 098
-- 103
-
 
 ## รายละเอียด Project
 
@@ -80,6 +45,22 @@
 - 📝 ดูประวัติการโพสต์
 - ➕ ปุ่ม Follow / Unfollow
 - 🚨 ระบบรีพอร์ตโปรไฟล์ (Report Profile) หากมีการละเมิดกฎ
+
+## ภาพรวมการแบ่งงาน
+- 074 -  SignIn (save to store), SignUp, MyProfile (editable eg. firstname, lastname)
+- 078 - Viewing Other Profiles, Search feature (by content post, user name), filter post(by last updated, new post)
+- 090 - like/dislike-comment ,reply-comment ,report-comment
+- 098 - post editpost savepost save-Draft Post-Analytics
+- 103 - Notification user like comment or follow  , setting , follow unfollower button
+
+## ตารางงาน
+| รหัสนักศึกษา| week 2                  | week 3      | week 4      | week 5      |
+| ----------|-------------------------|-------------|-------------|-------------|
+| **074**   | - Add simple sign-up page |         |         |         |
+| **078**   | - Add simple NavBar, simple SearchBox component <br>- Add simple OtherProfile view page |       |       |         |
+| **090**   | - Create comment component and add comment ui |        | |          |         |
+| **098**   | - Create component posts and plan your work |         | |         |         |
+| **103**   | - Create component for my scope of work |         |         |         |
 
 ## 📂 Project Structure
 
@@ -119,4 +100,4 @@
 ```        
 ## Inspiration
 
-[CTRL G](https://ctrlg.gg/)      
+[CTRL G](https://ctrlg.gg/)    
