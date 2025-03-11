@@ -19,7 +19,7 @@
 
 ## การทำงานใน week7
 - 074 add simple sign-up page
-- 078
+- 078 add simple NavBar, simple Search Box component and simple OtherProfile view page
 - 090 create comment component and add comment ui
 - 098 Create component posts and plan your work
 - 103 create component for my scope of work
