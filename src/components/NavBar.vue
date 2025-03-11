@@ -1,5 +1,5 @@
 <script setup>
-import SearchBar from './SearchBar.vue';
+import SearchBox from './SearchBox.vue';
 
 // test data
 const users = [
@@ -20,7 +20,7 @@ const users = [
 
     <!-- Search Box -->
     <div class="flex-1 mx-4 max-w-lg">
-      <SearchBar :users="users" />
+      <SearchBox :users="users" />
     </div>
 
     <!-- ปุ่มอื่นๆ -->
