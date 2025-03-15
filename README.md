@@ -59,7 +59,7 @@
 | **074**   | - Add simple sign-up page |         |         |         |
 | **078**   | - Add simple NavBar, simple SearchBox component <br>- Add simple OtherProfile view page |       |       |         |
 | **090**   | - Create comment component and add comment ui |        | |          |         |
-| **098**   | - Create component posts and plan your work |         | |         |         |
+| **098**   | - Create component posts and plan your work |  - Add Page PostList and PostForm      | |         |         |
 | **103**   | - Create component for my scope of work |         |         |         |
 
 ## 📂 Project Structure
