@@ -46,6 +46,15 @@
 - ➕ ปุ่ม Follow / Unfollow
 - 🚨 ระบบรีพอร์ตโปรไฟล์ (Report Profile) หากมีการละเมิดกฎ
 
+### 🔔 ระบบแจ้งเตือน
+- ผู้ใช้จะได้รับการแจ้งเตือนเมื่อมีการติดตาม, ไลค์, คอมเมนต์ หรือการกล่าวถึงในโพสต์
+### 🔒 โปรไฟล์สาธารณะ/ส่วนตัว
+- สามารถตั้งค่า Profile เป็นสาธารณะหรือส่วนตัวได้
+- โปรไฟล์สาธารณะ: ทุกคนสามารถดูโพสต์และข้อมูลโปรไฟล์ได้
+- โปรไฟล์ส่วนตัว: เฉพาะผู้ติดตามที่ได้รับการอนุมัติเท่านั้นที่สามารถดูโพสต์และข้อมูลอื่นๆ ได้
+### 🌙 โหมดมืด (Dark Mode)
+- User สามารถเปลี่ยนธีมเป็นโหมดมืดหรือโหมดสว่างได้
+
 ## ภาพรวมการแบ่งงาน
 - 074 -  SignIn (save to store), SignUp, MyProfile (editable eg. firstname, lastname)
 - 078 - Viewing Other Profiles, Search feature (by content post, user name), filter post(by last updated, new post)
@@ -60,7 +69,7 @@
 | **078**   | - Add simple NavBar, simple SearchBox component <br>- Add simple OtherProfile view page |       |       |         |
 | **090**   | - Create comment component and add comment ui |        | |          |         |
 | **098**   | - Create component posts and plan your work |  - Add Page PostList and PostForm      | |         |         |
-| **103**   | - Create component for my scope of work |         |         |         |
+| **103**   | - Create component for my scope of work | -add overview messages that display in notification section,follow button section, and the settings section        |         |         |
 
 ## 📂 Project Structure
 
