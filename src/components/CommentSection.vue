@@ -1,19 +1,55 @@
 <script setup>
-  import { ref } from 'vue';
+import { ref } from 'vue';
+import { PhChat } from "@phosphor-icons/vue"
+import CommentModal from './CommentModal.vue'
+import CommentItem from './CommentItem.vue'
+
+const showCommentModal = ref(false)
+const newComment = ref('')
+const comments = ref([]);
+const openModal = () => {
+  showCommentModal.value = true
+}
+
+const closeModal = () => {
+  showCommentModal.value = false
+};
+
+const addComment = () => {
+  if (newComment.value.trim()) {
+    comments.value.push({
+      text: newComment.value,
+      likes: 0,
+      dislikes: 0,
+    });
+    newComment.value = '';
+    closeModal();
+  }
+};
+
 </script>
  
 <template>
 <div class="max-w-3xl mx-auto p-6">
-      <h2 class="text-2xl font-bold mb-4">Comments</h2>
-      <textarea 
-        class="textarea textarea-bordered w-full mb-4" 
-        placeholder="comment here..."
-      ></textarea>
-      <button 
-        class="btn btn-primary w-full"
-      >
-        Post
-      </button>
+  <button @click="openModal" class="cursor-pointer ">
+      <PhChat  size="20px"/>
+    </button>
+    <CommentModal
+  v-if="showCommentModal"
+  :newComment="newComment"
+  @update:newComment="newComment = $event"
+  @submit="addComment"
+  @close="closeModal"
+/>
+<CommentItem
+      v-for="(comment, index) in comments"
+      :key="index"
+      :comment="comment"
+      @like="likeComment(index)"
+      @dislike="dislikeComment(index)"
+      @reply="replyToComment(index)"
+      @report="reportComment(index)"
+    />
 </div>
 </template>
  
