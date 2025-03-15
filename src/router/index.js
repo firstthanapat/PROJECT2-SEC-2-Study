@@ -1,6 +1,8 @@
 import { createRouter, createWebHistory } from 'vue-router'
 import HomeView from '../views/HomeView.vue';
 import SignUp from '../views/SignUp.vue';
+import PostList from '@/components/PostList.vue';
+import PostForm from '@/components/PostForm.vue';
 
 const router = createRouter({
   history: createWebHistory(import.meta.env.BASE_URL),
@@ -15,6 +17,14 @@ const router = createRouter({
       name: 'signup',
       component: SignUp,
     },
+
+    // test
+    {
+      path: '/post',
+      name: 'postlist',
+      component: PostList,
+    },
+
   ],
 })
 

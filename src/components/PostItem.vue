@@ -1,0 +1,113 @@
+<script setup>
+import { ref } from "vue";
+
+import {
+  PhHeart,
+  PhChat,
+  PhUserCircle,
+  PhDotsThreeVertical,
+  PhWarning,
+  PhBookmarkSimple,
+} from "@phosphor-icons/vue";
+
+const swithdot = ref(false);
+console.log(swithdot.value);
+
+const props = defineProps({
+  post: {
+    type: Object,
+    required: true,
+  },
+});
+
+console.log(props);
+
+
+const emit = defineEmits(["updateLikes"]);
+
+// ฟังก์ชันในการกดไลค์
+function toggleLike() {
+  const newIsLiked = !props.post.isLiked;
+  const newLikes = newIsLiked ? props.post.likes + 1 : props.post.likes - 1;
+
+  // ส่งข้อมูลกลับไปที่ PostList เพื่ออัพเดต likes
+  emit("updateLikes", props.post.index, newLikes, newIsLiked);
+}
+
+const formatTime = (timestamp) => {
+  const timestampInMilliseconds = typeof timestamp === 'string' ? Date.parse(timestamp) : timestamp;
+  const diff = Date.now() - timestampInMilliseconds;
+  const minutes = Math.floor(diff / (1000 * 60));
+  const hours = Math.floor(minutes / 60);
+  return hours > 0 ? `${hours}hr ago` : `${minutes}min ago`;
+};
+
+const ShowPageDot = () => {
+  swithdot.value = !swithdot.value;
+  console.log(swithdot.value);
+};
+</script>
+
+<template>
+  <div class="flex flex-col">
+    <div class="flex ">
+      <div class="mr-3">
+        <PhUserCircle :size="40" weight="bold" />
+      </div>
+      <div class="w-150">
+        <div class="flex flex-row justify-between w-full">
+          <div class="flex items-center mb-3">
+            <h2 class="font-bold mr-2">{{ post.name }}</h2>
+            <p class="text-gray-400">
+              {{ formatTime(post.timestamp) }}
+            </p>
+          </div>
+          <div class="p-auto relative" @click="ShowPageDot">
+            <PhDotsThreeVertical
+              :size="20"
+              weight="bold"
+              class="cursor-pointer"
+            />
+            <ul
+              v-if="swithdot"
+              class="absolute right-0 botton-0 mt-2 menu menu-xs bg-base-200 rounded-box w-40 shadow-lg"
+            >
+              <li>
+                <a class="text-sm flex justify-between"
+                  ><p>Save</p>
+                  <PhBookmarkSimple :size="20" weight="bold"
+                /></a>
+              </li>
+              <li class="text-red-600 mt-2">
+                <a class="flex justify-between"
+                  ><p class="text-sm">Report</p>
+                  <PhWarning :size="20" weight="bold"
+                /></a>
+              </li>
+            </ul>
+          </div>
+        </div>
+        <p class="max-w-120 whitespace-pre-wrap">
+          {{ post.content }}
+        </p>
+        <div class="pt-5 flex flex-row items-center space-x-3">
+          <div class="flex flex-row items-center w-15" @click="toggleLike">
+            <PhHeart
+              :size="28"
+              color="#b42b5d"
+              weight="fill"
+              v-if="post.isLiked"
+              class="text-red-500 cursor-pointer"
+            />
+            <PhHeart :size="28" weight="bold" v-else class="cursor-pointer" />
+            <p class="ml-2">{{ post.likes }}</p>
+          </div>
+          <div class="flex flex-row items-center flex-shrink-0">
+            <PhChat :size="28" weight="bold" class="cursor-pointer" />
+            <p class="ml-2">1</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</template>
