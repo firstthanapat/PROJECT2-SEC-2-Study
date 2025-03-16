@@ -2,12 +2,13 @@
 <script setup>
 import { RouterView } from 'vue-router'
 import NavBar from './components/NavBar.vue'
+import Search from './views/Search.vue';
 </script>
 
 <template>
   <div>
     <NavBar />
-    <RouterView />
+    <Search />
   </div>
 </template>
 
