@@ -17,12 +17,6 @@ const users = [
     <div class="flex items-center gap-2 text-xl font-bold text-primary">
       <span class="text-2xl">🚀</span> MyApp
     </div>
-
-    <!-- Search Box -->
-    <div class="flex-1 mx-4 max-w-lg">
-      <SearchBox :users="users" />
-    </div>
-
     <!-- ปุ่มอื่นๆ -->
     <div class="flex items-center gap-4">
       <button class="btn btn-outline btn-primary">เข้าสู่ระบบ</button>
