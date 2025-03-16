@@ -8,34 +8,10 @@ const props = defineProps({
 const emit = defineEmits(["update:filteredUsers", "search"]);
 
 const searchQuery = ref("");
-const userSuggestions = ref([]);
-const isSearchOpen = ref(true);
-const isLoading = ref(false);
-
-const searchUsers = () => {
-  isLoading.value = true;
-  setTimeout(() => {
-    userSuggestions.value = searchQuery.value.trim()
-      ? props.users.filter((user) =>
-          user.name.toLowerCase().includes(searchQuery.value.toLowerCase())
-        )
-      : [];
-    emit("update:filteredUsers", userSuggestions.value);
-    isLoading.value = false;
-  }, 300);
-};
 
 watch(searchQuery, (newValue) => {
-  emit('search', newValue);
+  emit("search", newValue);
 });
-
-const toggleSearch = () => {
-  if (!isSearchOpen.value) {
-    searchQuery.value = "";
-    userSuggestions.value = [];
-    emit("update:filteredUsers", props.users);
-  }
-};
 </script>
 
 <template>
