@@ -20,7 +20,7 @@ const router = createRouter({
 
     // test
     {
-      path: '/post',
+      path: '/posts',
       name: 'postlist',
       component: PostList,
     },

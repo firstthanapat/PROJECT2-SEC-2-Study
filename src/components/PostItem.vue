@@ -20,7 +20,8 @@ const props = defineProps({
   },
 });
 
-console.log(props);
+console.log(props.post);
+
 
 
 const emit = defineEmits(["updateLikes"]);
@@ -39,7 +40,15 @@ const formatTime = (timestamp) => {
   const diff = Date.now() - timestampInMilliseconds;
   const minutes = Math.floor(diff / (1000 * 60));
   const hours = Math.floor(minutes / 60);
-  return hours > 0 ? `${hours}hr ago` : `${minutes}min ago`;
+  const days = Math.floor(hours / 24);
+
+  if (days > 0) {
+    return `${days}d ago`;
+  } else if (hours > 0) {
+    return `${hours}hr ago`;
+  } else {
+    return `${minutes}min ago`;
+  }
 };
 
 const ShowPageDot = () => {
@@ -87,9 +96,15 @@ const ShowPageDot = () => {
             </ul>
           </div>
         </div>
-        <p class="max-w-120 whitespace-pre-wrap">
-          {{ post.content }}
+        <p class="max-w-120 whitespace-pre-wrap" >
+          {{ post.content }} 
+          
         </p>
+        <div  class="flex flex-row w-20 ">
+          <div v-for="hashtag in post.hashtags " class="mr-2">
+          <p  class="font-bold flex">{{ hashtag }}</p>
+        </div>
+        </div>
         <div class="pt-5 flex flex-row items-center space-x-3">
           <div class="flex flex-row items-center w-15" @click="toggleLike">
             <PhHeart

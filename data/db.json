@@ -1,0 +1,59 @@
+{
+  "users": [
+    {
+      "id": "1",
+      "name": "John Doe",
+      "avatar": "https://example.com/avatar1.png"
+    },
+    {
+      "id": "2",
+      "name": "Jane Smith",
+      "avatar": "https://example.com/avatar2.png"
+    }
+  ],
+  "posts": [
+    {
+      "id": "1",
+      "userId": 1,
+      "content": "Hello World! This is my first post.",
+      "timestamp": "2024-06-19T12:00:00Z",
+      "likes": 10,
+      "isLiked": false,
+      "hashtags": [
+        "#technology",
+        "#coding"
+      ],
+      "comments": [
+        {
+          "id": 1,
+          "userId": 2,
+          "content": "Nice post!",
+          "timestamp": "2024-06-19T12:10:00Z"
+        }
+      ]
+    },
+    {
+      "id": "2",
+      "userId": 2,
+      "content": "Good morning everyone! Have a great day!",
+      "timestamp": "2024-06-19T08:30:00Z",
+      "likes": 5,
+      "isLiked": true,
+      "hashtags": [
+        "#life",
+        "#morning"
+      ],
+      "comments": []
+    }
+  ],
+  "hashtags": [
+    {
+      "id": "1",
+      "tag": "#technology"
+    },
+    {
+      "id": "2",
+      "tag": "#webdev"
+    }
+  ]
+}

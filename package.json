@@ -6,7 +6,10 @@
   "scripts": {
     "dev": "vite",
     "build": "vite build",
-    "preview": "vite preview"
+    "preview": "vite preview",
+    "serve": "vue-cli-service serve",
+    "json-server": "json-server --watch ./data/db.json --port 5000"
+
   },
   "dependencies": {
     "@phosphor-icons/vue": "^2.2.1",
