@@ -1,0 +1,1 @@
+export { default as AuthenDialog } from "./authen-dialog/AuthenDialog.vue";

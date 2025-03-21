@@ -1,16 +1,12 @@
 
 <script setup>
-import { RouterView } from 'vue-router'
-import NavBar from './components/NavBar.vue'
-import Search from './views/Search.vue';
-import PostList from './components/PostList.vue'
+import Layout from './Layout.vue';
+
 </script>
 
 <template>
   <div>
-    <NavBar />
-    <Search />
-    <PostList/>
+    <Layout />
   </div>
 </template>
 

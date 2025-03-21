@@ -12,8 +12,8 @@ const isPopupOpen = ref(false);
 
 onMounted(async () => {
   try {
-    posts.value = await getPost(`${import.meta.env.VITE_APP_URL}/posts`);
-    hashtag.value = await getPost(`${import.meta.env.VITE_APP_URL}/hashtags`);
+    posts.value = await getPost(`${import.meta.env.VITE_API_URL}/posts`);
+    hashtag.value = await getPost(`${import.meta.env.VITE_API_URL}/hashtags`);
   } catch (error) {
     console.log(error);
   }
@@ -27,7 +27,7 @@ function updateLikes(postIndex, newLikes, newIsLiked) {
 
 const addHashtag = async (newHashtag) => {
   try {
-      const addedHashtag = await addPost(`${import.meta.env.VITE_APP_URL}/hashtags`, newHashtag);
+      const addedHashtag = await addPost(`${import.meta.env.VITE_API_URL}/hashtags`, newHashtag);
 
       hashtag.value.push(addedHashtag);
 
@@ -39,7 +39,7 @@ const addHashtag = async (newHashtag) => {
 const addProduct = async (product) => {
   try {
     const addedItem = await addPost(
-      `${import.meta.env.VITE_APP_URL}/posts`,
+      `${import.meta.env.VITE_API_URL}/posts`,
       product
     );
     posts.value.push(addedItem);

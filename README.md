@@ -65,7 +65,7 @@
 ## ตารางงาน
 | รหัสนักศึกษา| week 2                  | week 3      | week 4      | week 5      |
 | ----------|-------------------------|-------------|-------------|-------------|
-| **074**   | - Add simple sign-up page |         |         |         |
+| **074**   | - Add simple sign-up page | - Add sign-in sign-out modal        |  - fetcher lib       |         |
 | **078**   | - Add simple NavBar, simple SearchBox component <br>- Add simple OtherProfile view page |   - Update Search page and SearchBox cpmponent<br> - Add UserSearchResult component   |       |         |
 | **090**   | - Create comment component and add comment ui | - Add simple comment form and commentlist        | |          |         |
 | **098**   | - Create component posts and plan your work |  - Add Page PostList and PostForm      | | - Add Hashtag toggleTag and jsonserver db.json Fetch
