@@ -26,6 +26,14 @@ const addComment = () => {
     closeModal();
   }
 };
+const likeComment = (index) => {
+  comments.value[index].likes++;
+};
+
+
+const dislikeComment = (index) => {
+  comments.value[index].dislikes++;
+};
 
 </script>
  
