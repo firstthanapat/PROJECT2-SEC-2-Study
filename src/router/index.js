@@ -4,6 +4,7 @@ import SignUp from '../views/SignUp.vue';
 import PostList from '@/components/PostList.vue';
 import PostForm from '@/components/PostForm.vue';
 import Search from '@/views/Search.vue';
+import Notification from '@/components/Notification.vue';
 
 const router = createRouter({
   history: createWebHistory(import.meta.env.BASE_URL),
@@ -29,6 +30,11 @@ const router = createRouter({
       path: '/search',
       name: 'search',
       component: Search,
+    },
+    {
+      path: '/activity',
+      name: 'activity',
+      component: Notification,
     }
 
   ],
