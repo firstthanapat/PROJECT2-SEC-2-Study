@@ -3,6 +3,7 @@ import HomeView from '../views/HomeView.vue';
 import SignUp from '../views/SignUp.vue';
 import PostList from '@/components/PostList.vue';
 import PostForm from '@/components/PostForm.vue';
+import Search from '@/views/Search.vue';
 
 const router = createRouter({
   history: createWebHistory(import.meta.env.BASE_URL),
@@ -24,6 +25,11 @@ const router = createRouter({
       name: 'postlist',
       component: PostList,
     },
+    {
+      path: '/search',
+      name: 'search',
+      component: Search,
+    }
 
   ],
 })
