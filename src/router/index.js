@@ -5,6 +5,7 @@ import PostList from '@/components/PostList.vue';
 import PostForm from '@/components/PostForm.vue';
 import Search from '@/views/Search.vue';
 import Notification from '@/components/Notification.vue';
+import Menu from'@/components/MainMenu.vue'
 
 const router = createRouter({
   history: createWebHistory(import.meta.env.BASE_URL),
@@ -35,6 +36,11 @@ const router = createRouter({
       path: '/activity',
       name: 'activity',
       component: Notification,
+    },
+    {
+      path: '/Menu',
+      name: 'Menu',
+      component: Menu,
     }
 
   ],
