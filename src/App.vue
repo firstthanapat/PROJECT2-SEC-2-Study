@@ -7,6 +7,7 @@ import Layout from './Layout.vue';
 <template>
   <div>
     <Layout />
+    
   </div>
 </template>
 
