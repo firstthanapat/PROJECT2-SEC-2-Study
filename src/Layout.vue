@@ -2,7 +2,7 @@
 import { RouterView } from 'vue-router';
 import NavBar from './components/NavBar.vue';
 import { AuthenDialog } from './components/dialogs';
-import Setting from './components/SettingView.vue'
+import StickyNavigationBar from './components/StickyNavigationBar.vue'
 
 </script>
 
@@ -11,6 +11,6 @@ import Setting from './components/SettingView.vue'
         <!-- <NavBar />
         <RouterView />
         <AuthenDialog /> -->
-        <Setting/>
+        <StickyNavigationBar/>
     </div>
 </template>
