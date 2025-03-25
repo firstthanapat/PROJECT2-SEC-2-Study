@@ -5,13 +5,13 @@ import PostList from '@/components/PostList.vue';
 import PostForm from '@/components/PostForm.vue';
 import Search from '@/views/Search.vue';
 import Notification from '@/components/Notification.vue';
-import Menu from'@/components/MainMenu.vue'
+
 
 const router = createRouter({
   history: createWebHistory(import.meta.env.BASE_URL),
   routes: [
     {
-      path: '/',
+      path: '/dfdsfdsf',
       name: 'home',
       component: HomeView,
     },
@@ -33,16 +33,10 @@ const router = createRouter({
       component: Search,
     },
     {
-      path: '/activity',
-      name: 'activity',
+      path: '/notification',
+      name: 'notification',
       component: Notification,
-    },
-    {
-      path: '/Menu',
-      name: 'Menu',
-      component: Menu,
-    }
-
+    }, 
   ],
 })
 

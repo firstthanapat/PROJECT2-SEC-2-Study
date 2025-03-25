@@ -9,7 +9,7 @@ import MainMenu from './MainMenu.vue'
   <!-- Sidebar -->
   <aside class="flex flex-col h-screen w-16 bg-white p-4 border-r relative">
     <!-- Study LOGO -->
-    <div>
+    <!-- <div>
       <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none"
         stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
         class="lucide lucide-graduation-cap text-black">
@@ -18,7 +18,7 @@ import MainMenu from './MainMenu.vue'
         <path d="M22 10v6" />
         <path d="M6 12.5V16a6 3 0 0 0 12 0v-3.5" />
       </svg>
-    </div>
+    </div> -->
 
     <!-- เครื่องมือหลัก -->
     <div class="flex flex-col items-center justify-center flex-grow space-y-6">
@@ -33,6 +33,7 @@ import MainMenu from './MainMenu.vue'
       </button>
 
       <!-- Search -->
+       
       <button class="text-gray-700 hover:text-blue-500">
         <svg xmlns="http://www.w3.org/2000/svg" class="w-6 h-6 mx-auto" fill="none" viewBox="0 0 24 24"
           stroke="currentColor">
@@ -50,6 +51,7 @@ import MainMenu from './MainMenu.vue'
       </button>
 
       <!--  Notifications -->
+      <router-link to ='notification'>
       <button class="text-gray-700 hover:text-blue-500">
         <svg xmlns="http://www.w3.org/2000/svg" class="w-6 h-6 mx-auto" fill="none" viewBox="0 0 24 24"
           stroke="currentColor">
@@ -57,6 +59,7 @@ import MainMenu from './MainMenu.vue'
             d="M4.318 6.318a4.5 4.5 0 016.364 0L12 7.636l1.318-1.318a4.5 4.5 0 116.364 6.364L12 21.682 4.318 12.682a4.5 4.5 0 010-6.364z" />
         </svg>
       </button>
+    </router-link>
 
       <!-- Profile -->
       <button class="text-gray-700 hover:text-blue-500">
