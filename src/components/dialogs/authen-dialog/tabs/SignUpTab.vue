@@ -1,6 +1,12 @@
 <script setup>
-import { Fetcher } from "@/libs";
-import { ref } from "vue";
+import { ref, defineProps } from "vue";
+
+const props = defineProps({
+  onSignUp: {
+    type: Function,
+    required: true,
+  },
+});
 
 const currentStep = ref(1);
 const data = ref({
@@ -21,19 +27,13 @@ const prevStep = () => {
   }
 };
 
-const signUp = async (e) => {
-  e.preventDefault();
-
-  await Fetcher.user.post(data.value);
-};
-
 </script>
 
 <template>
   <div class="flex items-center justify-center">
     <div class="card w-96 mx-auto">
       <div class="card-body">
-        <form>
+        <form @submit.prevent="props.onSignUp(data)">
           <ul class="steps w-full mb-6">
             <li class="step" :class="{ 'step-primary': currentStep >= 1 }">
               Personal Info
@@ -156,7 +156,7 @@ const signUp = async (e) => {
             </button>
           </div>
           <div v-else>
-            <button class="btn btn-primary w-full mt-6" type="submit" @click="signUp">
+            <button class="btn btn-primary w-full mt-6" type="submit">
               Sign Up
             </button>
             <button

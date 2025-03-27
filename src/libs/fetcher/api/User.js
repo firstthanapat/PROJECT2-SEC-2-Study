@@ -12,6 +12,10 @@ export default class UserAPI {
     return fetch(`${this.baseUrl}/users`);
   }
 
+  getByUsername(username) {
+    return fetch(`${this.baseUrl}/users?username=${username}`);
+  }
+
   post(user) {
     return fetch(`${this.baseUrl}/users`, {
       method: "POST",

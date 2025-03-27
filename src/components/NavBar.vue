@@ -1,16 +1,8 @@
 <script setup>
-import SearchBox from './SearchBox.vue';
-import { useAuthenDialogStore } from '../stores/authen-dialog';
-// test data
-const users = [
-  { id: 1, name: 'yuugq' },
-  { id: 2, name: 'yuuq123' },
-  { id: 3, name: 'yuuta' },
-  { id: 4, name: 'yulq' },
-  { id: 5, name: 'valorantplayer' }
-];
+import { useAuthenDialogStore, useAuthDataStore} from '@/stores';
 
 const authenDialogStore = useAuthenDialogStore();
+const authDataStore = useAuthDataStore();
 </script>
 
 <template>
@@ -20,9 +12,12 @@ const authenDialogStore = useAuthenDialogStore();
       <span class="text-2xl">🚀</span> MyApp
     </div>
     <!-- ปุ่มอื่นๆ -->
-    <div class="flex items-center gap-4">
+    <div v-if="!authDataStore.user" class="flex items-center gap-4">
       <button class="btn btn-outline btn-primary" @click="authenDialogStore.open('signIn')">เข้าสู่ระบบ</button>
       <button class="btn btn-primary" @click="authenDialogStore.open('signUp')">สมัครสมาชิก</button>
+    </div>
+    <div v-else class="flex items-center gap-4">
+      <button class="btn btn-outline btn-primary" @click="authDataStore.dropUser()">ออกจากระบบ</button>
     </div>
   </nav>
 </template>
