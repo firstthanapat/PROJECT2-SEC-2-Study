@@ -15,10 +15,10 @@ const notifications = ref([
 </script>
 
 <template>
-    <div class="text-black max-w-md mx-auto p-4 bg-white shadow-lg rounded-lg">
+    <div class=" max-w-md mx-auto p-4  shadow-lg rounded-lg">
       <h2 class="text-lg text-center font-semibold mb-4">Notification</h2>
       <ul>
-        <li v-for="(notification, index) in notifications" :key="index" class="flex items-center gap-3 p-3 border-b last:border-b-0 text-sm text-black">
+        <li v-for="(notification, index) in notifications" :key="index" class="flex items-center gap-3 p-3 border-b last:border-b-0 text-sm ">
           <div>
             <span v-if="notification.type === 'like'">
               <strong>{{ notification.user }}</strong> liked your post.

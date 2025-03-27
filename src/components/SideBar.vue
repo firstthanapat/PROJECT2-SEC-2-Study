@@ -3,11 +3,18 @@ import { ref } from 'vue'
 import MainMenu from './MainMenu.vue'
 
 
+const emit = defineEmits(['sendThemeEventToLayout'])
+
+const sendThemeFromSideBar = (Theme) => {
+  emit('sendThemeEventToLayout', Theme) 
+  console.log('sidebar success',Theme)// ส่ง event ไปยัง layout
+}
+
 </script>
 
 <template>
   <!-- Sidebar -->
-  <aside class="flex flex-col h-screen w-16 bg-white p-4 border-r relative">
+  <aside class="flex flex-col h-screen w-16  p-4 border-r relative">
     <!-- Study LOGO -->
     <!-- <div>
       <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none"
@@ -70,7 +77,7 @@ import MainMenu from './MainMenu.vue'
         </svg>
       </button>
     </div>
-    <MainMenu/>
+    <MainMenu @sendThemeEvent="sendThemeFromSideBar"/>
   </aside>
  
 </template>
