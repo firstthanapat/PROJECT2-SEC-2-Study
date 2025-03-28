@@ -5,10 +5,11 @@ import NavBar from './components/NavBar.vue';
 import { AuthenDialog } from './components/dialogs';
 import SideBar from './components/SideBar.vue';
 
-const baseTheme = ref('light')
+const baseTheme = ref(localStorage.getItem('theme') || 'light')
 
 const handleThemeChange = (Theme) => {
     baseTheme.value = Theme
+    localStorage.setItem('theme',Theme)
     console.log('Theme changed to:', Theme)
     console.log(baseTheme.value)
 }

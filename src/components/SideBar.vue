@@ -14,7 +14,7 @@ const sendThemeFromSideBar = (Theme) => {
 
 <template>
   <!-- Sidebar -->
-  <aside class="flex flex-col h-screen w-16  p-4 border-r relative">
+  <aside class="flex flex-col h-screen w-16  p-4 relative">
     <!-- Study LOGO -->
     <!-- <div>
       <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none"
@@ -28,9 +28,9 @@ const sendThemeFromSideBar = (Theme) => {
     </div> -->
 
     <!-- เครื่องมือหลัก -->
-    <div class="flex flex-col items-center justify-center flex-grow space-y-6">
+    <div class="flex flex-col items-center justify-center flex-grow space-y-6 ">
       <!-- Home -->
-      <button class="text-gray-700 hover:text-blue-500">
+      <button class="text-gray-700 p-2 rounded-md hover:bg-gray-300">
         <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="none" stroke="currentColor"
           stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-house">
           <path d="M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8" />
@@ -41,7 +41,7 @@ const sendThemeFromSideBar = (Theme) => {
 
       <!-- Search -->
        
-      <button class="text-gray-700 hover:text-blue-500">
+      <button class="text-gray-700 p-2 rounded-md hover:bg-gray-300">
         <svg xmlns="http://www.w3.org/2000/svg" class="w-6 h-6 mx-auto" fill="none" viewBox="0 0 24 24"
           stroke="currentColor">
           <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
@@ -50,7 +50,7 @@ const sendThemeFromSideBar = (Theme) => {
       </button>
 
       <!-- New Post -->
-      <button class="text-gray-700 hover:text-blue-500">
+      <button class="text-gray-700 p-2 rounded-md hover:bg-gray-300">
         <svg xmlns="http://www.w3.org/2000/svg" class="w-6 h-6 mx-auto" fill="none" viewBox="0 0 24 24"
           stroke="currentColor">
           <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4" />
@@ -59,7 +59,7 @@ const sendThemeFromSideBar = (Theme) => {
 
       <!--  Notifications -->
       <router-link to ='notification'>
-      <button class="text-gray-700 hover:text-blue-500">
+      <button class="text-gray-700 p-2 rounded-md hover:bg-gray-300">
         <svg xmlns="http://www.w3.org/2000/svg" class="w-6 h-6 mx-auto" fill="none" viewBox="0 0 24 24"
           stroke="currentColor">
           <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
@@ -69,7 +69,7 @@ const sendThemeFromSideBar = (Theme) => {
     </router-link>
 
       <!-- Profile -->
-      <button class="text-gray-700 hover:text-blue-500">
+      <button class="text-gray-700 p-2 rounded-md hover:bg-gray-300">
         <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="none" stroke="currentColor"
           stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-user-round">
           <circle cx="12" cy="8" r="5" />
