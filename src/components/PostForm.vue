@@ -1,85 +1,114 @@
 <script setup>
-import { ref, computed, defineEmits, watch } from "vue";
+import { ref, computed, defineProps, defineEmits, watch } from "vue";
 import { PhX, PhBookmarksSimple, PhUserCircle } from "@phosphor-icons/vue";
 
 const props = defineProps({
-  hashtag: {
-    type: Object,
-    required: true,
-  },
   activeProduct: {
     type: Object,
   },
+  allpost: {
+    type: Array,
+    default: () => [] 
+  }
 });
 
-const emit = defineEmits(["close", "post", "addNewProduct", "addNewHashtag"]);
+const emit = defineEmits(["close", "post", "addNewProduct", "addNewHashtag", "editPost"]);
+
 const selectedTags = ref([]);
-const searchTag = ref("#");
+const searchTag = ref("");
+const allPost = ref(props.allpost || []); 
+const postedit = ref(props.activeProduct || {}); 
+
 
 const newProduct = ref({
-  ...props.activeProduct,
+  id: '',
   content: "",
   timestamp: null,
   hashtags: [],
 });
 
-const closeForm = () => {
+const closeForm = () => { 
+  console.log("Closing form...", postedit.value, newProduct.value);
   emit("close");
 };
 
 const addPost = () => {
-  if (searchTag.value && searchTag.value !== "#" && !selectedTags.value.includes(searchTag.value)) {
-    const newHashtag = {
-      id: props.hashtag.length + 1,
-      tag: searchTag.value,
-    };
-    selectedTags.value.push(newHashtag.tag);
-    emit("addNewHashtag", newHashtag);
-  }
-  if(newProduct.value.content.trim() === ""){
-    return
-  }
-  newProduct.value.hashtags = selectedTags.value;
+  if (newProduct.value.content.trim() === "") return;
+
+  newProduct.value.id = String(allPost.value.length + 1);
+  newProduct.value.hashtags = [...selectedTags.value];
   newProduct.value.timestamp = new Date().toISOString();
-  emit("addNewProduct", newProduct.value);
+
+  console.log("New post created:", newProduct.value);
+
+  allPost.value.push({ ...newProduct.value });
+
+  emit("addNewProduct", { ...newProduct.value });
+
 };
 
-const toggleTag = (tag) => {
-  
+// ฟังก์ชันแก้ไขโพสต์
+const editPost = () => {
+  if (newProduct.value.content.trim() === "") return;
 
-  const index = selectedTags.value.indexOf(tag);
-  if (index === -1) {    
-    selectedTags.value.push(tag.tag);
+  newProduct.value.hashtags = [...selectedTags.value];
+  newProduct.value.timestamp = new Date().toISOString();
+  newProduct.value.id = postedit.value.id;
+
+  if (postedit.value.id) {
+    emit("editPost", { ...newProduct.value });
   } else {
-    selectedTags.value.splice(index, 1);
+    console.log("Cannot edit post without an ID.");
   }
 };
 
-const filteredHashtags = computed(() => {
-  return props.hashtag.filter(
-    (item) =>
-      item &&
-      item.tag &&
-      item.tag.toLowerCase().includes(searchTag.value.toLowerCase())
-  );
-});
-
-watch(searchTag, (newVal, oldVal) => {
-  if (!newVal.startsWith("#")) {
-    searchTag.value = "#" + newVal.replace(/^#/, "");
+const searchTagInput = computed({
+  get: () => selectedTags.value.join(" "), 
+  set: (val) => {
+    selectedTags.value = val
+      .split(/\s+/)
+      .map(tag => tag.trim())
+      .filter(tag => tag)
+      .map(tag => (tag.startsWith("#") ? tag : `#${tag}`));
   }
 });
+
+watch(searchTag, (newVal) => {
+  if (!newVal.startsWith("#")) {
+    searchTag.value = `#${newVal.replace(/^#/, "")}`;
+  }
+});
+
+watch(postedit, (newVal) => {
+  console.log("postedit changed:", newVal);
+  
+  if (!newVal.id) {
+  } else {
+
+    newProduct.value = {
+      id: newVal.id,
+      content: newVal.content || "",
+      hashtags: newVal.hashtags || [],
+      timestamp: newVal.timestamp || null,
+    };
+  
+    selectedTags.value = newVal.hashtags?.map(tag => (tag.startsWith("#") ? tag : `#${tag}`)) || [];
+  }
+  
+  console.log("postedit no id:", newVal);
+
+}, { immediate: true });
 </script>
 
 <template>
   <div class="fixed inset-0 flex justify-center items-center bg-opacity-50 p-4">
     <div class="absolute inset-0 bg-black opacity-75" @click="closeForm"></div>
 
-    <div
-      class="relative bg-white p-6 rounded-xl shadow-xl w-96 h-140 max-w-full"
-    >
+    <div class="relative bg-white p-6 rounded-xl shadow-xl w-96 h-100 max-w-full">
       <div class="flex justify-between items-center mb-4">
-        <h2 class="text-xl font-bold text-gray-800">Create Post</h2>
+        <h2 class="text-xl font-bold text-gray-800">
+          {{ postedit.id === undefined ? 'Create Post' : 'Edit Post' }}
+        </h2>
         <div class="flex space-x-3">
           <PhBookmarksSimple
             :size="24"
@@ -91,7 +120,6 @@ watch(searchTag, (newVal, oldVal) => {
             @click="closeForm"
           />
         </div>
-        <p></p>
       </div>
 
       <div class="flex items-center space-x-2 mb-4">
@@ -99,54 +127,39 @@ watch(searchTag, (newVal, oldVal) => {
         <p class="w-full h-10 p-2 rounded-md">Thanawat Caunukul</p>
       </div>
 
-      <textarea
-        v-model="newProduct.content"
-        rows="4"
-        placeholder="What's on your mind?"
-        class="w-full p-3 border rounded-md focus:outline-none focus:ring-2 focus:ring-blue-400"
-      ></textarea>
-
-      <!-- Input สำหรับค้นหา hashtag -->
-      <div class="mt-4">
-        <label class="block text-gray-700 font-medium mb-2"
-          >Search hashtags:</label
-        >
+      <form @submit.prevent="postedit.id === undefined ? addPost() : editPost()">
         <input
-          v-model="searchTag"
+          v-model="newProduct.content"
           type="text"
-          placeholder="Search for hashtags..."
-          class="w-full p-2 border rounded-md focus:outline-none focus:ring-2 focus:ring-blue-400"
+          placeholder="What's new?"
+          class="w-full p-3 border rounded-md focus:outline-none focus:ring-2 focus:ring-blue-400"
         />
-      </div>
 
-      <div class="mt-2">
-        <div
-          class="flex flex-col gap-2 max-h-[120px] overflow-x-auto p-2 rounded-md"
-        >
-          <button
-            v-for="tag in filteredHashtags"
-            :key="tag.id"
-            @click="toggleTag(tag)"
-            class="px-2 py-1 text-left rounded-md border transition-colors text-base"
-            :class="
-              selectedTags.includes(tag.tag)
-                ? 'bg-blue-500 text-white'
-                : 'bg-gray-200 hover:bg-gray-300'
-            "
+        <div class="mt-4">
+          <label class="block text-gray-700 font-medium mb-2">Hashtags:</label>
+          <input
+            v-model="searchTagInput"
+            type="text"
+            placeholder="hashtags..."
+            class="w-full p-2 border rounded-md focus:outline-none focus:ring-2 focus:ring-blue-400"
+          />
+        </div>
+
+        <div class="flex justify-end mt-4">
+          <button v-if="postedit.id === undefined"
+            type="submit"
+            class="bg-blue-500 text-white px-4 py-2 rounded-md hover:bg-blue-600"
           >
-            {{ tag.tag }}
+            Post
+          </button>
+          <button v-if="postedit.id !== undefined"
+            type="submit"
+            class="bg-blue-500 text-white px-4 py-2 rounded-md hover:bg-blue-600"
+          >
+            Edit Post
           </button>
         </div>
-      </div>
-
-      <div class="flex justify-end mt-4">
-        <button
-          @click="addPost"
-          class="bg-blue-500 text-white px-4 py-2 rounded-md hover:bg-blue-600"
-        >
-          Post
-        </button>
-      </div>
+      </form>
     </div>
   </div>
 </template>
