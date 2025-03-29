@@ -58,31 +58,36 @@ async function deletePost(url, postId) {
 }  
 async function getComment(url) { 
   try {
-      const response = await fetch(url);
-      if (!response.ok) throw new Error(`HTTP error! Status: ${response.status}`);
+    const response = await fetch(url);
+    if (!response.ok) throw new Error(`HTTP error! Status: ${response.status}`);
       
-      const comment = await response.json(); 
-      return comment;
+    return await response.json();
   } catch (error) {
-      console.error('Error fetching comment:', error.message);
-      return { error: true, message: error.message };
+    console.error('Error fetching comments:', error.message);
+    return [];
   }
 }
-async function addComment(comment) {
+async function addComment(url, comment) {
   try {
-    const response = await fetch(API_URL, {
+    const response = await fetch(url, {
       method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
+      headers: {
+        'Content-Type': 'application/json',
+      },
       body: JSON.stringify(comment),
     });
-    if (!response.ok) throw new Error(`Failed to add comment. Status: ${response.status}`);
+
+    if (!response.ok) {
+      throw new Error(`Failed to add comment. Status: ${response.status}`);
+    }
+
     return await response.json();
   } catch (error) {
     console.error('Error adding comment:', error.message);
-    return { error: true, message: error.message };
+    return { error: true, message: error.message }; 
   }
 }
-async function editComment(id, updatedComment){
+async function editComment(url,id, updatedComment){
   try {
     const response = await fetch(`${url}/${id}`, {
       method: 'PUT',
@@ -96,7 +101,7 @@ async function editComment(id, updatedComment){
     return { error: true, message: error.message };
   }
 }
-async function deleteComment(id) {
+async function deleteComment(url,id) {
   try {
     const response = await fetch(`${url}/${id}`, { method: 'DELETE' });
     if (!response.ok) throw new Error(`Failed to delete comment. Status: ${response.status}`);

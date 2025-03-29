@@ -1,6 +1,7 @@
 <script setup>
 import { ref, defineProps } from 'vue';
-import { PhUserCircle, PhDotsThreeVertical, PhTrash, PhThumbsUp, PhThumbsDown, PhArrowElbowDownRight } from "@phosphor-icons/vue";
+import { PhUserCircle, PhDotsThreeVertical, PhTrash, PhPen, PhThumbsUp, PhThumbsDown, PhArrowElbowDownRight } from "@phosphor-icons/vue";
+defineEmits(['delete','edit']);
 
 const props = defineProps({
   comment: {
@@ -44,30 +45,17 @@ const ShowPageDot = () => {
           </div>
           <div class="relative">
             <PhDotsThreeVertical :size="20" weight="bold" class="cursor-pointer" @click="ShowPageDot" />
-            <ul v-if="swithdot" class="absolute right-0 botton-0 mt-1 menu menu-xs bg-base-200 rounded-box w-40 shadow-lg">
-              <li class="text-red-600 mt-2" @click="$emit('delete',props.post)">
-                <a class="flex justify-between"
-                  ><p class="text-sm">Delete</p>
-                  <PhTrash :size="18" weight="bold"
-                /></a>
+            <ul v-if="swithdot" class="absolute right-0 mt-1 menu menu-xs bg-base-200 rounded-box w-40 shadow-lg">
+              <li @click="$emit('edit', comment)">
+                <a class="flex justify-between"><p class="text-sm">Edit</p><PhPen :size="18" /></a>
+              </li>
+              <li class="text-red-600 mt-2" @click="$emit('delete', comment)">
+                <a class="flex justify-between"><p class="text-sm">Delete</p><PhTrash :size="18" /></a>
               </li>
             </ul>
           </div>
         </div>
         <p class="text-gray-800 mt-2">{{ comment.text }}</p>
-        
-        <!-- Like, Dislike, Reply Buttons -->
-        <div class="flex space-x-2 mt-3">
-          <button @click="$emit('like')" class="btn btn-sm btn-outline">
-            <PhThumbsUp :size="16" class="mr-1" /> {{ comment.likes }}
-          </button>
-          <button @click="$emit('dislike')" class="btn btn-sm btn-outline">
-            <PhThumbsDown :size="16" class="mr-1" /> {{ comment.dislikes }}
-          </button>
-          <button @click="$emit('reply')" class="btn btn-sm btn-outline">
-            <PhArrowElbowDownRight :size="16" class="mr-1" /> Reply
-          </button>
-        </div>
       </div>
     </div>
   </div>

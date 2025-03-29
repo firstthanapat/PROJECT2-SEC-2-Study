@@ -1,66 +1,92 @@
 <script setup>
-import { ref } from 'vue';
-import { PhChat } from "@phosphor-icons/vue"
-import CommentModal from './CommentModal.vue'
-import CommentItem from './CommentItem.vue'
+import { ref, onMounted } from "vue";
+import { PhChat } from "@phosphor-icons/vue";
+import CommentModal from "./CommentModal.vue";
+import CommentItem from "./CommentItem.vue";
+import { getComment, addComment, editComment, deleteComment } from "../libs/Fetch.js";
 
-const showCommentModal = ref(false)
-const newComment = ref('')
+const showCommentModal = ref(false);
 const comments = ref([]);
-const openModal = () => {
-  showCommentModal.value = true
-}
+const selectedComment = ref(null);
 
-const closeModal = () => {
-  showCommentModal.value = false
-};
+onMounted(async () => {
+  try {
+    comments.value = await getComment(`${import.meta.env.VITE_API_URL}/comments`);
+  } catch (error) {
+    console.error(error);
+  }
+});
 
-const addComment = () => {
-  if (newComment.value.trim()) {
-    comments.value.push({
-      text: newComment.value,
-      likes: 0,
-      dislikes: 0,
-    });
-    newComment.value = '';
-    closeModal();
+const addNewComment = async (comment) => {
+  try {
+    const addedItem = await addComment(`${import.meta.env.VITE_API_URL}/comments`, comment);
+    comments.value.push(addedItem);
+    showCommentModal.value = false;
+  } catch (error) {
+    console.error(error);
   }
 };
-const likeComment = (index) => {
-  comments.value[index].likes++;
+
+const updateComment = async (comment) => {
+  try {
+    const editedItem = await editComment(`${import.meta.env.VITE_API_URL}/comments`, comment.id, comment);
+    const index = comments.value.findIndex((item) => item.id === editedItem.id);
+    if (index !== -1) {
+      comments.value.splice(index, 1, editedItem);
+    }
+    showCommentModal.value = false;
+  } catch (error) {
+    console.error(error);
+  }
 };
 
-
-const dislikeComment = (index) => {
-  comments.value[index].dislikes++;
+const removeComment = async (comment) => {
+  try {
+    await deleteComment(`${import.meta.env.VITE_API_URL}/comments`, comment.id);
+    comments.value = comments.value.filter((c) => c.id !== comment.id);
+  } catch (error) {
+    console.error(error);
+  }
 };
 
+const openModal = (comment = null) => {
+  selectedComment.value = comment || { id: null, text: "", timestamp: null };  
+  showCommentModal.value = true;
+};
+
+const closeModal = () => {
+  showCommentModal.value = false;
+};
+
+const handleSubmit = (comment) => {
+  if (comment.id) {
+    updateComment(comment);
+  } else {
+    addNewComment(comment);
+  }
+};
 </script>
- 
-<template>
-<div class="max-w-3xl mx-auto p-6">
-  <button @click="openModal" class="cursor-pointer ">
-      <PhChat  size="20px"/>
-    </button>
-    <CommentModal
-  v-if="showCommentModal"
-  :newComment="newComment"
-  @update:newComment="newComment = $event"
-  @submit="addComment"
-  @close="closeModal"
-/>
-<CommentItem
-      v-for="(comment, index) in comments"
-      :key="index"
-      :comment="comment"
-      @like="likeComment(index)"
-      @dislike="dislikeComment(index)"
-      @reply="replyToComment(index)"
-      @report="reportComment(index)"
-    />
-</div>
-</template>
- 
-<style scoped>
 
-</style>
+
+<template>
+  <div class="max-w-3xl mx-auto p-6">
+    <button @click="openModal()" class="cursor-pointer">
+      <PhChat size="20px" />
+    </button>
+
+    <CommentItem
+      v-for="comment in comments"
+      :key="comment.id"
+      :comment="comment"
+      @edit="openModal"
+      @delete="removeComment"
+    />
+    <CommentModal
+      v-if="showCommentModal"
+      @close="closeModal"
+      @submit="handleSubmit"
+      :selectedComment="selectedComment"
+    />
+  </div>
+</template>
+<style scoped></style>
