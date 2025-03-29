@@ -1,6 +1,6 @@
 <script setup>
 import { ref, defineProps } from 'vue';
-import { PhUserCircle, PhDotsThreeVertical, PhWarning, PhBookmarkSimple, PhThumbsUp, PhThumbsDown, PhArrowElbowDownRight } from "@phosphor-icons/vue";
+import { PhUserCircle, PhDotsThreeVertical, PhTrash, PhThumbsUp, PhThumbsDown, PhArrowElbowDownRight } from "@phosphor-icons/vue";
 
 const props = defineProps({
   comment: {
@@ -44,18 +44,12 @@ const ShowPageDot = () => {
           </div>
           <div class="relative">
             <PhDotsThreeVertical :size="20" weight="bold" class="cursor-pointer" @click="ShowPageDot" />
-            <ul v-if="swithdot" class="absolute right-0 mt-2 bg-base-200 rounded-box w-40 shadow-lg">
-              <li>
-                <a class="text-sm flex justify-between">
-                  <p>Save</p>
-                  <PhBookmarkSimple :size="20" weight="bold" />
-                </a>
-              </li>
-              <li class="text-red-600 mt-2">
-                <a class="flex justify-between">
-                  <p class="text-sm">Report</p>
-                  <PhWarning :size="20" weight="bold" />
-                </a>
+            <ul v-if="swithdot" class="absolute right-0 botton-0 mt-1 menu menu-xs bg-base-200 rounded-box w-40 shadow-lg">
+              <li class="text-red-600 mt-2" @click="$emit('delete',props.post)">
+                <a class="flex justify-between"
+                  ><p class="text-sm">Delete</p>
+                  <PhTrash :size="18" weight="bold"
+                /></a>
               </li>
             </ul>
           </div>

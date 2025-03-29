@@ -55,5 +55,55 @@ async function deletePost(url, postId) {
   } catch (error) {
     throw new Error('Cannot delete post');
   }
-}     
-export { getPost, addPost, deletePost, editPost }
+}  
+async function getComment(url) { 
+  try {
+      const response = await fetch(url);
+      if (!response.ok) throw new Error(`HTTP error! Status: ${response.status}`);
+      
+      const comment = await response.json(); 
+      return comment;
+  } catch (error) {
+      console.error('Error fetching comment:', error.message);
+      return { error: true, message: error.message };
+  }
+}
+async function addComment(comment) {
+  try {
+    const response = await fetch(API_URL, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(comment),
+    });
+    if (!response.ok) throw new Error(`Failed to add comment. Status: ${response.status}`);
+    return await response.json();
+  } catch (error) {
+    console.error('Error adding comment:', error.message);
+    return { error: true, message: error.message };
+  }
+}
+async function editComment(id, updatedComment){
+  try {
+    const response = await fetch(`${url}/${id}`, {
+      method: 'PUT',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(updatedComment),
+    });
+    if (!response.ok) throw new Error(`Failed to edit comment. Status: ${response.status}`);
+    return await response.json();
+  } catch (error) {
+    console.error(`Error editing comment (ID: ${id}):`, error.message);
+    return { error: true, message: error.message };
+  }
+}
+async function deleteComment(id) {
+  try {
+    const response = await fetch(`${url}/${id}`, { method: 'DELETE' });
+    if (!response.ok) throw new Error(`Failed to delete comment. Status: ${response.status}`);
+    return { success: true };
+  } catch (error) {
+    console.error(`Error deleting comment (ID: ${id}):`, error.message);
+    return { error: true, message: error.message };
+  }
+}
+export { getPost, addPost, deletePost, editPost,getComment,addComment,editComment,deleteComment }
