@@ -1,7 +1,7 @@
 <script setup>
 import { ref } from 'vue'
 import MainMenu from './MainMenu.vue'
-
+import { useAuthDataStore } from '@/stores';
 
 const emit = defineEmits(['sendThemeEventToLayout'])
 
@@ -9,6 +9,9 @@ const sendThemeFromSideBar = (Theme) => {
   emit('sendThemeEventToLayout', Theme) 
   console.log('sidebar success',Theme)// ส่ง event ไปยัง layout
 }
+
+const authDataStore = useAuthDataStore();
+const user = authDataStore.user;
 
 </script>
 
@@ -28,7 +31,7 @@ const sendThemeFromSideBar = (Theme) => {
     </div> -->
 
     <!-- เครื่องมือหลัก -->
-    <div class="flex flex-col items-center justify-center flex-grow space-y-6 ">
+    <div class="flex flex-col items-center flex-grow space-y-6 ">
       <!-- Home -->
       <button class="text-gray-700 p-2 rounded-md hover:bg-gray-300">
         <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="none" stroke="currentColor"
@@ -69,13 +72,15 @@ const sendThemeFromSideBar = (Theme) => {
     </router-link>
 
       <!-- Profile -->
-      <button class="text-gray-700 p-2 rounded-md hover:bg-gray-300">
-        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="none" stroke="currentColor"
-          stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-user-round">
-          <circle cx="12" cy="8" r="5" />
-          <path d="M20 21a8 8 0 0 0-16 0" />
-        </svg>
-      </button>
+      <router-link to ='my-profile' v-if="user">
+        <button class="text-gray-700 p-2 rounded-md hover:bg-gray-300">
+          <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="none" stroke="currentColor"
+            stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-user-round">
+            <circle cx="12" cy="8" r="5" />
+            <path d="M20 21a8 8 0 0 0-16 0" />
+          </svg>
+        </button>
+      </router-link>
     </div>
     <MainMenu @sendThemeEvent="sendThemeFromSideBar"/>
   </aside>

@@ -1,52 +1,16 @@
 {
   "users": [
     {
-      "id": "79e5",
-      "firstName": "dfasdf",
-      "lastName": "asdfa",
-      "username": "asdfasdf",
-      "password": "sadfffffffff",
-      "bio": "asdfasdfasdf"
-    },
-    {
-      "id": "6547",
-      "firstName": "test",
-      "lastName": "test",
-      "username": "test",
+      "id": "edd8",
+      "firstName": "Oak",
+      "lastName": "Inwtrue",
+      "username": "oakk",
       "password": "test",
-      "bio": "test"
-    },
-    {
-      "id": "bd74",
-      "firstName": "xx",
-      "lastName": "xxx",
-      "username": "xx",
-      "password": "xxx",
-      "bio": "xxxxxx"
-    },
-    {
-      "id": "b635",
-      "firstName": "fffffff",
-      "lastName": "fffffff",
-      "username": "fffff",
-      "password": "fffffffffffff",
-      "bio": "ffffffff"
-    },
-    {
-      "id": "a0a2",
-      "firstName": "cat",
-      "lastName": "cat",
-      "username": "cat",
-      "password": "cat",
-      "bio": "cat"
-    },
-    {
-      "id": "2408",
-      "firstName": "kuy",
-      "lastName": "kuy",
-      "username": "kuy",
-      "password": "kuy",
-      "bio": "kuy"
+      "bio": "asdfasdf",
+      "avatar": "vibrent_6.png",
+      "createdAt": "2025-03-30T06:16:45.653Z",
+      "followers": [],
+      "following": []
     }
   ],
   "posts": [],

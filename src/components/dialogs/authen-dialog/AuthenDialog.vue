@@ -5,6 +5,7 @@ import { Fetcher, Auth } from "@/libs";
 import SignInTab from "./tabs/SignInTab.vue";
 import SignUpTab from "./tabs/SignUpTab.vue";
 import { PhWarning } from "@phosphor-icons/vue";
+import { avatars } from "@/data/avatar-list";
 
 import { useAuthenDialogStore, useAuthDataStore } from "@/stores";
 const authenDialogStore = useAuthenDialogStore();
@@ -21,6 +22,7 @@ const closeDialog = (e) => {
 
 const signUp = async (user) => {
   try {
+    user = initUser(user);
     await Fetcher.user.post(user);
     authDataStore.setUser(user);
     authenDialogStore.close();
@@ -28,6 +30,21 @@ const signUp = async (user) => {
   } catch (e) {
     error.value = e.message;
   }
+};
+
+const initUser = (user) => {
+  const randomAvatar = avatars[Math.floor(Math.random() * avatars.length)];
+  const createdAt = new Date();
+  const followers = [];
+  const following = [];
+  return {
+    ...user,
+    avatar: randomAvatar,
+    createdAt: createdAt,
+    followers: followers,
+    following: following,
+    isPrivate: false,
+  };
 };
 
 const signIn = async ({ username, password }) => {
