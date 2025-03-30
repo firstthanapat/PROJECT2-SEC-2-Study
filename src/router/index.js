@@ -6,6 +6,7 @@ import PostForm from '@/components/PostForm.vue';
 import Search from '@/views/Search.vue';
 import Notification from '@/components/Notification.vue';
 import MyProfile from '@/views/MyProfile.vue';
+import OtherProfile from '../views/OtherProfile.vue';
 
 const router = createRouter({
   history: createWebHistory(import.meta.env.BASE_URL),
@@ -41,6 +42,11 @@ const router = createRouter({
       path: '/my-profile',
       name: 'my-profile',
       component: MyProfile,
+    },
+    {
+      path: '/users/:id',
+      name: 'otherProfile',
+      component: OtherProfile,
     },
   ],
 })
