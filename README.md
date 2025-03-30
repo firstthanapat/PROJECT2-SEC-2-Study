@@ -66,7 +66,7 @@
 | รหัสนักศึกษา| week 2                  | week 3      | week 4      | week 5      |
 | ----------|-------------------------|-------------|-------------|-------------|
 | **074**   | - Add simple sign-up page | - Add sign-in sign-out modal        |  - Add fetcher lib <br>-Add auth dialog store       | - complete authentication <br>- store auth data (persist localstorage) <br>- profile component  |
-| **078**   | - Add simple NavBar, simple SearchBox component <br>- Add simple OtherProfile view page |   - Update Search page and SearchBox cpmponent<br> - Add UserSearchResult component   | - Add recent search component <br> - Add recent search to local storage|         |
+| **078**   | - Add simple NavBar, simple SearchBox component <br>- Add simple OtherProfile view page |   - Update Search page and SearchBox cpmponent<br> - Add UserSearchResult component   | - Add recent search component <br> - Add recent search to local storage|- Edit search to work with json-server and Otherview page |
 | **090**   | - Create comment component and add comment ui | - Add simple comment form and commentlist        | - Update commentmodal and commentitems ui and add like,dislike | -Add getComment,addComment,<br> editComment,deleteComment          |         |
 | **098**   | - Create component posts and plan your work |  - Add Page PostList and PostForm      |    - Add Hashtag toggleTag and jsonserver db.json Fetch    | Add Editpost and removepost  |
 | **103**   | - Create component for my scope of work | -add overview messages that display in notification section,follow button section, and the settings section | - update notification ui <br> -add all menu components | - update theme selection in menu and mainmenu component   |
