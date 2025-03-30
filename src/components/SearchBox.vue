@@ -1,12 +1,8 @@
 <script setup>
-import { ref, watch, defineEmits } from "vue";
-import { PhMagnifyingGlass, PhX } from "@phosphor-icons/vue";
+import { ref, watch } from "vue";
+import { PhMagnifyingGlass } from "@phosphor-icons/vue";
 
-const props = defineProps({
-  users: Array,
-});
-const emit = defineEmits(["update:filteredUsers", "search"]);
-
+const emit = defineEmits(["search"]);
 const searchQuery = ref("");
 
 watch(searchQuery, (newValue) => {

@@ -35,4 +35,22 @@ export default class UserAPI {
       method: "DELETE",
     });
   }
+
+  async search(query) {
+    const response = await fetch(`${this.baseUrl}/users`);
+    const users = await response.json();
+    const searchTerm = query.toLowerCase();
+    
+    return users.filter(user => {
+      const username = user.username?.toLowerCase() || '';
+      const firstName = user.firstName?.toLowerCase() || '';
+      const lastName = user.lastName?.toLowerCase() || '';
+      
+      return (
+        username.includes(searchTerm) ||
+        firstName.includes(searchTerm) ||
+        lastName.includes(searchTerm)
+      );
+    });
+  }
 }
