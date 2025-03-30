@@ -6,6 +6,7 @@ import SignInTab from "./tabs/SignInTab.vue";
 import SignUpTab from "./tabs/SignUpTab.vue";
 import { PhWarning } from "@phosphor-icons/vue";
 import { avatars } from "@/data/avatar-list";
+import { useRouter } from "vue-router";
 
 import { useAuthenDialogStore, useAuthDataStore } from "@/stores";
 const authenDialogStore = useAuthenDialogStore();
@@ -17,18 +18,6 @@ const error = ref(null);
 const closeDialog = (e) => {
   if (e.target.id === "authen-dialog") {
     authenDialogStore.close();
-  }
-};
-
-const signUp = async (user) => {
-  try {
-    user = initUser(user);
-    await Fetcher.user.post(user);
-    authDataStore.setUser(user);
-    authenDialogStore.close();
-    error.value = null;
-  } catch (e) {
-    error.value = e.message;
   }
 };
 
@@ -47,12 +36,28 @@ const initUser = (user) => {
   };
 };
 
+const signUp = async (user) => {
+  try {
+    user = initUser(user);
+    await Fetcher.user.post(user);
+    authDataStore.setUser(user);
+    authenDialogStore.close();
+    error.value = null;
+
+    window.location.reload();
+  } catch (e) {
+    error.value = e.message;
+  }
+};
+
 const signIn = async ({ username, password }) => {
   try {
     const user = await Auth.signIn(username, password);
     authDataStore.setUser(user);
     authenDialogStore.close();
     error.value = null;
+
+    window.location.reload();
   } catch (e) {
     error.value = e.message;
   }
