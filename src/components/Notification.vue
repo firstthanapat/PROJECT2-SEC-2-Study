@@ -20,7 +20,7 @@ const earlier = computed(() => notifications.value.filter(n => n.time.includes('
 </script>
 
 <template>
- <div v-if="openNoti === true" class="absolute left-16 top-0 bottom-0 w-80 bg-white shadow-xl rounded-lg p-4 z-10 text-black">
+ <div v-if="openNoti === true" class="absolute left-16 top-0 bottom-0 w-80  shadow-xl rounded-lg p-4 z-10 ">
   <h2 class="text-lg font-bold mb-3">Notifications</h2>
 
   <div class="h-[calc(100vh-50px)] overflow-y-auto"> 
@@ -49,7 +49,7 @@ const earlier = computed(() => notifications.value.filter(n => n.time.includes('
         <p class="text-xs text-gray-400">{{ n.time }}</p>
       </div>
     </div>
-    
+
     <div v-if="thisMonth.length" class="mb-3">
       <h3 class="text-sm text-gray-500 mb-1">This Month</h3>
       <div v-for="(n, i) in thisMonth" :key="'month' + i" class="border-b py-2">
@@ -102,10 +102,6 @@ const earlier = computed(() => notifications.value.filter(n => n.time.includes('
 </div>
 
 </template>
-
-
-
-
 
 
 <style scoped>

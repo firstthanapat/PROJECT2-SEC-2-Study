@@ -56,7 +56,7 @@ const sendDarkTheme = () => {
 <template>
   <div class="relative">
     <!-- Menu Button -->
-    <button @click="toggleMenu" class="text-gray-700 p-2 rounded-md  hover:bg-gray-300">
+    <button @click="toggleMenu" class="text-gray-700 p-2 rounded-md  hover:bg-gray-300 z-50">
       <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2"
         stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-table-of-contents">
         <path d="M16 12H3" />
@@ -69,64 +69,61 @@ const sendDarkTheme = () => {
     </button>
 
     <!-- Main Menu -->
-    
-      <transition enter-active-class="transition ease-out duration-100 transform" enter-from-class="opacity-0 scale-95"
+    <transition enter-active-class="transition ease-out duration-100 transform" enter-from-class="opacity-0 scale-95"
       enter-to-class="opacity-100 scale-100" leave-active-class="transition ease-in duration-75 transform"
       leave-from-class="opacity-100 scale-100" leave-to-class="opacity-0 scale-95">
       <div v-if="isMenuOpen"
-        class="absolute left-0 bottom-full mb-2 w-40  shadow-lg rounded-md border border-gray-200">
+        class="absolute left-0 bottom-full mb-2 w-40 shadow-lg rounded-md border border-gray-200 z-40">
         <button @click="openAppearance"
-          class="block w-full text-left px-4 py-2 text-sm  hover:bg-gray-300">
+          class="block w-full text-left px-4 py-2 text-sm hover:bg-gray-300">
           Theme Selection
         </button>
-        <button @click="openSetting" class="block w-full text-left px-4 py-2 text-sm  hover:bg-gray-300">
+        <button @click="openSetting" class="block w-full text-left px-4 py-2 text-sm hover:bg-gray-300">
           Privacy Setting
         </button>
         <button class="block w-full text-left px-4 py-2 text-sm text-red-600 hover:bg-gray-300">
           Logout
         </button>
       </div>
-     </transition>
-    
+    </transition>
 
     <!-- ThemeSelection Menu -->
     <transition enter-active-class="transition ease-out duration-100 transform" enter-from-class="opacity-0 scale-95"
-  enter-to-class="opacity-100 scale-100" leave-active-class="transition ease-in duration-75 transform"
-  leave-from-class="opacity-100 scale-100" leave-to-class="opacity-0 scale-95">
-  <div v-if="isAppearanceOpen" class="absolute bottom-full mb-2 left-0 w-64 rounded-lg shadow-lg p-3 border border-gray-200 ">
-    <!-- Header -->
-    <div class="flex items-center justify-between mb-2">
-      <button @click="closeAppearance" class="p-1.5 rounded-md hover:bg-gray-500">
-        <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" fill="none" stroke="currentColor"
-          stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-arrow-left">
-          <path d="M19 12H5" />
-          <path d="M12 19l-7-7 7-7" />
-        </svg>
-      </button>
-      <h2 class="text-base font-semibold">Choose Theme</h2>
-    </div>
-    
-    <!-- Theme Options -->
-    <div class="grid grid-cols-2 gap-2">
-      <button @click="sendLightTheme" class="p-3 rounded-md shadow-sm border border-gray-300 flex flex-col items-center hover:bg-gray-300">
-        <span class="text-2xl">🌞</span>
-        <span class="mt-1 text-sm font-medium">Light</span>
-      </button>
-      <button @click="sendDarkTheme" class="p-3 rounded-md shadow-sm border border-gray-300 flex flex-col items-center hover:bg-gray-300 hover:text-white">
-        <span class="text-2xl">🌙</span>
-        <span class="mt-1 text-sm font-medium">Dark</span>
-      </button>
-    </div>
-  </div>
-</transition>
-
+      enter-to-class="opacity-100 scale-100" leave-active-class="transition ease-in duration-75 transform"
+      leave-from-class="opacity-100 scale-100" leave-to-class="opacity-0 scale-95">
+      <div v-if="isAppearanceOpen" class="absolute bottom-full mb-2 left-0 w-64 rounded-lg shadow-lg p-3 border border-gray-200 z-30">
+        <!-- Header -->
+        <div class="flex items-center justify-between mb-2">
+          <button @click="closeAppearance" class="p-1.5 rounded-md hover:bg-gray-500">
+            <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" fill="none" stroke="currentColor"
+              stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-arrow-left">
+              <path d="M19 12H5" />
+              <path d="M12 19l-7-7 7-7" />
+            </svg>
+          </button>
+          <h2 class="text-base font-semibold">Choose Theme</h2>
+        </div>
+        
+        <!-- Theme Options -->
+        <div class="grid grid-cols-2 gap-2">
+          <button @click="sendLightTheme" class="p-3 rounded-md shadow-sm border border-gray-300 flex flex-col items-center hover:bg-gray-300">
+            <span class="text-2xl">🌞</span>
+            <span class="mt-1 text-sm font-medium">Light</span>
+          </button>
+          <button @click="sendDarkTheme" class="p-3 rounded-md shadow-sm border border-gray-300 flex flex-col items-center hover:bg-gray-300 hover:text-white">
+            <span class="text-2xl">🌙</span>
+            <span class="mt-1 text-sm font-medium">Dark</span>
+          </button>
+        </div>
+      </div>
+    </transition>
 
     <!-- Privacy Setting -->
     <transition enter-active-class="transition ease-out duration-100 transform" enter-from-class="opacity-0 scale-95"
       enter-to-class="opacity-100 scale-100" leave-active-class="transition ease-in duration-75 transform"
       leave-from-class="opacity-100 scale-100" leave-to-class="opacity-0 scale-95">
       <div v-if="isSettingOpen"
-        class="absolute bottom-full mb-2 left-0 w-72  rounded-lg shadow-lg p-4 border border-gray-200">
+        class="absolute bottom-full mb-2 left-0 w-72 rounded-lg shadow-lg p-4 border border-gray-200 z-20">
         <!-- Header -->
         <div class="flex items-center space-x-3 mb-3">
           <button @click="closeSetting" class="p-2 rounded-md hover:bg-gray-300">
@@ -151,3 +148,4 @@ const sendDarkTheme = () => {
     </transition>
   </div>
 </template>
+
