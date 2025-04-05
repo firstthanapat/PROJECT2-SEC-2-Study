@@ -2,6 +2,9 @@
 import { ref } from 'vue'
 import MainMenu from './MainMenu.vue'
 import { useAuthDataStore } from '@/stores';
+import Notification from './Notification.vue';
+
+const openNotification = ref(false)
 
 const emit = defineEmits(['sendThemeEventToLayout'])
 
@@ -10,14 +13,21 @@ const sendThemeFromSideBar = (Theme) => {
   console.log('sidebar success',Theme)// ส่ง event ไปยัง layout
 }
 
+const toggleNotification = () => {
+  console.log('togglenoti success')
+  openNotification.value = !openNotification.value
+  console.log(openNotification.value)
+}
+
 const authDataStore = useAuthDataStore();
 const user = authDataStore.user;
-
 </script>
 
 <template>
   <!-- Sidebar -->
-  <aside class="flex flex-col h-screen w-16  p-4 relative">
+   <Notification :openNoti="openNotification"/>
+  <aside class="flex flex-col  h-screen w-16  p-4 relative">
+    <Notification/>
     <!-- Study LOGO -->
     <!-- <div>
       <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none"
@@ -61,15 +71,15 @@ const user = authDataStore.user;
       </button>
 
       <!--  Notifications -->
-      <router-link to ='notification'>
-      <button class="text-gray-700 p-2 rounded-md hover:bg-gray-300">
+   
+      <button @click="toggleNotification" class="text-gray-700 p-2 rounded-md hover:bg-gray-300">
         <svg xmlns="http://www.w3.org/2000/svg" class="w-6 h-6 mx-auto" fill="none" viewBox="0 0 24 24"
           stroke="currentColor">
           <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
             d="M4.318 6.318a4.5 4.5 0 016.364 0L12 7.636l1.318-1.318a4.5 4.5 0 116.364 6.364L12 21.682 4.318 12.682a4.5 4.5 0 010-6.364z" />
         </svg>
       </button>
-    </router-link>
+   
 
       <!-- Profile -->
       <router-link to ='my-profile' v-if="user">
