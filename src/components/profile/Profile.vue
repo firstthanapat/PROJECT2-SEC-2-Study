@@ -7,7 +7,9 @@ import {
   PhHeart,
 } from "@phosphor-icons/vue";
 import Avatar from "@/components/shared/Avatar.vue";
-import { ref } from "vue";
+import { ref, computed } from "vue";
+import { useRouter } from 'vue-router';
+import FollowModal from './FollowModal.vue';
 
 const currentTab = ref("posts");
 
@@ -26,9 +28,28 @@ const props = defineProps({
   },
   onEditProfile: {
     type: Function,
-    required: false,
+    required: true,
   },
+  isFollowing: {
+    type: Boolean,
+    required: false,
+    default: false
+  },
+  onFollow: {
+    type: Function,
+    required: false
+  }
 });
+
+const router = useRouter();
+const isConnectionsModalOpen = ref(false);
+const connectionsModalType = ref('followers');
+
+// Open connections modal
+const openConnectionsModal = (type) => {
+  connectionsModalType.value = type;
+  isConnectionsModalOpen.value = true;
+};
 </script>
 
 <template>
@@ -89,9 +110,9 @@ const props = defineProps({
           </button>
         </div>
         <div class="ml-auto flex gap-2" v-else>
-          <button class="btn btn-sm btn-outline">
+          <button class="btn btn-sm btn-outline" @click="props.onFollow">
             <PhHeart class="w-4 h-4 text-gray-500" />
-            {{ (props.user.isPrivate) ? "Request to follow" : "Follow" }}
+            {{ props.isFollowing ? 'Unfollow' : 'Follow' }}
           </button>
         </div>
       </div>
@@ -126,5 +147,13 @@ const props = defineProps({
             This profile is private
         </div>
     </div>
+
+    <!-- Connections Modal -->
+    <FollowModal
+      :is-open="isConnectionsModalOpen"
+      :on-close="() => isConnectionsModalOpen = false"
+      :user="props.user"
+      :type="connectionsModalType"
+    />
   </div>
 </template>

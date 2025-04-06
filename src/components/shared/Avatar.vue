@@ -14,7 +14,7 @@ const props = defineProps({
 <template>
   <div class="avatar">
     <div :class="props.class + ' rounded-full'">
-      <img :src="`/public/images/avatars/${props.avatar}`" alt="avatar" />
+      <img :src="`/images/avatars/${props.avatar}`" alt="avatar" />
     </div>
   </div>
 </template>

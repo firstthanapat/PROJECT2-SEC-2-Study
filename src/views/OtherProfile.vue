@@ -1,13 +1,23 @@
 <script setup>
-import { ref, onMounted } from 'vue';
-import { useRoute } from 'vue-router';
+import { ref, onMounted, computed } from 'vue';
+import { useRoute, useRouter } from 'vue-router';
 import { Fetcher } from "@/libs";
 import Profile from '@/components/profile/Profile.vue';
+import { useAuthDataStore } from '@/stores';
 
 const route = useRoute();
+const router = useRouter();
+const authStore = useAuthDataStore();
 const user = ref(null);
 const isLoading = ref(true);
 const error = ref(null);
+const showLoginMessage = ref(false);
+
+// Computed property to check if current user is following the profile
+const isFollowing = computed(() => {
+  if (!authStore.user || !user.value) return false;
+  return user.value.followers.includes(authStore.user.id);
+});
 
 onMounted(async () => {
   try {
@@ -22,10 +32,67 @@ onMounted(async () => {
     isLoading.value = false;
   }
 });
+
+const handleFollow = async () => {
+  if (!authStore.user) {
+    showLoginMessage.value = true;
+    setTimeout(() => {
+      showLoginMessage.value = false;
+    }, 3000);
+    return;
+  }
+  
+  try {
+    // Get current user data
+    const currentUserResponse = await Fetcher.user.get(authStore.user.id);
+    if (!currentUserResponse.ok) throw new Error('Failed to fetch current user');
+    const currentUser = await currentUserResponse.json();
+    
+    // Get profile user data
+    const profileUserResponse = await Fetcher.user.get(user.value.id);
+    if (!profileUserResponse.ok) throw new Error('Failed to fetch profile user');
+    const profileUser = await profileUserResponse.json();
+    
+    if (isFollowing.value) {
+      // Unfollow
+      currentUser.following = currentUser.following.filter(id => id !== profileUser.id);
+      profileUser.followers = profileUser.followers.filter(id => id !== currentUser.id);
+    } else {
+      // Follow
+      if (!currentUser.following.includes(profileUser.id)) {
+        currentUser.following.push(profileUser.id);
+      }
+      if (!profileUser.followers.includes(currentUser.id)) {
+        profileUser.followers.push(currentUser.id);
+      }
+    }
+    
+    // Save changes
+    const updateCurrentUserResponse = await Fetcher.user.update(currentUser.id, currentUser);
+    if (!updateCurrentUserResponse.ok) throw new Error('Failed to update current user');
+    
+    const updateProfileUserResponse = await Fetcher.user.update(profileUser.id, profileUser);
+    if (!updateProfileUserResponse.ok) throw new Error('Failed to update profile user');
+    
+    // Update local state
+    user.value = profileUser;
+    
+    // Update auth store with latest user data
+    authStore.setUser(currentUser);
+  } catch (err) {
+    console.error('Error updating follow status:', err);
+    error.value = 'Failed to update follow status';
+  }
+};
 </script>
 
 <template>
   <div>
+    <!-- Login Message -->
+    <div v-if="showLoginMessage" class="fixed top-4 right-4 bg-yellow-100 border border-yellow-400 text-yellow-700 px-4 py-3 rounded z-50">
+      Please login to follow users
+    </div>
+
     <!-- Loading State -->
     <div v-if="isLoading" class="flex justify-center items-center h-screen">
       <div class="text-2xl font-bold">
@@ -45,6 +112,8 @@ onMounted(async () => {
       v-else-if="user" 
       :user="user" 
       :isOwner="false"
+      :isFollowing="isFollowing"
+      :onFollow="handleFollow"
     />
 
     <!-- Not Found State -->
