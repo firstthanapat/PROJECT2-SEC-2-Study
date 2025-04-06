@@ -9,7 +9,9 @@
       "bio": "asdfasdfzzz",
       "avatar": "vibrent_6.png",
       "createdAt": "2025-03-30T06:16:45.653Z",
-      "followers": [],
+      "followers": [
+        "9170"
+      ],
       "following": []
     },
     {
@@ -22,10 +24,21 @@
       "avatar": "teams_7.png",
       "createdAt": "2025-04-06T12:32:12.795Z",
       "followers": [],
-      "following": [],
+      "following": [
+        "edd8"
+      ],
       "isPrivate": false
     }
   ],
-  "posts": [],
+  "posts": [
+    {
+      "id": "1",
+      "content": "qwe",
+      "timestamp": "2025-04-06T15:12:15.227Z",
+      "hashtags": [
+        "#asd"
+      ]
+    }
+  ],
   "comments": []
 }

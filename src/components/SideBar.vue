@@ -4,7 +4,7 @@ import MainMenu from './MainMenu.vue'
 import { useAuthDataStore, useAuthenDialogStore } from '@/stores';
 import Notification from './Notification.vue';
 import { useRouter } from 'vue-router';
-import { PhHouse, PhMagnifyingGlass, PhPlus, PhSignOut, PhHeart } from '@phosphor-icons/vue';
+import { PhHouse, PhMagnifyingGlass, PhPlus, PhSignOut, PhHeart, PhUser } from '@phosphor-icons/vue';
 
 const router = useRouter();
 const openNotification = ref(false)
@@ -31,10 +31,6 @@ const handleLogin = () => {
   authenDialogStore.open('signIn');
 };
 
-const handleSignUp = () => {
-  authenDialogStore.open('signUp');
-};
-
 const handleLogout = () => {
   authDataStore.dropUser();
   router.push('/');
@@ -54,77 +50,55 @@ const handleLogout = () => {
       <!-- Home -->
       <button 
         @click="navigateTo('/')"
-        class="p-3 rounded-xl hover:bg-gray-100 transition-colors duration-200 group"
+        class="w-12 h-12 flex items-center justify-center rounded-xl hover:bg-gray-100 transition-colors duration-200 group"
         :class="{ 'bg-gray-100': $route.path === '/' }"
       >
-      <PhHouse :size="24" />
+        <PhHouse :size="24" />
       </button>
 
       <!-- Search -->
       <button 
         @click="navigateTo('/search')"
-        class="p-3 rounded-xl hover:bg-gray-100 transition-colors duration-200 group"
+        class="w-12 h-12 flex items-center justify-center rounded-xl hover:bg-gray-100 transition-colors duration-200 group"
         :class="{ 'bg-gray-100': $route.path === '/search' }"
       >
-      <PhMagnifyingGlass :size="24" />
+        <PhMagnifyingGlass :size="24" />
       </button>
 
       <!-- New Post -->
-       
-      <button
-        @click="navigateTo('/create-post')"
-        class="p-3 rounded-xl hover:bg-gray-100 transition-colors duration-200 group"
+      <button 
+        @click="user ? navigateTo('/create-post') : handleLogin()"
+        class="w-12 h-12 flex items-center justify-center rounded-xl hover:bg-gray-100 transition-colors duration-200 group"
         :class="{ 'bg-gray-100': $route.path === '/create-post' }"
       >
-      <PhPlus :size="24" />
+        <PhPlus :size="24" />
       </button>
 
       <!-- Notifications -->
       <button 
-        v-if="user"
-        @click="toggleNotification" 
-        class="p-3 rounded-xl hover:bg-gray-100 transition-colors duration-200 group"
+        @click="user ? toggleNotification() : handleLogin()"
+        class="w-12 h-12 flex items-center justify-center rounded-xl hover:bg-gray-100 transition-colors duration-200 group"
         :class="{ 'bg-gray-100': openNotification }"
       >
-      <PhHeart :size="24" />
+        <PhHeart :size="24" />
       </button>
 
       <!-- Profile -->
       <button 
-        v-if="user"
-        @click="navigateTo('/my-profile')"
-        class="p-3 rounded-xl hover:bg-gray-100 transition-colors duration-200 group"
+        @click="user ? navigateTo('/my-profile') : handleLogin()"
+        class="w-12 h-12 flex items-center justify-center rounded-xl hover:bg-gray-100 transition-colors duration-200 group"
         :class="{ 'bg-gray-100': $route.path === '/my-profile' }"
       >
-        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="none" stroke="currentColor"
-          stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-user-round group-hover:text-primary">
-          <circle cx="12" cy="8" r="5" />
-          <path d="M20 21a8 8 0 0 0-16 0" />
-        </svg>
-      </button>
-
-      <!-- Login -->
-      <button 
-        v-if="!user"
-        @click="handleLogin"
-        class="p-3 rounded-xl hover:bg-gray-100 transition-colors duration-200 group"
-        :class="{ 'bg-gray-100': $route.path === '/login' }"
-      >
-        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="none" stroke="currentColor"
-          stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-log-in group-hover:text-primary">
-          <path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4" />
-          <polyline points="10 17 15 12 10 7" />
-          <line x1="15" y1="12" x2="3" y2="12" />
-        </svg>
+        <PhUser :size="24" />
       </button>
 
       <!-- Logout -->
       <button 
         v-if="user"
         @click="handleLogout"
-        class="p-3 rounded-xl hover:bg-gray-100 transition-colors duration-200 group"
+        class="w-12 h-12 flex items-center justify-center rounded-xl hover:bg-gray-100 transition-colors duration-200 group"
       >
-      <PhSignOut :size="24" />    
+        <PhSignOut :size="24" />
       </button>
     </div>
 

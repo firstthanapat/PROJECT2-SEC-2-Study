@@ -1,7 +1,6 @@
 <script setup>
 import { ref, onMounted } from "vue";
 import { RouterView } from "vue-router";
-import NavBar from "./components/NavBar.vue";
 import { AuthenDialog } from "./components/dialogs";
 import SideBar from "./components/SideBar.vue";
 

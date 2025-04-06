@@ -45,12 +45,18 @@ const handleFollow = async () => {
   try {
     // Get current user data
     const currentUserResponse = await Fetcher.user.get(authStore.user.id);
-    if (!currentUserResponse.ok) throw new Error('Failed to fetch current user');
+    if (!currentUserResponse.ok) {
+      console.error('Failed to fetch current user:', await currentUserResponse.text());
+      throw new Error('Failed to fetch current user');
+    }
     const currentUser = await currentUserResponse.json();
     
     // Get profile user data
     const profileUserResponse = await Fetcher.user.get(user.value.id);
-    if (!profileUserResponse.ok) throw new Error('Failed to fetch profile user');
+    if (!profileUserResponse.ok) {
+      console.error('Failed to fetch profile user:', await profileUserResponse.text());
+      throw new Error('Failed to fetch profile user');
+    }
     const profileUser = await profileUserResponse.json();
     
     if (isFollowing.value) {
@@ -68,11 +74,17 @@ const handleFollow = async () => {
     }
     
     // Save changes
-    const updateCurrentUserResponse = await Fetcher.user.update(currentUser.id, currentUser);
-    if (!updateCurrentUserResponse.ok) throw new Error('Failed to update current user');
+    const updateCurrentUserResponse = await Fetcher.user.patch(currentUser.id, currentUser);
+    if (!updateCurrentUserResponse.ok) {
+      console.error('Failed to update current user:', await updateCurrentUserResponse.text());
+      throw new Error('Failed to update current user');
+    }
     
-    const updateProfileUserResponse = await Fetcher.user.update(profileUser.id, profileUser);
-    if (!updateProfileUserResponse.ok) throw new Error('Failed to update profile user');
+    const updateProfileUserResponse = await Fetcher.user.patch(profileUser.id, profileUser);
+    if (!updateProfileUserResponse.ok) {
+      console.error('Failed to update profile user:', await updateProfileUserResponse.text());
+      throw new Error('Failed to update profile user');
+    }
     
     // Update local state
     user.value = profileUser;
@@ -81,7 +93,7 @@ const handleFollow = async () => {
     authStore.setUser(currentUser);
   } catch (err) {
     console.error('Error updating follow status:', err);
-    error.value = 'Failed to update follow status';
+    error.value = err.message || 'Failed to update follow status';
   }
 };
 </script>
