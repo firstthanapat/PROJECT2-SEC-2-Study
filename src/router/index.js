@@ -12,7 +12,7 @@ const router = createRouter({
   history: createWebHistory(import.meta.env.BASE_URL),
   routes: [
     {
-      path: '/dfdsfdsf',
+      path: '/',  
       name: 'home',
       component: HomeView,
     },
@@ -48,6 +48,21 @@ const router = createRouter({
       name: 'otherProfile',
       component: OtherProfile,
     },
+    {
+      path: '/admin/login',
+      name: 'AdminLogin',
+      component: () => import('@/components/admin/AdminLogin.vue')
+    },
+    {
+      path: '/admin/dashboard',
+      name: 'AdminDashboard',
+      component: () => import('@/views/AdminDashboard.vue')
+    },
+    {
+      path: '/admin/user/:id',
+      name: 'AdminUserDetail',
+      component: () => import('@/views/AdminUserDetail.vue')
+    }
   ],
 })
 

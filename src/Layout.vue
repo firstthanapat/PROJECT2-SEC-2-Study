@@ -31,11 +31,9 @@ const handleThemeChange = (Theme) => {
         @sendThemeEventToLayout="handleThemeChange"
         class="w-16 shrink-0"
       />
-      <div class="flex flex-col flex-grow">
-        <!-- Navbar ด้านบน -->
-        <NavBar class="w-full" />
+      <div class="flex flex-col flex-grow ml-20">
         <!-- Content  -->
-        <main class="flex-grow p-6">
+        <main class="flex-grow">
           <RouterView />
         </main>
       </div>

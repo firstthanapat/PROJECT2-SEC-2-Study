@@ -1,12 +1,15 @@
 <script setup>
 import { ref } from 'vue'
+import { useRouter } from 'vue-router';
+import { useAuthDataStore } from '@/stores';
 
+const router = useRouter();
+const authStore = useAuthDataStore();
 
 const isMenuOpen = ref(false)
 const isAppearanceOpen = ref(false)
 const isSettingOpen = ref(false)
 const isPrivateProfile = ref(false)
-
 
 // Toggle MainMenu
 const toggleMenu = () => {
@@ -35,6 +38,13 @@ const closeSetting = () => {
   isMenuOpen.value = true
 }
 
+// Handle logout
+const handleLogout = () => {
+  authStore.setUser(null);
+  router.push('/');
+  window.location.reload();
+}
+
 // emit
 const emit = defineEmits(['sendThemeEvent'])
 
@@ -43,14 +53,10 @@ const sendLightTheme = () => {
   console.log('mainmenu success') 
 }
 
-
 const sendDarkTheme = () => {
   emit('sendThemeEvent', 'dark')
-
   console.log('mainmenu success') 
 }
-
-
 </script>
 
 <template>
@@ -81,7 +87,7 @@ const sendDarkTheme = () => {
         <button @click="openSetting" class="block w-full text-left px-4 py-2 text-sm hover:bg-gray-300">
           Privacy Setting
         </button>
-        <button class="block w-full text-left px-4 py-2 text-sm text-red-600 hover:bg-gray-300">
+        <button @click="handleLogout" class="block w-full text-left px-4 py-2 text-sm text-red-600 hover:bg-gray-300">
           Logout
         </button>
       </div>

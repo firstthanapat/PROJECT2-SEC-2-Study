@@ -1,98 +1,175 @@
 <script setup>
 import { ref } from 'vue'
 import MainMenu from './MainMenu.vue'
-import { useAuthDataStore } from '@/stores';
+import { useAuthDataStore, useAuthenDialogStore } from '@/stores';
 import Notification from './Notification.vue';
+import { useRouter } from 'vue-router';
+import { PhHouse, PhMagnifyingGlass, PhPlus, PhSignOut, PhHeart } from '@phosphor-icons/vue';
 
+const router = useRouter();
 const openNotification = ref(false)
 
 const emit = defineEmits(['sendThemeEventToLayout'])
 
 const sendThemeFromSideBar = (Theme) => {
   emit('sendThemeEventToLayout', Theme) 
-  console.log('sidebar success',Theme)// ส่ง event ไปยัง layout
 }
 
 const toggleNotification = () => {
-  console.log('togglenoti success')
   openNotification.value = !openNotification.value
-  console.log(openNotification.value)
 }
 
 const authDataStore = useAuthDataStore();
+const authenDialogStore = useAuthenDialogStore();
 const user = authDataStore.user;
+
+const navigateTo = (path) => {
+  router.push(path);
+};
+
+const handleLogin = () => {
+  authenDialogStore.open('signIn');
+};
+
+const handleSignUp = () => {
+  authenDialogStore.open('signUp');
+};
+
+const handleLogout = () => {
+  authDataStore.dropUser();
+  router.push('/');
+};
 </script>
 
 <template>
-  <!-- Sidebar -->
-   <Notification :openNoti="openNotification"/>
-  <aside class="flex flex-col  h-screen w-16  p-4 relative">
-    <Notification/>
-    <!-- Study LOGO -->
-    <!-- <div>
-      <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none"
-        stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
-        class="lucide lucide-graduation-cap text-black">
-        <path
-          d="M21.42 10.922a1 1 0 0 0-.019-1.838L12.83 5.18a2 2 0 0 0-1.66 0L2.6 9.08a1 1 0 0 0 0 1.832l8.57 3.908a2 2 0 0 0 1.66 0z" />
-        <path d="M22 10v6" />
-        <path d="M6 12.5V16a6 3 0 0 0 12 0v-3.5" />
-      </svg>
-    </div> -->
+  <Notification :openNoti="openNotification"/>
+  <aside class="flex flex-col h-screen w-20 p-4 fixed left-0 top-0 bg-white shadow-lg z-50">
+    <!-- Logo -->
+    <div class="flex justify-center mb-8">
+      <div class="text-2xl font-bold text-primary cursor-pointer" @click="navigateTo('/')">🚀</div>
+    </div>
 
-    <!-- เครื่องมือหลัก -->
-    <div class="flex flex-col items-center flex-grow space-y-6 ">
+    <!-- Main Navigation -->
+    <div class="flex flex-col items-center justify-center flex-grow space-y-6">
       <!-- Home -->
-      <button class="text-gray-700 p-2 rounded-md hover:bg-gray-300">
-        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="none" stroke="currentColor"
-          stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-house">
-          <path d="M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8" />
-          <path
-            d="M3 10a2 2 0 0 1 .709-1.528l7-5.999a2 2 0 0 1 2.582 0l7 5.999A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" />
-        </svg>
+      <button 
+        @click="navigateTo('/')"
+        class="p-3 rounded-xl hover:bg-gray-100 transition-colors duration-200 group"
+        :class="{ 'bg-gray-100': $route.path === '/' }"
+      >
+      <PhHouse :size="24" />
       </button>
 
       <!-- Search -->
-       
-      <button class="text-gray-700 p-2 rounded-md hover:bg-gray-300">
-        <svg xmlns="http://www.w3.org/2000/svg" class="w-6 h-6 mx-auto" fill="none" viewBox="0 0 24 24"
-          stroke="currentColor">
-          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-            d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
-        </svg>
+      <button 
+        @click="navigateTo('/search')"
+        class="p-3 rounded-xl hover:bg-gray-100 transition-colors duration-200 group"
+        :class="{ 'bg-gray-100': $route.path === '/search' }"
+      >
+      <PhMagnifyingGlass :size="24" />
       </button>
 
       <!-- New Post -->
-      <button class="text-gray-700 p-2 rounded-md hover:bg-gray-300">
-        <svg xmlns="http://www.w3.org/2000/svg" class="w-6 h-6 mx-auto" fill="none" viewBox="0 0 24 24"
-          stroke="currentColor">
-          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4" />
-        </svg>
+       
+      <button
+        @click="navigateTo('/create-post')"
+        class="p-3 rounded-xl hover:bg-gray-100 transition-colors duration-200 group"
+        :class="{ 'bg-gray-100': $route.path === '/create-post' }"
+      >
+      <PhPlus :size="24" />
       </button>
 
-      <!--  Notifications -->
-   
-      <button @click="toggleNotification" class="text-gray-700 p-2 rounded-md hover:bg-gray-300">
-        <svg xmlns="http://www.w3.org/2000/svg" class="w-6 h-6 mx-auto" fill="none" viewBox="0 0 24 24"
-          stroke="currentColor">
-          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-            d="M4.318 6.318a4.5 4.5 0 016.364 0L12 7.636l1.318-1.318a4.5 4.5 0 116.364 6.364L12 21.682 4.318 12.682a4.5 4.5 0 010-6.364z" />
-        </svg>
+      <!-- Notifications -->
+      <button 
+        v-if="user"
+        @click="toggleNotification" 
+        class="p-3 rounded-xl hover:bg-gray-100 transition-colors duration-200 group"
+        :class="{ 'bg-gray-100': openNotification }"
+      >
+      <PhHeart :size="24" />
       </button>
-   
 
       <!-- Profile -->
-      <router-link to ='my-profile' v-if="user">
-        <button class="text-gray-700 p-2 rounded-md hover:bg-gray-300">
-          <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="none" stroke="currentColor"
-            stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-user-round">
-            <circle cx="12" cy="8" r="5" />
-            <path d="M20 21a8 8 0 0 0-16 0" />
-          </svg>
-        </button>
-      </router-link>
+      <button 
+        v-if="user"
+        @click="navigateTo('/my-profile')"
+        class="p-3 rounded-xl hover:bg-gray-100 transition-colors duration-200 group"
+        :class="{ 'bg-gray-100': $route.path === '/my-profile' }"
+      >
+        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="none" stroke="currentColor"
+          stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-user-round group-hover:text-primary">
+          <circle cx="12" cy="8" r="5" />
+          <path d="M20 21a8 8 0 0 0-16 0" />
+        </svg>
+      </button>
+
+      <!-- Login -->
+      <button 
+        v-if="!user"
+        @click="handleLogin"
+        class="p-3 rounded-xl hover:bg-gray-100 transition-colors duration-200 group"
+        :class="{ 'bg-gray-100': $route.path === '/login' }"
+      >
+        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="none" stroke="currentColor"
+          stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-log-in group-hover:text-primary">
+          <path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4" />
+          <polyline points="10 17 15 12 10 7" />
+          <line x1="15" y1="12" x2="3" y2="12" />
+        </svg>
+      </button>
+
+      <!-- Logout -->
+      <button 
+        v-if="user"
+        @click="handleLogout"
+        class="p-3 rounded-xl hover:bg-gray-100 transition-colors duration-200 group"
+      >
+      <PhSignOut :size="24" />    
+      </button>
     </div>
-    <MainMenu @sendThemeEvent="sendThemeFromSideBar"/>
+
+    <!-- Theme Menu -->
+    <div class="mt-auto">
+      <MainMenu @sendThemeEvent="sendThemeFromSideBar"/>
+    </div>
   </aside>
- 
 </template>
+
+<style scoped>
+aside {
+  width: 5rem; /* 80px */
+  min-width: 5rem;
+  max-width: 5rem;
+  border-right: 1px solid rgba(0, 0, 0, 0.1);
+  backdrop-filter: blur(10px);
+  background-color: rgba(255, 255, 255, 0.9);
+}
+
+/* Add margin to main content to prevent overlap */
+:deep(main) {
+  margin-left: 5rem;
+}
+
+button {
+  position: relative;
+  overflow: hidden;
+}
+
+button::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 0;
+  height: 0;
+  background: rgba(0, 0, 0, 0.1);
+  border-radius: 50%;
+  transform: translate(-50%, -50%);
+  transition: width 0.3s, height 0.3s;
+}
+
+button:active::after {
+  width: 100px;
+  height: 100px;
+}
+</style>
