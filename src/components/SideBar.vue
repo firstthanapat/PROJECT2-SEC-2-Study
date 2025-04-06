@@ -39,7 +39,7 @@ const handleLogout = () => {
 
 <template>
   <Notification :openNoti="openNotification"/>
-  <aside class="flex flex-col h-screen w-20 p-4 fixed left-0 top-0 bg-white shadow-lg z-50">
+  <aside class="flex flex-col h-screen w-20 p-4 fixed left-0 top-0  shadow-lg z-50">
     <!-- Logo -->
     <div class="flex justify-center mb-8">
       <div class="text-2xl font-bold text-primary cursor-pointer" @click="navigateTo('/')">🚀</div>
@@ -116,7 +116,6 @@ aside {
   max-width: 5rem;
   border-right: 1px solid rgba(0, 0, 0, 0.1);
   backdrop-filter: blur(10px);
-  background-color: rgba(255, 255, 255, 0.9);
 }
 
 /* Add margin to main content to prevent overlap */

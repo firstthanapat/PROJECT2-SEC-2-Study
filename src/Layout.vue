@@ -1,38 +1,42 @@
 <script setup>
-import { ref, onMounted } from "vue";
+import { ref, computed } from "vue";
 import { RouterView } from "vue-router";
 import { AuthenDialog } from "./components/dialogs";
 import SideBar from "./components/SideBar.vue";
 
 const baseTheme = ref(localStorage.getItem("theme") || "light");
+const bgColor = ref(localStorage.getItem("bgColor") || "white");
 
-onMounted(() => {
-  document.querySelector("html").setAttribute("data-theme", baseTheme.value);
-});
+const bgClass = computed(() => `bg-${bgColor.value}`);
 
 const handleThemeChange = (Theme) => {
   baseTheme.value = Theme;
+  if(Theme === "light"){
+    bgColor.value = "white"
+  }else{
+    bgColor.value = "1f2937"
+  }
   localStorage.setItem("theme", Theme);
+  localStorage.setItem("bgColor",bgColor.value);
   console.log("Theme changed to:", Theme);
   console.log(baseTheme.value);
-
-  document.querySelector("html").setAttribute("data-theme", Theme);
 };
-
 </script>
 
 <template>
-  <div>
-    <AuthenDialog />
+  <div :data-theme="baseTheme" :class="bgClass">
+    <AuthenDialog :AuthenTheme="baseTheme" />
     <div class="flex h-screen">
       <!-- Sidebar ด้านซ้าย -->
       <SideBar
         @sendThemeEventToLayout="handleThemeChange"
         class="w-16 shrink-0"
       />
-      <div class="flex flex-col flex-grow ml-20">
+      <div class="flex flex-col flex-grow">
+        <!-- Navbar ด้านบน -->
+        <NavBar class="w-full" />
         <!-- Content  -->
-        <main class="flex-grow">
+        <main class="flex-grow p-6">
           <RouterView />
         </main>
       </div>
