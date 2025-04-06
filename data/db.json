@@ -10,7 +10,9 @@
       "avatar": "vibrent_6.png",
       "createdAt": "2025-03-30T06:16:45.653Z",
       "followers": [],
-      "following": []
+      "following": [
+        "d733"
+      ]
     },
     {
       "id": "9170",
@@ -34,7 +36,9 @@
       "bio": "HandSomeFirst",
       "avatar": "teams_5.png",
       "createdAt": "2025-04-06T15:54:29.725Z",
-      "followers": [],
+      "followers": [
+        "edd8"
+      ],
       "following": [],
       "isPrivate": false
     }
@@ -44,7 +48,7 @@
   "notifications": [
     {
       "id": "ntf1",
-      "type": "follow",
+      "type": "replycomment",
       "fromUserId": "edd8",
       "toUserId": "9170",
       "postId": null,
@@ -53,23 +57,33 @@
       "isRead": false
     },
     {
-      "id": "ntf2",
-      "type": "like",
-      "fromUserId": "9170",
-      "toUserId": "edd8",
-      "postId": "p123",
+      "id": "ntf1743971797948",
+      "type": "followed",
+      "fromUserId": "edd8",
+      "toUserId": "d733",
+      "postId": null,
       "commentId": null,
-      "createdAt": "2025-04-06T13:02:00.000Z",
+      "createdAt": "2025-04-06T20:36:37.948Z",
       "isRead": false
     },
     {
-      "id": "d733",
-      "type": "like",
-      "fromUserId": "9170",
-      "toUserId": "edd8",
-      "postId": "p123",
+      "id": "ntf1743971938561",
+      "type": "followed",
+      "fromUserId": "d733",
+      "toUserId": "d733",
+      "postId": null,
       "commentId": null,
-      "createdAt": "2025-04-06T13:02:00.000Z",
+      "createdAt": "2025-04-06T20:38:58.561Z",
+      "isRead": false
+    },
+    {
+      "id": "ntf1743972831455",
+      "type": "followed",
+      "fromUserId": "edd8",
+      "toUserId": "d733",
+      "postId": null,
+      "commentId": null,
+      "createdAt": "2025-04-06T20:53:51.455Z",
       "isRead": false
     }
   ]

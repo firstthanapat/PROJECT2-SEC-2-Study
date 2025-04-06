@@ -4,6 +4,7 @@ import { useRoute, useRouter } from 'vue-router';
 import { Fetcher } from "@/libs";
 import Profile from '@/components/profile/Profile.vue';
 import { useAuthDataStore } from '@/stores';
+import { createNotification } from '@/utils/notification';
 
 const route = useRoute();
 const router = useRouter();
@@ -70,6 +71,7 @@ const handleFollow = async () => {
       }
       if (!profileUser.followers.includes(currentUser.id)) {
         profileUser.followers.push(currentUser.id);
+        await createNotification('followed', currentUser.id, profileUser.id);
       }
     }
     
