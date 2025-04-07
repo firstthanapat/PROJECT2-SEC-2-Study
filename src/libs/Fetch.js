@@ -151,4 +151,11 @@ async function deleteComment(url,id) {
     return { error: true, message: error.message };
   }
 }
-export { getPost, addPost, deletePost, editPost, getDraft, addDraft, deleteDraft, getComment, addComment, editComment, deleteComment }
+async function getPostById(url) {
+  const res = await fetch(url);
+  if (!res.ok) {
+    throw new Error("ไม่พบโพสต์");
+  }
+  return await res.json();
+}
+export { getPost, addPost, deletePost, editPost, getDraft, addDraft, deleteDraft, getComment, addComment, editComment, deleteComment ,getPostById}

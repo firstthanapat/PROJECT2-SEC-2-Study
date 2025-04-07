@@ -57,10 +57,10 @@ const ShowPageDot = () => {
 </script>
 
 <template>
-  <div class="flex flex-col" >
+  <div class="flex flex-col">
     <div class="flex ">
       <div class="mr-3">
-        <img  :src="`images/avatars/${props.post.avatar}`" alt="Avatar" class="w-10 h-10 rounded-full" />
+        <img :src="`images/avatars/${props.post.avatar}`" alt="Avatar" class="w-10 h-10 rounded-full" />
       </div>
       <div class="w-150">
         <div class="flex flex-row justify-between w-full">
@@ -71,36 +71,33 @@ const ShowPageDot = () => {
             </p>
           </div>
           <div class="p-auto relative" @click="ShowPageDot">
-            <PhDotsThreeVertical
-              :size="20"
-              weight="bold"
-              class="cursor-pointer"
-            />
-            <ul
-              v-if="swithdot"
-              class="absolute right-0 botton-0 mt-1 menu menu-xs bg-base-200 rounded-box w-40 shadow-lg"
-            >
+            <PhDotsThreeVertical :size="20" weight="bold" class="cursor-pointer" />
+            <ul v-if="swithdot"
+              class="absolute right-0 botton-0 mt-1 menu menu-xs bg-base-200 rounded-box w-40 shadow-lg">
               <li class=" " @click="$emit('edit',props.post)" v-if="authStore.user.username === post.username">
-                <a class="flex justify-between" ><p class="text-sm">Edit</p>
-                <PhPen :size="18" weight="bold"/> </a>
+                <a class="flex justify-between">
+                  <p class="text-sm">Edit</p>
+                  <PhPen :size="18" weight="bold" />
+                </a>
               </li>
               <li>
-                <a class="text-sm flex justify-between mt-2"
-                  ><p>Save</p>
-                  <PhBookmarkSimple :size="18" weight="bold"
-                /></a>
+                <a class="text-sm flex justify-between mt-2">
+                  <p>Save</p>
+                  <PhBookmarkSimple :size="18" weight="bold" />
+                </a>
               </li>
               <li class=" mt-2">
-                <a class="flex justify-between"
-                  ><p class="text-sm">Report</p>
-                  <PhWarning :size="18" weight="bold"
-                /></a>
+                <a class="flex justify-between">
+                  <p class="text-sm">Report</p>
+                  <PhWarning :size="18" weight="bold" />
+                </a>
               </li>
-              <li class="text-red-600 mt-2" @click="$emit('delete',props.post)" v-if="authStore.user.username === post.username">
-                <a class="flex justify-between"
-                  ><p class="text-sm">Delete</p>
-                  <PhTrash :size="18" weight="bold"
-                /></a>
+              <li class="text-red-600 mt-2" @click="$emit('delete',props.post)"
+                v-if="authStore.user.username === post.username">
+                <a class="flex justify-between">
+                  <p class="text-sm">Delete</p>
+                  <PhTrash :size="18" weight="bold" />
+                </a>
               </li>
             </ul>
           </div>
@@ -115,18 +112,14 @@ const ShowPageDot = () => {
         </div>
         <div class="pt-5 flex flex-row items-center space-x-3">
           <div class="flex flex-row items-center w-15" @click="toggleLike">
-            <PhHeart
-              :size="28"
-              color="#b42b5d"
-              weight="fill"
-              v-if="post.isLiked"
-              class="text-red-500 cursor-pointer"
-            />
+            <PhHeart :size="28" color="#b42b5d" weight="fill" v-if="post.isLiked" class="text-red-500 cursor-pointer" />
             <PhHeart :size="28" weight="bold" v-else class="cursor-pointer" />
             <p class="ml-2">{{ post.likes }}</p>
           </div>
           <div class="flex flex-row items-center flex-shrink-0">
-            <PhChat :size="28" weight="bold" class="cursor-pointer" />
+            <router-link :to="{ name: 'postComment', params: { id: post.id } }" >
+              <PhChat :size="28" weight="bold" class="cursor-pointer" />
+            </router-link>
             <p class="ml-2">1</p>
           </div>
         </div>

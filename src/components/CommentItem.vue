@@ -1,8 +1,9 @@
 <script setup>
 import { ref, defineProps } from 'vue';
+import { useAuthDataStore } from "@/stores/auth-data";
 import { PhUserCircle, PhDotsThreeVertical, PhTrash, PhPen, PhThumbsUp, PhThumbsDown, PhArrowElbowDownRight } from "@phosphor-icons/vue";
-defineEmits(['delete','edit']);
-
+defineEmits(['edit','delete']) 
+const authStore = useAuthDataStore();
 const props = defineProps({
   comment: {
     type: Object,
@@ -36,20 +37,20 @@ const ShowPageDot = () => {
 <template>
   <div class="flex flex-col border border-gray-300 shadow-md rounded-xl p-4 mt-4">
     <div class="flex items-start">
-      <PhUserCircle :size="40" weight="bold" class="mr-3" />
+      <img :src="`/images/avatars/${props.comment.avatar}`" alt="Avatar" class="w-10 h-10 rounded-full" />
       <div class="w-full">
         <div class="flex justify-between items-center">
           <div class="flex items-center">
-            <h2 class="font-bold mr-2">{{ comment.name }}</h2>
+            <h2 class="font-bold mr-2">{{ comment.username }}</h2>
             <p class="text-gray-400 text-sm">{{ formatTime(comment.timestamp) }}</p>
           </div>
           <div class="relative">
-            <PhDotsThreeVertical :size="20" weight="bold" class="cursor-pointer" @click="ShowPageDot" />
+            <PhDotsThreeVertical :size="20" weight="bold" class="cursor-pointer" @click="ShowPageDot" v-if="authStore.user.username === comment.username" />
             <ul v-if="swithdot" class="absolute right-0 mt-1 menu menu-xs bg-base-200 rounded-box w-40 shadow-lg">
               <li @click="$emit('edit', comment)">
                 <a class="flex justify-between"><p class="text-sm">Edit</p><PhPen :size="18" /></a>
               </li>
-              <li class="text-red-600 mt-2" @click="$emit('delete', comment)">
+              <li class="text-red-600 mt-2" @click="$emit('delete', comment.id)" v-if="authStore.user.username === comment.username">
                 <a class="flex justify-between"><p class="text-sm">Delete</p><PhTrash :size="18" /></a>
               </li>
             </ul>

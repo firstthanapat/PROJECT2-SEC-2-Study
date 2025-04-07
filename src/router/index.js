@@ -7,7 +7,7 @@ import Search from '@/views/Search.vue';
 import Notification from '@/components/Notification.vue';
 import MyProfile from '@/views/MyProfile.vue';
 import OtherProfile from '../views/OtherProfile.vue';
-
+import PostComment from '@/components/PostComment.vue';
 const router = createRouter({
   history: createWebHistory(import.meta.env.BASE_URL),
   routes: [
@@ -62,7 +62,13 @@ const router = createRouter({
       path: '/admin/user/:id',
       name: 'AdminUserDetail',
       component: () => import('@/views/AdminUserDetail.vue')
-    }
+    },
+    {
+      path: '/post/:id',
+      name: 'postComment', 
+      component: PostComment,
+      props: true, 
+    },
   ],
 })
 
