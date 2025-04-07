@@ -76,7 +76,11 @@ const handleSearch = async (query) => {
 // Navigation
 const handleUserClick = (user) => {
   addToRecentSearches(user);
-  router.push(`/users/${user.id}`);
+  if (user.isOwnProfile) {
+    router.push('/my-profile');
+  } else {
+    router.push(`/users/${user.id}`);
+  }
 };
 
 // Lifecycle Hooks
