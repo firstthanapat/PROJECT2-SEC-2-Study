@@ -2,6 +2,8 @@
 import { ref, onMounted, watch } from 'vue';
 import { useRouter } from 'vue-router';
 import UserCard from '@/components/UserCard.vue';
+import { Fetcher } from "@/libs";
+import { useAuthDataStore } from '@/stores';
 
 const props = defineProps({
   isOpen: {
@@ -24,6 +26,7 @@ const props = defineProps({
 });
 
 const router = useRouter();
+const authStore = useAuthDataStore();
 const connections = ref([]);
 const isLoading = ref(true);
 const error = ref(null);
@@ -33,16 +36,21 @@ const fetchConnections = async () => {
     isLoading.value = true;
     error.value = null;
     
-    // Get all users from db.json
-    const response = await fetch('/db.json');
-    if (!response.ok) throw new Error('Failed to fetch users');
-    const data = await response.json();
-    
     // Get user IDs from followers/following array
     const userIds = props.type === 'followers' ? props.user.followers : props.user.following;
     
-    // Filter users from db.json based on IDs
-    connections.value = data.users.filter(user => userIds.includes(user.id));
+    // Fetch each user's data
+    const userPromises = userIds.map(id => Fetcher.user.get(id));
+    const responses = await Promise.all(userPromises);
+    
+    // Filter out failed responses and parse JSON
+    const users = await Promise.all(
+      responses
+        .filter(response => response.ok)
+        .map(response => response.json())
+    );
+    
+    connections.value = users;
   } catch (err) {
     error.value = `Failed to load ${props.type}`;
     console.error(err);

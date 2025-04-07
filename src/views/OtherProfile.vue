@@ -1,12 +1,11 @@
 <script setup>
 import { ref, onMounted, computed } from 'vue';
-import { useRoute, useRouter } from 'vue-router';
+import { useRoute } from 'vue-router';
 import { Fetcher } from "@/libs";
 import Profile from '@/components/profile/Profile.vue';
 import { useAuthDataStore } from '@/stores';
 
 const route = useRoute();
-const router = useRouter();
 const authStore = useAuthDataStore();
 const user = ref(null);
 const isLoading = ref(true);
@@ -65,11 +64,22 @@ const handleFollow = async () => {
       profileUser.followers = profileUser.followers.filter(id => id !== currentUser.id);
     } else {
       // Follow
-      if (!currentUser.following.includes(profileUser.id)) {
-        currentUser.following.push(profileUser.id);
-      }
-      if (!profileUser.followers.includes(currentUser.id)) {
-        profileUser.followers.push(currentUser.id);
+      if (profileUser.isPrivate) {
+        // For private profiles, add to pending followers
+        if (!profileUser.pendingFollowers) {
+          profileUser.pendingFollowers = [];
+        }
+        if (!profileUser.pendingFollowers.includes(currentUser.id)) {
+          profileUser.pendingFollowers.push(currentUser.id);
+        }
+      } else {
+        // For public profiles, follow directly
+        if (!currentUser.following.includes(profileUser.id)) {
+          currentUser.following.push(profileUser.id);
+        }
+        if (!profileUser.followers.includes(currentUser.id)) {
+          profileUser.followers.push(currentUser.id);
+        }
       }
     }
     

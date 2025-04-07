@@ -45,6 +45,17 @@ const router = useRouter();
 const isConnectionsModalOpen = ref(false);
 const connectionsModalType = ref('followers');
 
+// Computed property for follow button text
+const followButtonText = computed(() => {
+  if (props.isFollowing) {
+    return 'Unfollow';
+  }
+  if (props.user.isPrivate && props.user.pendingFollowers?.includes(authStore.user?.id)) {
+    return 'Requested';
+  }
+  return 'Follow';
+});
+
 // Open connections modal
 const openConnectionsModal = (type) => {
   connectionsModalType.value = type;
@@ -84,10 +95,10 @@ const openConnectionsModal = (type) => {
               </p>
             </div>
             <div class="flex items-center gap-2">
-              <p class="text-sm text-gray-500">
+              <p class="text-sm text-gray-500 cursor-pointer hover:text-primary" @click="openConnectionsModal('followers')">
                 {{ props.user.followers.length }} followers
               </p>
-              <p class="text-sm text-gray-500">
+              <p class="text-sm text-gray-500 cursor-pointer hover:text-primary" @click="openConnectionsModal('following')">
                 {{ props.user.following.length }} following
               </p>
             </div>
@@ -110,9 +121,17 @@ const openConnectionsModal = (type) => {
           </button>
         </div>
         <div class="ml-auto flex gap-2" v-else>
-          <button class="btn btn-sm btn-outline" @click="props.onFollow">
-            <PhHeart class="w-4 h-4 text-gray-500" />
-            {{ props.isFollowing ? 'Unfollow' : 'Follow' }}
+          <button 
+            class="btn btn-sm btn-outline" 
+            @click="props.onFollow"
+            :class="{
+              'btn-primary': followButtonText === 'Follow',
+              'btn-error': followButtonText === 'Unfollow',
+              'btn-warning': followButtonText === 'Requested'
+            }"
+          >
+            <PhHeart class="w-4 h-4" />
+            {{ followButtonText }}
           </button>
         </div>
       </div>
