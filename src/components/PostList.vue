@@ -1,12 +1,9 @@
 <script setup>
-import { ref, onMounted } from "vue";
+import { ref, onMounted, computed } from "vue";
 import PostItem from "./PostItem.vue";
 import PostForm from "./PostForm.vue";
 import { getPost, addPost, editPost, deletePost, getDraft, addDraft, deleteDraft } from "../libs/Fetch";
 import { useAuthDataStore } from "@/stores/auth-data";
-
-
-import { PhUserCircle } from "@phosphor-icons/vue";
 
 const posts = ref([]);
 const hashtag = ref([]);
@@ -19,12 +16,16 @@ const authStore = useAuthDataStore();
 
 onMounted(async () => {
   try {
+    if (!authStore.user) {
+      console.error("User is not logged in");
+      return;
+    }
     posts.value = await getPost(`${import.meta.env.VITE_API_URL}/posts`);
     draft.value = await getDraft(`${import.meta.env.VITE_API_URL}/draft`);
 
     allpost.value = posts;
   } catch (error) {
-    console.log(error);
+    console.log("Error fetching data:",error);
   }
 });
 
@@ -52,9 +53,6 @@ const setEditPost = async (post) => {
 };
 
 const updateProduct = async (post) => {
-  console.log("test update");
-  console.log(post);
-
   post.id = String(post.id);
 
   const editedItem = await editPost(
@@ -80,7 +78,6 @@ const removePost = async (post) => {
       post.id
     );
 
-    // ค้นหา index ของโพสต์ที่จะลบ
     const updatedIndex = posts.value.findIndex(
       (item) => String(item.id) === String(post.id)
     );
@@ -88,8 +85,6 @@ const removePost = async (post) => {
     if (updatedIndex !== -1) {
       posts.value.splice(updatedIndex, 1);
     }
-
-    console.log(result.message);
   } catch (error) {
     console.error(error.message);
   }
@@ -107,20 +102,22 @@ const addToDraft = async (post)=>{
 }
 
 const removeDraft = async (id) => {
-  try {
-    console.log(id);
-    
+  try {    
     const result = await deleteDraft(
       `${import.meta.env.VITE_API_URL}/draft`,
       id
     );
     draft.value = draft.value.filter(d => d.id !== id);
 
-    console.log(result.message);
   } catch (error) {
     console.error(error.message);
   }
 }
+
+
+const shuffledPosts = computed(() => {
+  return posts.value.sort(() => Math.random() - 0.5);
+});
 </script>
 
 <template>
@@ -132,7 +129,7 @@ const removeDraft = async (id) => {
         <div class="h-10 w-full flex justify-between items-center">
           <div class="flex justify-center items-center">
             <div class="mr-3">
-              <img  :src="`images/avatars/${authStore.user.avatar}`" alt="Avatar" class="w-10 h-10 rounded-full" />
+              <img v-if="authStore.user && authStore.user.avatar"  :src="`images/avatars/${authStore.user.avatar}`" alt="Avatar" class="w-10 h-10 rounded-full" />
             </div>
             <div @click="setEditPost" class="w-130 h-10 flex items-center cursor-text" >
               <span
@@ -149,7 +146,7 @@ const removeDraft = async (id) => {
       </div>
       <div
         class="max-w-180 m-auto  bg-white border border-gray-200 p-6 h-55 flex items-center"
-        v-for="(post, index) in posts"
+        v-for="(post, index) in shuffledPosts"
         :key="index"
       >
         <PostItem
