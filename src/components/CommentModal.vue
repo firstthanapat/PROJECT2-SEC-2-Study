@@ -16,7 +16,9 @@ const commentData = ref({
   timestamp: props.selectedComment?.timestamp
     ? new Date(props.selectedComment.timestamp).toISOString()
     : new Date().toISOString(),
+  postId: props.selectedComment?.postId || null,  
 });
+
 
 watch(() => props.selectedComment, (newValue) => {
   commentData.value = {
@@ -40,6 +42,7 @@ const submitComment = () => {
       username: commentData.value.username,
       avatar: commentData.value.avatar,
       timestamp: new Date().toISOString(),
+      postId: commentData.value.postId,
     });
     commentData.value.text = ""; 
   }

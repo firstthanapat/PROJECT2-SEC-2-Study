@@ -11,30 +11,32 @@ const post = ref(null);
 const comments = ref([]);
 const showCommentModal = ref(false);
 const selectedComment = ref(null);
-
 onMounted(async () => {
   try {
     const id = route.params.id;
     post.value = await getPostById(`${import.meta.env.VITE_API_URL}/posts/${id}`);
-    comments.value = await getComment(`${import.meta.env.VITE_API_URL}/comments`);
+    comments.value = await getComment(`${import.meta.env.VITE_API_URL}/comments`, post.value.id);
   } catch (error) {
     console.error(error);
   }
 });
 
-const openModal = (comment = null) => {
-  selectedComment.value = comment || { id: '', text: '', timestamp: null };  
-  showCommentModal.value = true;
-};
 
+
+const openModal = (comment = null) => {
+  selectedComment.value = comment || { id: '', text: '', timestamp: null };
+  showCommentModal.value = true; 
+};
 const closeModal = () => {
   showCommentModal.value = false;
 };
 
 const addNewComment = async (comment) => {
   try {
-    const addedItem = await addComment(`${import.meta.env.VITE_API_URL}/comments`, comment);
+    const commentWithPostId = { ...comment, postId: post.value.id }; 
+    const addedItem = await addComment(`${import.meta.env.VITE_API_URL}/comments`, commentWithPostId);
     comments.value.push(addedItem);
+    comments.value = comments.value.filter(comment => comment.postId === post.value.id);
     showCommentModal.value = false;
   } catch (error) {
     console.error(error);
@@ -48,11 +50,13 @@ const updateComment = async (comment) => {
     if (index !== -1) {
       comments.value.splice(index, 1, editedItem);
     }
+    comments.value = comments.value.filter(comment => comment.postId === post.value.id);
     showCommentModal.value = false;
   } catch (error) {
     console.error(error);
   }
 };
+
 
 const removeComment = async (id) => {
   try {
@@ -127,7 +131,7 @@ function formatDate(dateStr) {
             :selectedComment="selectedComment"
           />
         </div>
-        <div v-else class="text-gray-500 text-center">กำลังโหลด...</div>
+        <div v-else class="text-gray-500 text-center">Loading...</div>
       </div>
     </div>
   </template>

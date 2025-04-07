@@ -120,7 +120,6 @@ const ShowPageDot = () => {
             <router-link :to="{ name: 'postComment', params: { id: post.id } }" >
               <PhChat :size="28" weight="bold" class="cursor-pointer" />
             </router-link>
-            <p class="ml-2">1</p>
           </div>
         </div>
       </div>

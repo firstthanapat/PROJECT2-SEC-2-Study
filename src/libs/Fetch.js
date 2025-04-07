@@ -96,17 +96,21 @@ async function deleteDraft(url, postId) {
     throw new Error('Cannot delete post');
   }
 }  
-async function getComment(url) { 
+async function getComment(url, postId) { 
   try {
     const response = await fetch(url);
     if (!response.ok) throw new Error(`HTTP error! Status: ${response.status}`);
-      
-    return await response.json();
+    
+    const comments = await response.json();
+    
+    // กรอง comments ตาม postId
+    return comments.filter(comment => comment.postId === postId);
   } catch (error) {
     console.error('Error fetching comments:', error.message);
     return [];
   }
 }
+
 async function addComment(url, comment) {
   try {
     const response = await fetch(url, {
@@ -154,7 +158,7 @@ async function deleteComment(url,id) {
 async function getPostById(url) {
   const res = await fetch(url);
   if (!res.ok) {
-    throw new Error("ไม่พบโพสต์");
+    throw new Error("Post Not Found");
   }
   return await res.json();
 }
