@@ -4,6 +4,7 @@ import { useRoute } from 'vue-router';
 import { Fetcher } from "@/libs";
 import Profile from '@/components/profile/Profile.vue';
 import { useAuthDataStore } from '@/stores';
+import { createNotification } from '@/utils/notification';
 
 const route = useRoute();
 const authStore = useAuthDataStore();
@@ -64,6 +65,7 @@ const handleFollow = async () => {
       profileUser.followers = profileUser.followers.filter(id => id !== currentUser.id);
     } else {
       // Follow
+<<<<<<< HEAD
       if (profileUser.isPrivate) {
         // For private profiles, add to pending followers
         if (!profileUser.pendingFollowers) {
@@ -80,6 +82,14 @@ const handleFollow = async () => {
         if (!profileUser.followers.includes(currentUser.id)) {
           profileUser.followers.push(currentUser.id);
         }
+=======
+      if (!currentUser.following.includes(profileUser.id)) {
+        currentUser.following.push(profileUser.id);
+      }
+      if (!profileUser.followers.includes(currentUser.id)) {
+        profileUser.followers.push(currentUser.id);
+        await createNotification('followed', currentUser.id, profileUser.id);
+>>>>>>> origin/103
       }
     }
     
