@@ -71,6 +71,7 @@ const addPost = () => {
   newProduct.value.timestamp = new Date().toISOString();
   newProduct.value.userid = authStore.user.id
   newProduct.value.username = authStore.user?.username || "anonymous";
+  newProduct.value.avatar = authStore.user.avatar;
 
   allPost.value.push({ ...newProduct.value });
   emit("addNewProduct", { ...newProduct.value });
@@ -98,6 +99,8 @@ const editPost = () => {
   newProduct.value.timestamp = new Date().toISOString();
   newProduct.value.userid = authStore.user.id;
   newProduct.value.username = authStore.user?.username || "anonymous";
+  newProduct.value.avatar = authStore.user.avatar;
+
 
   // ตรวจสอบว่าโพสต์ที่จะแก้ไขมี id หรือไม่
   if (postedit.value.id) {

@@ -132,7 +132,7 @@ const removeDraft = async (id) => {
         <div class="h-10 w-full flex justify-between items-center">
           <div class="flex justify-center items-center">
             <div class="mr-3">
-              <img :src="`images/avatars/${authStore.user.avatar}`" alt="Avatar" class="w-10 h-10 rounded-full" />
+              <img  :src="`images/avatars/${authStore.user.avatar}`" alt="Avatar" class="w-10 h-10 rounded-full" />
             </div>
             <div @click="setEditPost" class="w-130 h-10 flex items-center cursor-text" >
               <span

@@ -24,9 +24,9 @@ const handleThemeChange = (Theme) => {
 </script>
 
 <template>
-  <div :data-theme="baseTheme" :class="bgClass">
+  <div :data-theme="baseTheme" :class="bgClass" class="overflow-x-hidden">
     <AuthenDialog :AuthenTheme="baseTheme" />
-    <div class="flex h-screen">
+    <div class="flex h-full">
       <!-- Sidebar ด้านซ้าย -->
       <SideBar
         @sendThemeEventToLayout="handleThemeChange"
