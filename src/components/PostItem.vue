@@ -1,10 +1,10 @@
 <script setup>
 import { ref } from "vue";
+import { useAuthDataStore } from "@/stores/auth-data";
 
 import {
   PhHeart,
   PhChat,
-  PhUserCircle,
   PhDotsThreeVertical,
   PhWarning,
   PhBookmarkSimple,
@@ -13,8 +13,8 @@ import {
 } from "@phosphor-icons/vue";
 
 const swithdot = ref(false);
-console.log(swithdot.value);
-
+const authStore = useAuthDataStore();
+ 
 const props = defineProps({
   post: {
     type: Object,
@@ -54,6 +54,8 @@ const formatTime = (timestamp) => {
 
 const ShowPageDot = () => {
   swithdot.value = !swithdot.value;
+
+  
   console.log(props.post);
 };
 
@@ -61,14 +63,14 @@ const ShowPageDot = () => {
 
 <template>
   <div class="flex flex-col" >
-    <div class="flex">
+    <div class="flex ">
       <div class="mr-3">
-        <PhUserCircle :size="40" weight="bold" />
+        <img :src="`images/avatars/${authStore.user.avatar}`" alt="Avatar" class="w-10 h-10 rounded-full" />
       </div>
       <div class="w-150">
         <div class="flex flex-row justify-between w-full">
-          <div class="flex items-center mb-3">
-            <h2 class="font-bold mr-2">{{ post.name }}</h2>
+          <div class="flex items-center mb-2">
+            <h2 class="font-bold mr-2">{{ post.username }}</h2>
             <p class="text-gray-400">
               {{ formatTime(post.timestamp) }}
             </p>
@@ -83,7 +85,7 @@ const ShowPageDot = () => {
               v-if="swithdot"
               class="absolute right-0 botton-0 mt-1 menu menu-xs bg-base-200 rounded-box w-40 shadow-lg"
             >
-              <li class=" " @click="$emit('edit',props.post)">
+              <li class=" " @click="$emit('edit',props.post)" v-if="authStore.user.username === post.username">
                 <a class="flex justify-between" ><p class="text-sm">Edit</p>
                 <PhPen :size="18" weight="bold"/> </a>
               </li>
@@ -99,7 +101,7 @@ const ShowPageDot = () => {
                   <PhWarning :size="18" weight="bold"
                 /></a>
               </li>
-              <li class="text-red-600 mt-2" @click="$emit('delete',props.post)">
+              <li class="text-red-600 mt-2" @click="$emit('delete',props.post)" v-if="authStore.user.username === post.username">
                 <a class="flex justify-between"
                   ><p class="text-sm">Delete</p>
                   <PhTrash :size="18" weight="bold"
@@ -111,7 +113,7 @@ const ShowPageDot = () => {
         <p class="max-w-120 whitespace-pre-wrap">
           {{ post.content }}
         </p>
-        <div class="flex flex-row w-20">
+        <div class="flex flex-row w-20 mt-2">
           <div v-for="hashtag in post.hashtags" class="mr-2">
             <p class="font-bold flex">{{ hashtag }}</p>
           </div>

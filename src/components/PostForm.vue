@@ -1,6 +1,7 @@
 <script setup>
 import { ref, computed, defineProps, defineEmits, watch } from "vue";
 import { PhX, PhBookmarksSimple, PhUserCircle } from "@phosphor-icons/vue";
+import { useAuthDataStore } from "@/stores/auth-data";
 
 const props = defineProps({
   activeProduct: {
@@ -8,69 +9,115 @@ const props = defineProps({
   },
   allpost: {
     type: Array,
-    default: () => [] 
-  }
+    default: () => [],
+  },
+  alldraft: {
+    type: Array,
+  },
 });
 
-const emit = defineEmits(["close", "post", "addNewProduct", "addNewHashtag", "editPost"]);
+const emit = defineEmits([
+  "close",
+  "post",
+  "addNewProduct",
+  "addNewHashtag",
+  "editPost",
+  "sentDraft"
+]);
 
 const selectedTags = ref([]);
 const searchTag = ref("");
-const allPost = ref(props.allpost || []); 
-const postedit = ref(props.activeProduct || {}); 
-
+const allPost = ref(props.allpost || []);
+const postedit = ref(props.activeProduct || {});
+const authStore = useAuthDataStore();
+const drafts = ref(props.alldraft || []);
 
 const newProduct = ref({
-  id: '',
+  id: "",
   content: "",
   timestamp: null,
   hashtags: [],
 });
 
-const closeForm = () => { 
-  console.log("Closing form...", postedit.value, newProduct.value);
+const closeForm = () => {
   emit("close");
+};
+const generateNewId = () => {
+  const usedIds = new Set([
+    ...allPost.value.map(p => p.id), // รวม id จาก allPost
+    ...drafts.value.map(d => d.id)   // รวม id จาก drafts
+  ]);
+
+  let id = 1;
+  // เช็คหาค่า id ที่ยังไม่ได้ใช้
+  while (usedIds.has(String(id))) {
+    id++;  // เพิ่ม id ไปเรื่อยๆ จนกว่า id จะไม่ซ้ำ
+  }
+
+  return String(id);  // ส่งกลับเป็น id ที่ไม่ซ้ำ
 };
 
 const addPost = () => {
   if (newProduct.value.content.trim() === "") return;
 
-  newProduct.value.id = String(allPost.value.length + 1);
+  console.log(newProduct.value);
+  
+  if (!newProduct.value.id || newProduct.value.id.trim() === "") {
+    newProduct.value.id = generateNewId()
+  }
+  console.log(newProduct.value);
+
   newProduct.value.hashtags = [...selectedTags.value];
   newProduct.value.timestamp = new Date().toISOString();
-
-  console.log("New post created:", newProduct.value);
+  newProduct.value.userid = authStore.user.id
+  newProduct.value.username = authStore.user?.username || "anonymous";
 
   allPost.value.push({ ...newProduct.value });
-
   emit("addNewProduct", { ...newProduct.value });
 
+  const draftId = newProduct.value.id;
+  const isFromDraft = drafts.value.some(d => d.id === draftId);
+  if (isFromDraft) {
+    console.log(isFromDraft);
+    
+    emit("removeDraft", draftId);
+  }
 };
 
-// ฟังก์ชันแก้ไขโพสต์
 const editPost = () => {
+  // ตรวจสอบว่ามีเนื้อหาของโพสต์หรือไม่
   if (newProduct.value.content.trim() === "") return;
 
+  // ตรวจสอบว่าโพสต์มี id หรือไม่
+  if (!newProduct.value.id || newProduct.value.id.trim() === "") {
+    newProduct.value.id = generateNewId();  // สร้าง ID ใหม่ถ้าไม่มี ID
+  }
+
+  // การตั้งค่า hashtags และ timestamp
   newProduct.value.hashtags = [...selectedTags.value];
   newProduct.value.timestamp = new Date().toISOString();
-  newProduct.value.id = postedit.value.id;
+  newProduct.value.userid = authStore.user.id;
+  newProduct.value.username = authStore.user?.username || "anonymous";
 
+  // ตรวจสอบว่าโพสต์ที่จะแก้ไขมี id หรือไม่
   if (postedit.value.id) {
+    // ถ้ามี ID ส่งการแก้ไข
     emit("editPost", { ...newProduct.value });
   } else {
+    // ถ้าไม่มี ID แสดงข้อความเตือน
     console.log("Cannot edit post without an ID.");
   }
 };
 
 const searchTagInput = computed({
-  get: () => selectedTags.value.join(" "), 
+  get: () => selectedTags.value.join(" "),
   set: (val) => {
     selectedTags.value = val
       .split(/\s+/)
-      .map(tag => tag.trim())
-      .filter(tag => tag)
-      .map(tag => (tag.startsWith("#") ? tag : `#${tag}`));
-  }
+      .map((tag) => tag.trim())
+      .filter((tag) => tag)
+      .map((tag) => (tag.startsWith("#") ? tag : `#${tag}`));
+  },
 });
 
 watch(searchTag, (newVal) => {
@@ -79,55 +126,129 @@ watch(searchTag, (newVal) => {
   }
 });
 
-watch(postedit, (newVal) => {
-  console.log("postedit changed:", newVal);
-  
-  if (!newVal.id) {
+watch(
+  postedit,
+  (newVal) => {
+    if (!newVal.id) {
+    } else {
+      newProduct.value = {
+        id: newVal.id,
+        content: newVal.content || "",
+        hashtags: newVal.hashtags || [],
+        timestamp: newVal.timestamp || null,
+      };
+
+      selectedTags.value =
+        newVal.hashtags?.map((tag) =>
+          tag.startsWith("#") ? tag : `#${tag}`
+        ) || [];
+    }
+  },
+  { immediate: true }
+);
+
+const showConfirmPopup = ref(false);
+
+const confirmClose = () => {
+  if (
+    newProduct.value.content.trim() === "" &&
+    selectedTags.value.length === 0
+  ) {
+    closeForm();
   } else {
-
-    newProduct.value = {
-      id: newVal.id,
-      content: newVal.content || "",
-      hashtags: newVal.hashtags || [],
-      timestamp: newVal.timestamp || null,
-    };
-  
-    selectedTags.value = newVal.hashtags?.map(tag => (tag.startsWith("#") ? tag : `#${tag}`)) || [];
+    showConfirmPopup.value = true;
   }
-  
-  console.log("postedit no id:", newVal);
+};
 
-}, { immediate: true });
+const saveToDraft = () => {
+  if (newProduct.value.content.trim() === "") return;
+
+  newProduct.value.id = String(allPost.value.length +  drafts.value.length + 1);
+  newProduct.value.hashtags = [...selectedTags.value];
+  newProduct.value.timestamp = new Date().toISOString();
+  newProduct.value.userid = authStore.user.id
+  newProduct.value.username = authStore.user?.username || "anonymous";
+
+  emit("AddToDraft", { ...newProduct.value });
+  showConfirmPopup.value = false;
+  closeForm();
+};
+
+const dontSave = () => {
+  showConfirmPopup.value = false;
+  closeForm();
+};
+
+const cancelClose = () => {
+  showConfirmPopup.value = false;
+};
+
+const showdraft = ref(false);
+
+const opendraft = () => {
+  showdraft.value = true;
+};
+const closedraft = () => {
+  showdraft.value = false;
+};
+
+const setdraft = (draft) => {
+      newProduct.value = {
+        id: draft.id,
+        content: draft.content || "",
+        hashtags: draft.hashtags || [],
+        timestamp: draft.timestamp || null,
+      };
+
+      selectedTags.value =
+      draft.hashtags?.map((tag) =>
+          tag.startsWith("#") ? tag : `#${tag}`
+        ) || [];
+      closedraft()
+
+}
+
+const userDrafts = computed(() =>
+  drafts.value?.filter((d) => d && d.userid === authStore.user.id) || []
+);
+
+
+
 </script>
 
 <template>
   <div class="fixed inset-0 flex justify-center items-center bg-opacity-50 p-4">
     <div class="absolute inset-0 bg-black opacity-75" @click="closeForm"></div>
 
-    <div class="relative bg-white p-6 rounded-xl shadow-xl w-96 h-100 max-w-full">
-      <div class="flex justify-between items-center mb-4">
+    <div
+      class="relative bg-white p-6 rounded-xl shadow-xl w-96 h-100 max-w-full"
+    >
+      <div class="flex justify-between items-center mb-8">
         <h2 class="text-xl font-bold text-gray-800">
-          {{ postedit.id === undefined ? 'Create Post' : 'Edit Post' }}
+          {{ postedit.id === undefined ? "Create Post" : "Edit Post" }}
         </h2>
         <div class="flex space-x-3">
           <PhBookmarksSimple
             :size="24"
             class="text-gray-500 cursor-pointer hover:text-gray-700"
+            @click="opendraft"
           />
           <PhX
             :size="24"
             class="text-gray-500 cursor-pointer hover:text-red-500"
-            @click="closeForm"
+            @click="confirmClose"
           />
         </div>
       </div>
 
-      <div class="flex items-center space-x-2 mb-4">
-        <PhUserCircle :size="45" />
-        <p class="w-full h-10 p-2 rounded-md">Thanawat Caunukul</p>
+      <div class="flex items-center space-x-2 mb-6">
+        <img :src="`images/avatars/${authStore.user.avatar}`" alt="Avatar" class="w-10 h-10 rounded-full" />
+        <p class="w-full h-10 p-2 rounded-md">{{ authStore.user.username }}</p>
       </div>
 
-      <form @submit.prevent="postedit.id === undefined ? addPost() : editPost()">
+      <form
+        @submit.prevent="postedit.id === undefined ? addPost() : editPost()"
+      >
         <input
           v-model="newProduct.content"
           type="text"
@@ -145,14 +266,17 @@ watch(postedit, (newVal) => {
           />
         </div>
 
-        <div class="flex justify-end mt-4">
-          <button v-if="postedit.id === undefined"
+        <div class="flex justify-end mt-10">
+          <button
+            v-if="postedit.id === undefined"
             type="submit"
             class="bg-blue-500 text-white px-4 py-2 rounded-md hover:bg-blue-600"
+            :class="newProduct.content.length === 0 ? 'bg-gray-400 ' : 'bg-blue-500'"
           >
             Post
           </button>
-          <button v-if="postedit.id !== undefined"
+          <button
+            v-if="postedit.id !== undefined"
             type="submit"
             class="bg-blue-500 text-white px-4 py-2 rounded-md hover:bg-blue-600"
           >
@@ -160,6 +284,83 @@ watch(postedit, (newVal) => {
           </button>
         </div>
       </form>
+      <div
+        v-if="showConfirmPopup"
+        class="fixed inset-0 flex items-center justify-center bg-opacity-50 z-50"
+      >
+        <div
+          class="absolute inset-0 bg-black opacity-75"
+          @click="cancelClose"
+        ></div>
+
+        <div class="relative bg-white p-6 rounded-xl shadow-xl w-80">
+          <div class="flex justify-end flex-col">
+            <div class="flex flex-col rounded-md mb-4">
+              <button
+                @click="saveToDraft"
+                class="bg-gray-300 text-blue-500 px-4 py-2 rounded-md hover:bg-gray-200 mb-1"
+              >
+                Save to Drafts
+              </button>
+              <button
+                @click="dontSave"
+                class="bg-gray-300 text-red-500 px-4 py-2 rounded-md hover:bg-gray-200"
+              >
+                Don't Save
+              </button>
+            </div>
+            <button
+              @click="cancelClose"
+              class="bg-gray-300 text-blue-500 px-4 py-2 rounded-md hover:bg-gray-200"
+            >
+              Keep editing
+            </button>
+          </div>
+        </div>
+      </div>
+      <div
+  v-if="showdraft"
+  class="fixed inset-0 flex items-center justify-center bg-opacity-50 z-50"
+>
+  <div
+    class="absolute inset-0 bg-black opacity-75"
+    @click="closedraft"
+  ></div>
+
+  <div class="relative bg-white rounded-xl shadow-xl w-95  overflow-hidden overflow-y-auto h-100" >
+    <div class="sticky top-0 bg-white z-10 p-4 border-b flex items-center justify-between mb-4">
+      <button
+        @click="closedraft"
+        class="rounded-md p-2 hover:bg-gray-200"
+      >
+        Cancel
+      </button>
+      <div class="absolute left-1/2 transform -translate-x-1/2">
+        <p class="text-center font-semibold">Drafts</p>
+      </div>
+    </div>
+
+    <div class="  px-4 py-1" v-for="draft in userDrafts" :key="draft.id"  >
+      <div v-if="authStore.user.id === draft.userid"  class="mb-3 py-3 px-2 rounded-md hover:bg-gray-300 cursor-pointer" @click="setdraft(draft)">
+        <div class="flex ">
+          <div class="mr-3">
+            <PhUserCircle :size="35" weight="bold" />
+          </div>
+          <div class="w-150">
+            <p class="max-w-120 whitespace-pre-wrap">
+              {{ draft.content }}
+            </p>
+            <div class="flex flex-row w-20 mt-ๅ">
+              <div v-for="hashtag in draft.hashtags" class="mr-2">
+                <p class="font-bold flex">{{ hashtag }}</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
     </div>
   </div>
 </template>
