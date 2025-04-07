@@ -26,12 +26,7 @@ const handleThemeChange = (Theme) => {
 <template>
   <div :data-theme="baseTheme" :class="bgClass" class="overflow-x-hidden">
     <AuthenDialog :AuthenTheme="baseTheme" />
-<<<<<<< HEAD
-    <div class="flex h-screen ml-20">
-=======
-    <div class="flex h-full">
->>>>>>> 6f6dcc90651dc5a9cad7aa8749a179aac5d76820
-      <!-- Sidebar ด้านซ้าย -->
+    <div class="flex h-full ml-4">
       <SideBar
         @sendThemeEventToLayout="handleThemeChange"
         class="w-16 shrink-0"
