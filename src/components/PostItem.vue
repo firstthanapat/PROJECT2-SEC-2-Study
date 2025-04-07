@@ -65,7 +65,7 @@ const ShowPageDot = () => {
   <div class="flex flex-col" >
     <div class="flex ">
       <div class="mr-3">
-        <img :src="`images/avatars/${authStore.user.avatar}`" alt="Avatar" class="w-10 h-10 rounded-full" />
+        <img  :src="`images/avatars/${props.post.avatar}`" alt="Avatar" class="w-10 h-10 rounded-full" />
       </div>
       <div class="w-150">
         <div class="flex flex-row justify-between w-full">
