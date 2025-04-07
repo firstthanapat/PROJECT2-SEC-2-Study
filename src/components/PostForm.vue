@@ -22,7 +22,7 @@ const emit = defineEmits([
   "addNewProduct",
   "addNewHashtag",
   "editPost",
-  "sentDraft"
+  "sentDraft",
 ]);
 
 const selectedTags = ref([]);
@@ -44,32 +44,27 @@ const closeForm = () => {
 };
 const generateNewId = () => {
   const usedIds = new Set([
-    ...allPost.value.map(p => p.id), // รวม id จาก allPost
-    ...drafts.value.map(d => d.id)   // รวม id จาก drafts
+    ...allPost.value.map((p) => p.id),
+    ...drafts.value.map((d) => d.id),
   ]);
 
   let id = 1;
-  // เช็คหาค่า id ที่ยังไม่ได้ใช้
   while (usedIds.has(String(id))) {
-    id++;  // เพิ่ม id ไปเรื่อยๆ จนกว่า id จะไม่ซ้ำ
+    id++;
   }
-
-  return String(id);  // ส่งกลับเป็น id ที่ไม่ซ้ำ
+  return String(id);
 };
 
 const addPost = () => {
   if (newProduct.value.content.trim() === "") return;
 
-  console.log(newProduct.value);
-  
   if (!newProduct.value.id || newProduct.value.id.trim() === "") {
-    newProduct.value.id = generateNewId()
+    newProduct.value.id = generateNewId();
   }
-  console.log(newProduct.value);
 
   newProduct.value.hashtags = [...selectedTags.value];
   newProduct.value.timestamp = new Date().toISOString();
-  newProduct.value.userid = authStore.user.id
+  newProduct.value.userid = authStore.user.id;
   newProduct.value.username = authStore.user?.username || "anonymous";
   newProduct.value.avatar = authStore.user.avatar;
 
@@ -77,37 +72,27 @@ const addPost = () => {
   emit("addNewProduct", { ...newProduct.value });
 
   const draftId = newProduct.value.id;
-  const isFromDraft = drafts.value.some(d => d.id === draftId);
+  const isFromDraft = drafts.value.some((d) => d.id === draftId);
   if (isFromDraft) {
-    console.log(isFromDraft);
-    
     emit("removeDraft", draftId);
   }
 };
 
 const editPost = () => {
-  // ตรวจสอบว่ามีเนื้อหาของโพสต์หรือไม่
   if (newProduct.value.content.trim() === "") return;
 
-  // ตรวจสอบว่าโพสต์มี id หรือไม่
   if (!newProduct.value.id || newProduct.value.id.trim() === "") {
-    newProduct.value.id = generateNewId();  // สร้าง ID ใหม่ถ้าไม่มี ID
+    newProduct.value.id = generateNewId();
   }
-
-  // การตั้งค่า hashtags และ timestamp
   newProduct.value.hashtags = [...selectedTags.value];
   newProduct.value.timestamp = new Date().toISOString();
   newProduct.value.userid = authStore.user.id;
   newProduct.value.username = authStore.user?.username || "anonymous";
   newProduct.value.avatar = authStore.user.avatar;
 
-
-  // ตรวจสอบว่าโพสต์ที่จะแก้ไขมี id หรือไม่
   if (postedit.value.id) {
-    // ถ้ามี ID ส่งการแก้ไข
     emit("editPost", { ...newProduct.value });
   } else {
-    // ถ้าไม่มี ID แสดงข้อความเตือน
     console.log("Cannot edit post without an ID.");
   }
 };
@@ -166,10 +151,10 @@ const confirmClose = () => {
 const saveToDraft = () => {
   if (newProduct.value.content.trim() === "") return;
 
-  newProduct.value.id = String(allPost.value.length +  drafts.value.length + 1);
+  newProduct.value.id = String(allPost.value.length + drafts.value.length + 1);
   newProduct.value.hashtags = [...selectedTags.value];
   newProduct.value.timestamp = new Date().toISOString();
-  newProduct.value.userid = authStore.user.id
+  newProduct.value.userid = authStore.user.id;
   newProduct.value.username = authStore.user?.username || "anonymous";
 
   emit("AddToDraft", { ...newProduct.value });
@@ -196,27 +181,21 @@ const closedraft = () => {
 };
 
 const setdraft = (draft) => {
-      newProduct.value = {
-        id: draft.id,
-        content: draft.content || "",
-        hashtags: draft.hashtags || [],
-        timestamp: draft.timestamp || null,
-      };
+  newProduct.value = {
+    id: draft.id,
+    content: draft.content || "",
+    hashtags: draft.hashtags || [],
+    timestamp: draft.timestamp || null,
+  };
 
-      selectedTags.value =
-      draft.hashtags?.map((tag) =>
-          tag.startsWith("#") ? tag : `#${tag}`
-        ) || [];
-      closedraft()
+  selectedTags.value =
+    draft.hashtags?.map((tag) => (tag.startsWith("#") ? tag : `#${tag}`)) || [];
+  closedraft();
+};
 
-}
-
-const userDrafts = computed(() =>
-  drafts.value?.filter((d) => d && d.userid === authStore.user.id) || []
+const userDrafts = computed(
+  () => drafts.value?.filter((d) => d && d.userid === authStore.user.id) || []
 );
-
-
-
 </script>
 
 <template>
@@ -245,7 +224,12 @@ const userDrafts = computed(() =>
       </div>
 
       <div class="flex items-center space-x-2 mb-6">
-        <img :src="`images/avatars/${authStore.user.avatar}`" alt="Avatar" class="w-10 h-10 rounded-full" />
+        <img
+          v-if="authStore.user && authStore.user.avatar"
+          :src="`images/avatars/${authStore.user.avatar}`"
+          alt="Avatar"
+          class="w-10 h-10 rounded-full"
+        />
         <p class="w-full h-10 p-2 rounded-md">{{ authStore.user.username }}</p>
       </div>
 
@@ -274,7 +258,9 @@ const userDrafts = computed(() =>
             v-if="postedit.id === undefined"
             type="submit"
             class="bg-blue-500 text-white px-4 py-2 rounded-md hover:bg-blue-600"
-            :class="newProduct.content.length === 0 ? 'bg-gray-400 ' : 'bg-blue-500'"
+            :class="
+              newProduct.content.length === 0 ? 'bg-gray-400 ' : 'bg-blue-500'
+            "
           >
             Post
           </button>
@@ -322,48 +308,56 @@ const userDrafts = computed(() =>
         </div>
       </div>
       <div
-  v-if="showdraft"
-  class="fixed inset-0 flex items-center justify-center bg-opacity-50 z-50"
->
-  <div
-    class="absolute inset-0 bg-black opacity-75"
-    @click="closedraft"
-  ></div>
-
-  <div class="relative bg-white rounded-xl shadow-xl w-95  overflow-hidden overflow-y-auto h-100" >
-    <div class="sticky top-0 bg-white z-10 p-4 border-b flex items-center justify-between mb-4">
-      <button
-        @click="closedraft"
-        class="rounded-md p-2 hover:bg-gray-200"
+        v-if="showdraft"
+        class="fixed inset-0 flex items-center justify-center bg-opacity-50 z-50"
       >
-        Cancel
-      </button>
-      <div class="absolute left-1/2 transform -translate-x-1/2">
-        <p class="text-center font-semibold">Drafts</p>
-      </div>
-    </div>
+        <div
+          class="absolute inset-0 bg-black opacity-75"
+          @click="closedraft"
+        ></div>
 
-    <div class="  px-4 py-1" v-for="draft in userDrafts" :key="draft.id"  >
-      <div v-if="authStore.user.id === draft.userid"  class="mb-3 py-3 px-2 rounded-md hover:bg-gray-300 cursor-pointer" @click="setdraft(draft)">
-        <div class="flex ">
-          <div class="mr-3">
-            <PhUserCircle :size="35" weight="bold" />
+        <div
+          class="relative bg-white rounded-xl shadow-xl w-95 overflow-hidden overflow-y-auto h-100"
+        >
+          <div
+            class="sticky top-0 bg-white z-10 p-4 border-b flex items-center justify-between mb-4"
+          >
+            <button
+              @click="closedraft"
+              class="rounded-md p-2 hover:bg-gray-200"
+            >
+              Cancel
+            </button>
+            <div class="absolute left-1/2 transform -translate-x-1/2">
+              <p class="text-center font-semibold">Drafts</p>
+            </div>
           </div>
-          <div class="w-150">
-            <p class="max-w-120 whitespace-pre-wrap">
-              {{ draft.content }}
-            </p>
-            <div class="flex flex-row w-20 mt-ๅ">
-              <div v-for="hashtag in draft.hashtags" class="mr-2">
-                <p class="font-bold flex">{{ hashtag }}</p>
+
+          <div class="px-4 py-1" v-for="draft in userDrafts" :key="draft.id">
+            <div
+              v-if="authStore.user.id === draft.userid"
+              class="mb-3 py-3 px-2 rounded-md hover:bg-gray-300 cursor-pointer"
+              @click="setdraft(draft)"
+            >
+              <div class="flex">
+                <div class="mr-3">
+                  <PhUserCircle :size="35" weight="bold" />
+                </div>
+                <div class="w-150">
+                  <p class="max-w-120 whitespace-pre-wrap">
+                    {{ draft.content }}
+                  </p>
+                  <div class="flex flex-row w-20 mt-ๅ">
+                    <div v-for="hashtag in draft.hashtags" class="mr-2">
+                      <p class="font-bold flex">{{ hashtag }}</p>
+                    </div>
+                  </div>
+                </div>
               </div>
             </div>
           </div>
         </div>
       </div>
-    </div>
-  </div>
-</div>
     </div>
   </div>
 </template>

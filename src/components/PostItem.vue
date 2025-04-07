@@ -26,12 +26,10 @@ console.log(props.post);
 
 const emit = defineEmits(["updateLikes", "edit","openedit","delete"]);
 
-// ฟังก์ชันในการกดไลค์
 function toggleLike() {
   const newIsLiked = !props.post.isLiked;
   const newLikes = newIsLiked ? props.post.likes + 1 : props.post.likes - 1;
 
-  // ส่งข้อมูลกลับไปที่ PostList เพื่ออัพเดต likes
   emit("updateLikes", props.post.index, newLikes, newIsLiked);
 }
 
@@ -54,9 +52,6 @@ const formatTime = (timestamp) => {
 
 const ShowPageDot = () => {
   swithdot.value = !swithdot.value;
-
-  
-  console.log(props.post);
 };
 
 </script>
