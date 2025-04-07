@@ -56,6 +56,46 @@ async function deletePost(url, postId) {
     throw new Error('Cannot delete post');
   }
 }  
+async function getDraft(url) {
+  try {
+    const data = await fetch(url)
+    const post = await data.json()
+    return post
+  } catch (error) {
+    throw new Error('can not get your post')
+  }
+}
+async function addDraft(url, newPost) {
+  try {
+    const response = await fetch(url, {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+      },
+      body: JSON.stringify(newPost),
+    });
+    
+    const data = await response.json();
+    return data; 
+  } catch (error) {
+    throw new Error('Cannot add post');
+  }
+}
+async function deleteDraft(url, postId) {
+  try {
+    const response = await fetch(`${url}/${postId}`, {
+      method: 'DELETE',
+    });
+
+    if (response.ok) {
+      return { message: "Post deleted successfully", id: postId };
+    } else {
+      throw new Error('Failed to delete post');
+    }
+  } catch (error) {
+    throw new Error('Cannot delete post');
+  }
+}  
 async function getComment(url) { 
   try {
     const response = await fetch(url);
@@ -111,4 +151,4 @@ async function deleteComment(url,id) {
     return { error: true, message: error.message };
   }
 }
-export { getPost, addPost, deletePost, editPost,getComment,addComment,editComment,deleteComment }
+export { getPost, addPost, deletePost, editPost, getDraft, addDraft, deleteDraft, getComment, addComment, editComment, deleteComment }

@@ -2,7 +2,9 @@
 import { ref, onMounted } from "vue";
 import PostItem from "./PostItem.vue";
 import PostForm from "./PostForm.vue";
-import { getPost, addPost, editPost, deletePost } from "../libs/Fetch";
+import { getPost, addPost, editPost, deletePost, getDraft, addDraft, deleteDraft } from "../libs/Fetch";
+import { useAuthDataStore } from "@/stores/auth-data";
+
 
 import { PhUserCircle } from "@phosphor-icons/vue";
 
@@ -11,10 +13,15 @@ const hashtag = ref([]);
 const isPopupOpen = ref(false);
 const selectedPost = ref(null);
 const allpost = ref(null);
+const draft = ref([])
+const authStore = useAuthDataStore();
+
 
 onMounted(async () => {
   try {
     posts.value = await getPost(`${import.meta.env.VITE_API_URL}/posts`);
+    draft.value = await getDraft(`${import.meta.env.VITE_API_URL}/draft`);
+
     allpost.value = posts;
   } catch (error) {
     console.log(error);
@@ -87,10 +94,37 @@ const removePost = async (post) => {
     console.error(error.message);
   }
 };
+
+const addToDraft = async (post)=>{
+  try {
+    const draft = await addDraft(
+      `${import.meta.env.VITE_API_URL}/draft`,
+      post
+    );
+  } catch (error) {
+    console.log(error);
+  }
+}
+
+const removeDraft = async (id) => {
+  try {
+    console.log(id);
+    
+    const result = await deleteDraft(
+      `${import.meta.env.VITE_API_URL}/draft`,
+      id
+    );
+    draft.value = draft.value.filter(d => d.id !== id);
+
+    console.log(result.message);
+  } catch (error) {
+    console.error(error.message);
+  }
+}
 </script>
 
 <template>
-  <div class="bg-gray-200 w-screen h-auto flex justify-center">
+  <div class="w-screen h-auto flex justify-center">
     <div
       class="max-w-3xl rounded-xl overflow-hidden mt-5 bg-white shadow-lg border border-gray-300"
     >
@@ -98,15 +132,14 @@ const removePost = async (post) => {
         <div class="h-10 w-full flex justify-between items-center">
           <div class="flex justify-center items-center">
             <div class="mr-3">
-              <PhUserCircle :size="45" weight="bold"></PhUserCircle>
+              <img :src="`images/avatars/${authStore.user.avatar}`" alt="Avatar" class="w-10 h-10 rounded-full" />
             </div>
-            <div>
-              <input
+            <div @click="setEditPost" class="w-130 h-10 flex items-center cursor-text" >
+              <span
                 type="text"
-                class="rounded-md py-1 px-2 w-120 h-15"
-                placeholder="input a text"
-                @click="setEditPost"
-              />
+                class="rounded-md text-gray-400 pointer-events-none ml-4  "
+                
+              >input a text</span>
             </div>
           </div>
           <div class="mr-5 border border-gray-200 py-1 px-2 rounded-md">
@@ -133,9 +166,12 @@ const removePost = async (post) => {
         :hashtag="hashtag"
         :activeProduct="selectedPost || {}"
         :allpost="allpost"
+        :alldraft="draft"
         @add-new-product="addProduct"
         @add-new-hashtag="addHashtag"
         @edit-post="updateProduct"
+        @add-to-draft="addToDraft"
+        @remove-draft="removeDraft"
       />
     </div>
   </div>
