@@ -1,5 +1,4 @@
 <script setup>
-import { PhArrowRight } from "@phosphor-icons/vue";
 import { useAuthDataStore, useAuthenDialogStore } from "@/stores";
 import PostList from "@/components/PostList.vue";
 import UserProfileCard from "@/components/UserProfileCard.vue";
@@ -7,13 +6,13 @@ import { ref, onMounted, computed } from "vue";
 import { getPost } from "@/libs/Fetch";
 import TrendingTopics from "@/components/TrendingTopics.vue";
 import FeatureCard from "@/components/FeatureCard.vue";
+import LoginCard from "@/components/LoginCard.vue";
 
 const authStore = useAuthDataStore();
 const authenDialogStore = useAuthenDialogStore();
 const posts = ref([]);
 const loading = ref(true);
 
-// เพิ่ม computed property เพื่อตรวจสอบสถานะการล็อกอิน
 const isLoggedIn = computed(() => {
   return authStore.user;
 });
@@ -46,7 +45,6 @@ onMounted(() => {
     isLoggedIn: isLoggedIn.value,
   });
 });
-
 </script>
 
 <template>
@@ -67,38 +65,15 @@ onMounted(() => {
           </div>
         </main>
 
-        <aside class="w-full lg:w-96">
+        <div class="w-full lg:w-96">
           <div class="sticky top-24 space-y-6">
-            <div class="card bg-white/80 backdrop-blur-sm shadow-xl">
-              <div class="card-body">
-                <h2 class="card-title text-2xl mb-4">Join the conversation</h2>
-                <p class="text-gray-600 mb-6">
-                  Share your thoughts, connect with others, and explore what's
-                  happening right now.
-                </p>
-                <div class="flex flex-col gap-4">
-                  <button
-                    @click="handleLogin"
-                    class="btn btn-primary btn-lg w-full"
-                  >
-                    Log in
-                    <PhArrowRight :size="20" />
-                  </button>
-                  <button
-                    @click="() => authenDialogStore.open('signUp')"
-                    class="btn btn-outline btn-lg w-full"
-                  >
-                    Create account
-                  </button>
-                </div>
-              </div>
-            </div>
+            <LoginCard />
 
             <FeatureCard />
 
             <TrendingTopics />
           </div>
-        </aside>
+        </div>
       </div>
     </div>
   </div>

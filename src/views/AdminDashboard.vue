@@ -46,6 +46,11 @@ const handleDeleteUser = async (userId) => {
   }
 };
 
+const handleAdminLogout = () => {
+  sessionStorage.removeItem('isAdmin');
+  router.push('/admin/login');
+};
+
 const filteredUsers = computed(() => {
   if (!searchQuery.value) return users.value;
   const query = searchQuery.value.toLowerCase();
@@ -61,14 +66,14 @@ const filteredUsers = computed(() => {
     <div class="flex justify-between items-center mb-6">
       <h1 class="text-2xl font-bold">Admin Dashboard</h1>
       <button
-        @click="() => { sessionStorage.removeItem('isAdmin'); router.push('/admin/login'); }"
+        @click=handleAdminLogout
         class="bg-red-500 text-white px-4 py-2 rounded-lg hover:bg-red-600"
       >
         Logout
       </button>
     </div>
 
-    <!-- Search Bar -->
+
     <div class="mb-6">
       <input
         v-model="searchQuery"
@@ -78,20 +83,18 @@ const filteredUsers = computed(() => {
       />
     </div>
 
-    <!-- Loading State -->
+
     <div v-if="isLoading" class="text-center py-8">
       <div class="animate-spin rounded-full h-12 w-12 border-b-2 border-primary mx-auto"></div>
       <p class="mt-4 text-gray-600">Loading users...</p>
     </div>
 
-    <!-- Error State -->
     <div v-else-if="error" class="text-center py-8">
       <div class="bg-red-100 border border-red-400 text-red-700 px-4 py-3 rounded">
         {{ error }}
       </div>
     </div>
 
-    <!-- Users List -->
     <div v-else class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
       <div v-for="user in filteredUsers" :key="user.id" class="bg-white/50 backdrop-blur-lg rounded-lg shadow-md border border-white/40 p-6">
         <UserCard :user="user" size="lg" />
@@ -113,7 +116,6 @@ const filteredUsers = computed(() => {
       </div>
     </div>
 
-    <!-- No Results -->
     <div v-if="!isLoading && !error && filteredUsers.length === 0" class="text-center py-8">
       <p class="text-gray-600">No users found</p>
     </div>

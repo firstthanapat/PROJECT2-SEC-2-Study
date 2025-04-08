@@ -8,7 +8,7 @@ const error = ref('');
 
 const handleLogin = () => {
   if (password.value === 'INT203') {
-    // Store admin status in sessionStorage
+      // Store admin status in sessionStorage
     sessionStorage.setItem('isAdmin', 'true');
     router.push('/admin/dashboard');
   } else {
