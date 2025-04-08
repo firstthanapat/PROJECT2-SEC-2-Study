@@ -1,12 +1,12 @@
 <script setup>
 import { useAuthDataStore } from "@/stores";
-import PostList from "@/components/PostList.vue";
-import UserProfileCard from "@/components/UserProfileCard.vue";
+import PostList from "@/components/post/PostList.vue";
+import UserProfileCard from "@/components/profile/Profile.vue";
 import { ref, onMounted, computed } from "vue";
-import { getPost } from "@/libs/Fetch";
-import TrendingTopics from "@/components/TrendingTopics.vue";
-import FeatureCard from "@/components/FeatureCard.vue";
-import LoginCard from "@/components/LoginCard.vue";
+import TrendingTopics from "@/components/home/TrendingTopics.vue";
+import FeatureCard from "@/components/home/FeatureCard.vue";
+import LoginCard from "@/components/home/LoginCard.vue";
+import { Fetcher } from "@/libs";
 
 const authStore = useAuthDataStore();
 const posts = ref([]);
@@ -19,7 +19,8 @@ const isLoggedIn = computed(() => {
 const fetchPosts = async () => {
   try {
     loading.value = true;
-    const data = await getPost(`${import.meta.env.VITE_API_URL}/posts`);
+    const response = await Fetcher.post.get();
+    const data = await response.json();
     posts.value = Array.isArray(data) ? data : [];
     console.log("Fetched posts:", posts.value);
   } catch (error) {
@@ -34,7 +35,6 @@ onMounted(() => {
   if (isLoggedIn.value) {
     fetchPosts();
   }
-
   console.log("Auth status:", {
     user: authStore.user,
     isLoggedIn: isLoggedIn.value,

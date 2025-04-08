@@ -2,7 +2,7 @@
 import { ref, onMounted, computed } from 'vue';
 import { useRouter } from 'vue-router';
 import { Fetcher } from "@/libs";
-import SearchUserCard from '@/components/modals/search-modals/SearchUserCard.vue';
+import SearchUserCard from '@/components/layout/tabs/search/SearchUserCard.vue';
 
 const router = useRouter();
 const users = ref([]);

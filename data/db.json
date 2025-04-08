@@ -6,13 +6,16 @@
       "lastName": "Inwtruexa",
       "username": "oakk",
       "password": "test",
-      "bio": "Hello",
+      "bio": "Hellozx",
       "avatar": "vibrent_6.png",
       "createdAt": "2025-03-30T06:16:45.653Z",
       "followers": [],
       "following": [
-        "d733"
-      ]
+        "d733",
+        "9170"
+      ],
+      "isPrivate": true,
+      "pendingFollowers": []
     },
     {
       "id": "9170",
@@ -23,7 +26,9 @@
       "bio": "abcdefd",
       "avatar": "teams_7.png",
       "createdAt": "2025-04-06T12:32:12.795Z",
-      "followers": [],
+      "followers": [
+        "edd8"
+      ],
       "following": [
         "d733"
       ],
@@ -65,51 +70,52 @@
   ],
   "posts": [
     {
-      "id": "2",
-      "content": "f",
-      "timestamp": "2025-04-08T15:52:17.298Z",
+      "id": "d120",
+      "content": "tesat",
       "hashtags": [
-        "#f"
+        "#afadsf"
       ],
-      "likes": 2,
+      "timestamp": "2025-04-08T20:12:56.317Z",
+      "likes": 1,
       "likedBy": [
-        "d733",
         "edd8"
       ],
-      "isLiked": true,
-      "userid": "d733",
-      "username": "F",
-      "avatar": "teams_5.png"
-    },
-    {
-      "id": "3",
-      "content": "oakk",
-      "hashtags": [
-        "#oak"
-      ],
-      "timestamp": "2025-04-08T16:17:45.133Z",
-      "likedBy": [],
       "isLiked": false,
-      "userid": "edd8",
+      "userId": "edd8",
       "username": "oakk",
       "avatar": "vibrent_6.png"
     },
     {
-      "id": "4",
-      "content": "kk",
-      "timestamp": "2025-04-08T16:23:05.768Z",
-      "hashtags": [],
+      "id": "973b",
+      "content": "test",
+      "hashtags": [
+        "#test"
+      ],
+      "timestamp": "2025-04-08T20:22:04.000Z",
+      "likes": 0,
+      "likedBy": [],
+      "isLiked": false,
+      "userId": "edd8",
+      "username": "oakk",
+      "avatar": "vibrent_6.png"
+    },
+    {
+      "id": "6a7f",
+      "content": "asfdasdf",
+      "hashtags": [
+        "#asdfasdf"
+      ],
+      "timestamp": "2025-04-08T20:26:53.929Z",
       "likes": 1,
       "likedBy": [
-        "9170"
+        "edd8"
       ],
-      "isLiked": true,
-      "userid": "9170",
-      "username": "kk123",
-      "avatar": "teams_7.png"
+      "isLiked": false,
+      "userId": "edd8",
+      "username": "oakk",
+      "avatar": "vibrent_6.png"
     }
   ],
-  "draft": [],
   "comments": [
     {
       "id": "17e7",
@@ -208,6 +214,46 @@
       "avatar": "vibrent_6.png",
       "timestamp": "2025-04-08T16:13:30.514Z",
       "postId": "2"
+    },
+    {
+      "id": "f350",
+      "text": "asdfasdf",
+      "userId": "edd8",
+      "username": "oakk",
+      "avatar": "vibrent_6.png",
+      "timestamp": "2025-04-08T20:13:07.861Z",
+      "postId": "d120",
+      "replies": [
+        {
+          "id": "df2f",
+          "parentId": "f350",
+          "text": "xxx",
+          "userId": "edd8",
+          "username": "oakk",
+          "avatar": "vibrent_6.png",
+          "timestamp": "2025-04-08T20:13:22.628Z",
+          "postId": "d120"
+        }
+      ]
+    },
+    {
+      "id": "df2f",
+      "parentId": "f350",
+      "text": "xxx",
+      "userId": "edd8",
+      "username": "oakk",
+      "avatar": "vibrent_6.png",
+      "timestamp": "2025-04-08T20:13:22.628Z",
+      "postId": "d120"
+    },
+    {
+      "id": "678d",
+      "text": "sadf",
+      "userId": null,
+      "username": "Anonymous",
+      "avatar": "",
+      "timestamp": "2025-04-08T21:23:19.479Z",
+      "postId": "973b"
     }
   ],
   "notifications": [
@@ -307,7 +353,7 @@
     },
     {
       "id": "9050",
-      "postId": "3",
+      "postId": null,
       "reporterId": "edd8",
       "reporterName": "oakk",
       "reportType": "สแปม",
@@ -485,6 +531,21 @@
         "isPrivate": false,
         "isBanned": true
       }
+    }
+  ],
+  "drafts": [
+    {
+      "id": "305b",
+      "content": "xxxxx",
+      "hashtags": [
+        "#test"
+      ],
+      "timestamp": "2025-04-08T20:45:09.789Z",
+      "likes": 0,
+      "likedBy": [],
+      "isLiked": false,
+      "userId": "edd8",
+      "username": "oakk"
     }
   ]
 }

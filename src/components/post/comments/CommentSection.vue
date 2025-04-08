@@ -3,7 +3,7 @@ import { ref, onMounted } from "vue";
 import { PhChat } from "@phosphor-icons/vue";
 import CommentModal from "./CommentModal.vue";
 import CommentItem from "./CommentItem.vue";
-import { getComment, addComment, editComment, deleteComment } from "../libs/Fetch.js";
+import { getComment, addComment, editComment, deleteComment } from "../../../libs/Fetch.js";
 
 const showCommentModal = ref(false);
 const comments = ref([]);

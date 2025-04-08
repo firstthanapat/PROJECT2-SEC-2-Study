@@ -1,29 +1,5 @@
-async function getPost(url) {
-  try {
-    const data = await fetch(url)
-    const post = await data.json()
-    return post
-  } catch (error) {
-    throw new Error('can not get your post')
-  }
-}
 
-async function addPost(url, newPost) {
-  try {
-    const response = await fetch(url, {
-      method: 'POST',
-      headers: {
-        'Content-Type': 'application/json',
-      },
-      body: JSON.stringify(newPost),
-    });
-    
-    const data = await response.json();
-    return data; 
-  } catch (error) {
-    throw new Error('Cannot add post');
-  }
-}
+
 
 async function editPost(url, postId, updatedPost) {
   try {
@@ -241,7 +217,7 @@ async function getlike(url, postId) {
 }
 
 export { 
-  getPost, addPost, deletePost, editPost, 
+   deletePost, editPost, 
   getDraft, addDraft, deleteDraft, 
   getComment, addComment, editComment, deleteComment, getPostById,
   addReport, getReports, updateReportStatus, getlike, updateLike

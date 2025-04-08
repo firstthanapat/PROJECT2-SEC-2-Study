@@ -1,7 +1,7 @@
 <script setup>
-import { ref, onMounted, watch } from "vue";
+import { ref, watch } from "vue";
 import { useRouter } from "vue-router";
-import UserCard from "@/components/modals/search-modals/SearchUserCard.vue";
+import UserCard from "@/components/layout/tabs/search/SearchUserCard.vue";
 import { Fetcher } from "@/libs";
 
 const props = defineProps({
@@ -60,12 +60,6 @@ const handleUserClick = (user) => {
   props.onClose();
 };
 
-onMounted(() => {
-  if (props.isOpen) {
-    fetchFollowList();
-  }
-});
-
 watch(
   () => props.isOpen,
   (newValue) => {
@@ -78,11 +72,12 @@ watch(
 
 <template>
   <dialog
-    v-if="isOpen"
-    class="fixed inset-0 z-50 flex items-center justify-center bg-black/50 backdrop-blur-sm"
+    class="modal"
+    :open="isOpen"
+    @click="onClose"
   >
     <div
-      class="bg-white rounded-lg shadow-xl w-full max-w-md max-h-[80vh] overflow-hidden"
+      class="modal-box"
     >
       <!-- Header -->
       <div

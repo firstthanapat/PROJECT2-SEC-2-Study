@@ -1,10 +1,8 @@
 <script setup>
-import ReportModal from './ReportModal.vue';
-import { addReport } from '../libs/Fetch';
+import ReportModal from "./ReportModal.vue";
+import { addReport } from "../../libs/Fetch";
 import { ref, onMounted } from "vue";
-import {
-  getComment
-} from "../libs/Fetch";
+import { getComment } from "../../libs/Fetch";
 
 import { useAuthDataStore, useAuthenModalStore } from "@/stores";
 
@@ -22,7 +20,7 @@ const swithdot = ref(false);
 const authStore = useAuthDataStore();
 const showReportModal = ref(false);
 
-const emit = defineEmits(["updateLikes", "edit", "openedit", "delete"]);
+const emit = defineEmits(["onLikes","onUnlikes", "onEdit", "onDelete"]);
 const props = defineProps({
   post: {
     type: Object,
@@ -45,19 +43,19 @@ const checkIfUserLiked = (likedBy, userId) => {
 onMounted(async () => {
   if (authStore.user && postt.value) {
     postt.value.isLiked = checkIfUserLiked(
-      postt.value.likedBy,
-      authStore.user.id
+      postt.value?.likedBy,
+      authStore.user?.id
     );
     comment.value = await getComment(
       `${import.meta.env.VITE_API_URL}/comments`,
-      postt.value.id
+      postt.value?.id
     );
     countComment.value = comment.value.length;
   } else {
     postt.value.isLiked = false;
     comment.value = await getComment(
       `${import.meta.env.VITE_API_URL}/comments`,
-      post.id
+      postt.value?.id
     );
     countComment.value = comment.value.length;
   }
@@ -74,11 +72,12 @@ const toggleLike = (post) => {
     if (!post.likedBy.includes(authStore.user.id)) {
       post.likedBy.push(authStore.user.id);
     }
+    emit("onLikes", post.id, {likes: newLikes, likedBy: post.likedBy});
   } else {
-    post.likedBy = post.likedBy.filter((user) => user !== authStore.user);
+    post.likedBy = post.likedBy.filter((userId) => userId !== authStore.user.id);
+    emit("onUnlikes", post.id, {likes: newLikes, likedBy: post.likedBy});
   }
 
-  emit("updateLikes", post.id, newLikes, newIsLiked);
 };
 
 const formatTime = (timestamp) => {
@@ -108,13 +107,13 @@ const handleReport = async (reportData) => {
     await addReport(`${import.meta.env.VITE_API_URL}/reports`, {
       ...reportData,
       timestamp: new Date().toISOString(),
-      status: 'pending'
+      status: "pending",
     });
-    
+
     showReportModal.value = false;
     swithdot.value = false;
   } catch (error) {
-    console.error('Error submitting report:', error);
+    console.error("Error submitting report:", error);
   }
 };
 
@@ -129,7 +128,7 @@ const handleLogin = () => {
     <div class="flex">
       <div class="mr-3">
         <img
-          :src="`images/avatars/${props.post.avatar}`"
+          :src="`images/avatars/${props.post?.avatar}`"
           alt="Avatar"
           class="w-10 h-10 rounded-full"
         />
@@ -154,8 +153,8 @@ const handleLogin = () => {
             >
               <li
                 class=" "
-                @click="$emit('edit', props.post)"
-                v-if="authStore.user.username === post.username"
+                @click="$emit('onEdit', props.post)"
+                v-if="authStore.user?.username === post?.username"
               >
                 <a class="flex justify-between">
                   <p class="text-sm">Edit</p>
@@ -168,7 +167,7 @@ const handleLogin = () => {
                   <PhBookmarkSimple :size="18" weight="bold" />
                 </a>
               </li>
-              <li class=" mt-2">
+              <li class="mt-2">
                 <a class="flex justify-between" @click="showReportModal = true">
                   <p class="text-sm">Report</p>
                   <PhWarning :size="18" weight="bold" />
@@ -176,8 +175,8 @@ const handleLogin = () => {
               </li>
               <li
                 class="text-red-600 mt-2"
-                @click="$emit('delete', props.post)"
-                v-if="authStore.user.username === post.username"
+                @click="$emit('onDelete', props.post?.id)"
+                v-if="authStore.user?.username === post?.username"
               >
                 <a class="flex justify-between">
                   <p class="text-sm">Delete</p>
@@ -217,14 +216,13 @@ const handleLogin = () => {
             <router-link :to="{ name: 'postComment', params: { id: post.id } }">
               <PhChat :size="28" weight="bold" class="cursor-pointer" />
             </router-link>
-            <p class="ml-2">             {{ countComment }}
-             </p>
+            <p class="ml-2">{{ countComment }}</p>
           </div>
         </div>
       </div>
     </div>
   </div>
-  
+
   <Teleport to="body">
     <ReportModal
       v-if="showReportModal"

@@ -5,12 +5,13 @@ import Profile from "@/components/profile/Profile.vue";
 import { useAuthDataStore } from "@/stores";
 import EditProfileModal from "@/components/profile/EditProfileModal.vue";
 import { Fetcher } from "@/libs";
-
+import BackPage from "@/components/shared/BackPage.vue";
+import SelectAvatarModal from "@/components/profile/SelectAvatarModal.vue";
 const authDataStore = useAuthDataStore();
 const router = useRouter();
 const user = ref(null);
 const isEditProfileModalOpen = ref(false);
-
+const isSelectAvatarModalOpen = ref(false);
 onBeforeMount(() => {
   if (!authDataStore.user) {
     router.push("/");
@@ -45,16 +46,32 @@ const onEditProfile = (user) => {
       console.log(err);
     });
 };
+
+const onSelectAvatar = (avatar) => {
+  console.log(avatar);
+};
 </script>
 
 <template>
+  <div class="container mx-auto px-4 py-8">
+    <div class="flex items-center gap-2">
+      <BackPage />
+    </div>
+  </div>
   <div v-if="user">
-    <EditProfileModal
-      :isOpen="isEditProfileModalOpen"
-      :onClose="() => (isEditProfileModalOpen = false)"
-      :initialUser="user"
-      :onEditProfile="onEditProfile"
-    />
+    <Teleport to="body">
+      <EditProfileModal
+        :isOpen="isEditProfileModalOpen"
+        :onClose="() => (isEditProfileModalOpen = false)"
+        :initialUser="user"
+        :onEditProfile="onEditProfile"
+      />
+      <SelectAvatarModal
+        :isOpen="isSelectAvatarModalOpen"
+        :onClose="() => (isSelectAvatarModalOpen = false)"
+        :onSelectAvatar="onSelectAvatar"
+      />
+    </Teleport>
     <Profile
       :user="user"
       :isOwner="true"

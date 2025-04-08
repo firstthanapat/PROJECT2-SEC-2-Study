@@ -4,7 +4,7 @@ import { useRoute } from 'vue-router';
 import { Fetcher } from "@/libs";
 import Profile from '@/components/profile/Profile.vue';
 import { useAuthDataStore } from '@/stores';
-import BackPage from '@/components/BackPage.vue';
+import BackPage from '@/components/shared/BackPage.vue';
 import { addReport } from '@/libs/Fetch';
 
 const route = useRoute();
@@ -17,6 +17,16 @@ const showLoginMessage = ref(false);
 const isFollowing = computed(() => {
   if (!authStore.user || !user.value) return false;
   return user.value.followers.includes(authStore.user.id);
+});
+
+const followType = computed(() => {
+  if (isFollowing.value) {
+    return 'Unfollow';
+  }
+  if (user.value?.isPrivate && user.value?.pendingFollowers?.includes(authStore.user?.id)) {
+    return 'Requested';
+  }
+  return 'Follow';
 });
 
 onMounted(async () => {

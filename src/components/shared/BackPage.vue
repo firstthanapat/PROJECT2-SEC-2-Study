@@ -3,11 +3,19 @@ import { PhArrowLeft } from "@phosphor-icons/vue";
 import { useRouter } from "vue-router";
 
 const router = useRouter();
+
+const handleBack = () => {
+    try {
+        router.back();
+    } catch (error) {
+        router.push('/');
+    }
+}
 </script>
 
 <template>
     <div class="fixed left-50 top-8 z-49">
-        <button @click="router.back()" class="btn btn-circle btn-ghost bg-white/80 backdrop-blur-sm shadow-lg transition-all">
+        <button @click="handleBack" class="btn btn-circle btn-ghost bg-white/80 backdrop-blur-sm shadow-lg transition-all">
             <PhArrowLeft :size="20" />
         </button>
     </div>

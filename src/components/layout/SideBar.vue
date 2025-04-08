@@ -1,21 +1,19 @@
 <script setup>
 import { ref} from 'vue'
 import MainMenu from './MainMenu.vue'
-import { useAuthDataStore, useAuthenModalStore } from '@/stores';
-import Notification from './Notification.vue';
+import { useAuthDataStore, useAuthenModalStore, usePostFormModalStore } from '@/stores';
 import { useRouter } from 'vue-router';
 import { PhHouse, PhMagnifyingGlass, PhPlus, PhHeart, PhUser } from '@phosphor-icons/vue';
-import PostForm from './PostForm.vue';
-import SearchTab from './modals/search-modals/tabs/SearchTab.vue';
+// import PostForm from './PostForm.vue';
+import SearchTab from './tabs/search/SearchTab.vue';
 
 const router = useRouter();
 const openNotification = ref(false)
 const notificationRef = ref(null)
-const toggleform = ref(false)
-const openSearch = ref(false)
+const isSearchTabOpen = ref(false)
 const authDataStore = useAuthDataStore();
 const authenModalStore = useAuthenModalStore();
-
+const createPostModalStore = usePostFormModalStore();
 const toggleNotification = () => {
   openNotification.value = !openNotification.value
 }
@@ -26,7 +24,7 @@ const navigateTo = (path) => {
 };
 
 const togglePostform = () => {
-  toggleform.value = !toggleform.value
+  createPostModalStore.open();
 }
 
 const handleLogin = () => {
@@ -34,16 +32,18 @@ const handleLogin = () => {
   authenModalStore.open('signIn');
 };
 
-const toggleSearch = () => {
-  openSearch.value = !openSearch.value
+const toggleSearchTab = () => {
+  isSearchTabOpen.value = !isSearchTabOpen.value
 }
 </script>
 
 <template>
   <div ref="notificationRef">
-    <Notification :openNoti="openNotification"/>
-    <PostForm v-if="toggleform" @close="toggleform = false"></PostForm>
-    <SearchTab v-if="openSearch" @close="openSearch = false" />
+    <Teleport to="body">
+      <Notification :openNoti="openNotification"/>
+    </Teleport>
+    <!-- <PostForm v-if="toggleform" @close="toggleform = false"></PostForm> -->
+    <SearchTab :onClose="toggleSearchTab" :isOpen="isSearchTabOpen" />
     <aside class="flex flex-col h-screen w-20 p-4 fixed left-0 top-0  shadow-lg z-50">
       <!-- Logo -->
       <div class="flex justify-center mb-8">
@@ -63,9 +63,9 @@ const toggleSearch = () => {
 
         <!-- Search -->
         <button 
-          @click="toggleSearch"
+          @click="toggleSearchTab"
           class="w-12 h-12 flex items-center justify-center rounded-xl hover:bg-gray-100 transition-colors duration-200 group"
-          :class="{ 'bg-gray-100': openSearch }"
+          :class="{ 'bg-gray-100': isSearchTabOpen }"
         >
           <PhMagnifyingGlass :size="24" />
         </button>

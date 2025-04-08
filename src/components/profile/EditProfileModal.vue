@@ -21,7 +21,7 @@ const props = defineProps({
 
 const user = ref(props.initialUser);
 
-const closeModal = (e) => {
+const onClickOutside = (e) => {
   if (e.target.id === "edit-profile-modal") {
     props.onClose();
   }
@@ -33,7 +33,7 @@ const closeModal = (e) => {
     :open="isOpen"
     class="modal"
     id="edit-profile-modal"
-    @click="closeModal"
+    @click="onClickOutside"
   >
     <div class="modal-box">
       <form

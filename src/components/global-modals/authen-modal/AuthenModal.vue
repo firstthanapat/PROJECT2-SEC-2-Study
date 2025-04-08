@@ -7,8 +7,8 @@ import SignInTab from "./tabs/SignInTab.vue";
 import SignUpTab from "./tabs/SignUpTab.vue";
 import { PhWarning } from "@phosphor-icons/vue";
 import { avatars } from "@/data/avatar-list";
-
 import { useAuthenModalStore, useAuthDataStore } from "@/stores";
+
 const authenModalStore = useAuthenModalStore();
 const authDataStore = useAuthDataStore();
 const router = useRouter();
@@ -16,7 +16,7 @@ const { currentTab } = storeToRefs(authenModalStore);
 
 const error = ref(null);
 
-const closeModal = (e) => {
+const onClickOutside = (e) => {
   if (e.target.id === "authen-modal") {
     authenModalStore.close();
   }
@@ -75,7 +75,7 @@ watch(currentTab, () => {
       id="authen-modal"
       class="modal"
       :open="authenModalStore.isOpen"
-      @click="closeModal"
+      @click="onClickOutside"
     >
       <div class="modal-box">
         <div class="tabs tabs-box max-w-fit mb-4">

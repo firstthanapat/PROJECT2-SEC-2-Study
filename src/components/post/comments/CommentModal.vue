@@ -1,5 +1,5 @@
 <script setup>
-import { defineProps, defineEmits, ref, watch } from "vue";
+import { ref, watch } from "vue";
 import { PhX } from "@phosphor-icons/vue";
 import { useAuthDataStore } from "@/stores/auth-data";
 

@@ -1,13 +1,14 @@
 <script setup>
 import { ref, onMounted } from "vue";
 import { useRoute } from "vue-router";
-import { getPostById, getComment, addComment, editComment, deleteComment } from "../libs/Fetch.js";
+import { getPostById, getComment, addComment, editComment, deleteComment } from "../../../libs/Fetch.js";
 import CommentModal from "./CommentModal.vue";
 import CommentItem from "./CommentItem.vue";
-import { useAuthDataStore } from "@/stores/auth-data";
-import BackPage from "@/components/BackPage.vue";
+import { useAuthDataStore, useAuthenModalStore } from "@/stores";
+import BackPage from "@/components/shared/BackPage.vue";
 
 const authStore = useAuthDataStore();
+const authenModalStore = useAuthenModalStore();
 const route = useRoute();
 const post = ref(null);
 const comments = ref([]);
@@ -195,8 +196,8 @@ function formatDate(dateStr) {
             class="w-12 h-12 rounded-full object-cover"
           />
           <div>
-            <h2 class="text-lg font-semibold">{{ post.username }}</h2>
-            <p class="text-gray-500 text-sm">{{ formatDate(post.timestamp) }}</p>
+            <h2 class="text-lg font-semibold">{{ post?.username }}</h2>
+            <p class="text-gray-500 text-sm">{{ formatDate(post?.timestamp) }}</p>
           </div>
         </div>
 
@@ -208,7 +209,7 @@ function formatDate(dateStr) {
         <!-- Comment Button -->
         <div class="flex justify-end">
           <button
-            @click="openModal()"
+            @click="authStore.user ? openModal() : authenModalStore.open()"
             class="bg-blue-500 text-white px-4 py-2 rounded-md hover:bg-blue-600"
           >
             Comment

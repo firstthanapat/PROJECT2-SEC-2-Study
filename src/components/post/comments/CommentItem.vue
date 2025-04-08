@@ -1,7 +1,7 @@
 <script setup>
-import { ref, defineProps } from 'vue';
+import { ref } from 'vue';
 import { useAuthDataStore } from "@/stores/auth-data";
-import { PhUserCircle, PhDotsThreeVertical, PhTrash, PhPen, PhThumbsUp, PhThumbsDown, PhArrowElbowDownRight, PhHeart, PhX } from "@phosphor-icons/vue";
+import { PhDotsThreeVertical, PhTrash, PhPen, PhArrowElbowDownRight, PhX } from "@phosphor-icons/vue";
 
 const emit = defineEmits(['edit', 'delete', 'reply', 'editReply', 'deleteReply']);
 const authStore = useAuthDataStore();
@@ -98,12 +98,12 @@ const closeReplyModal = () => {
             <p class="text-gray-400 text-sm">{{ formatTime(comment.timestamp) }}</p>
           </div>
           <div class="relative">
-            <PhDotsThreeVertical :size="20" weight="bold" class="cursor-pointer" @click="ShowPageDot" v-if="authStore.user.username === comment.username" />
+            <PhDotsThreeVertical :size="20" weight="bold" class="cursor-pointer" @click="ShowPageDot" v-if="authStore.user?.username === comment?.username" />
             <ul v-if="swithdot" class="absolute right-0 mt-1 menu menu-xs bg-base-200 rounded-box w-40 shadow-lg">
               <li @click="$emit('edit', comment)">
                 <a class="flex justify-between"><p class="text-sm">Edit</p><PhPen :size="18" /></a>
               </li>
-              <li class="text-red-600 mt-2" @click="$emit('delete', comment.id)" v-if="authStore.user.username === comment.username">
+              <li class="text-red-600 mt-2" @click="$emit('delete', comment?.id)" v-if="authStore.user?.username === comment?.username">
                 <a class="flex justify-between"><p class="text-sm">Delete</p><PhTrash :size="18" /></a>
               </li>
             </ul>
@@ -165,8 +165,8 @@ const closeReplyModal = () => {
                     <h3 class="font-bold text-sm mr-2">{{ reply.username }}</h3>
                     <p class="text-gray-400 text-xs">{{ formatTime(reply.timestamp) }}</p>
                   </div>
-                  <div class="flex gap-2" v-if="authStore.user.username === reply.username">
-                    <button @click="startEditReply(reply)" class="text-blue-500 hover:text-blue-600">
+                  <div class="flex gap-2" v-if="authStore.user?.username === reply?.username">
+                    <button @click="startEditReply(reply)" class="text-blue-500 hover:text-blue-600"> 
                       <PhPen :size="16" />
                     </button>
                     <button @click="handleDeleteReply(reply.id)" class="text-red-500 hover:text-red-600">

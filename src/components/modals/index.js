@@ -1,1 +1,0 @@
-export { default as AuthenModal } from "./authen-modals/AuthenModal.vue";

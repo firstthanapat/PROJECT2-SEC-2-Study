@@ -3,12 +3,11 @@ import {
   PhCalendarDots,
   PhPencilLine,
   PhLock,
-  PhLockOpen,
   PhHeart,
   PhWarning
 } from "@phosphor-icons/vue";
 import Avatar from "@/components/shared/Avatar.vue";
-import { ref, computed } from "vue";
+import { ref } from "vue";
 import FollowModal from './FollowModal.vue';
 import ReportProfileModal from './ReportProfileModal.vue';
 
@@ -28,35 +27,28 @@ const props = defineProps({
     type: Function,
     required: true,
   },
+  followType: {
+    type: String,
+    required: false,
+    default: "Follow",
+    validator: (value) => ["Follow", "Unfollow", "Requested"].includes(value),
+  },
   isFollowing: {
     type: Boolean,
     required: false,
-    default: false
+    default: false,
   },
   onFollow: {
-    type: Function,
-    required: false
-  },
-  onReport: {
     type: Function,
     required: false
   }
 });
 
 const isFollowModalOpen = ref(false);
-const followModalType = ref('followers');
-
-const followButtonText = computed(() => {
-  if (props.isFollowing) {
-    return 'Unfollow';
-  }
-  if (props.user.isPrivate && props.user.pendingFollowers?.includes(props.user.id)) {
-    return 'Requested';
-  }
-  return 'Follow';
-});
+const followModalType = ref("followers");
 
 const openFollowModal = (type) => {
+  if (!props.isOwner && props.user.isPrivate) return;
   followModalType.value = type;
   isFollowModalOpen.value = true;
 };
@@ -108,10 +100,10 @@ const handleReport = (reportData) => {
             </div>
             <div class="flex items-center gap-2">
               <p class="text-sm text-gray-500 cursor-pointer hover:text-primary" @click="openFollowModal('followers')">
-                {{ props.user.followers?.length || 0 }} followers
+                {{ props.user.followers.length }} followers
               </p>
               <p class="text-sm text-gray-500 cursor-pointer hover:text-primary" @click="openFollowModal('following')">
-                {{ props.user.following?.length || 0 }} following
+                {{ props.user.following.length }} following
               </p>
             </div>
           </div>
@@ -119,14 +111,6 @@ const handleReport = (reportData) => {
 
         <!-- Edit Profile -->
         <div class="ml-auto flex gap-2" v-if="props.isOwner">
-          <button class="btn btn-sm btn-outline" v-if="!props.user.isPrivate">
-            <PhLock class="w-4 h-4 text-gray-500" />
-            Make Private
-          </button>
-          <button class="btn btn-sm btn-outline" v-else>
-            <PhLockOpen class="w-4 h-4 text-gray-500" />
-            Make Public
-          </button>
           <button class="btn btn-sm btn-outline" @click="props.onEditProfile">
             <PhPencilLine class="w-4 h-4 text-gray-500" />
             Edit Profile
@@ -135,15 +119,15 @@ const handleReport = (reportData) => {
         <div class="ml-auto flex gap-2" v-else>
           <button 
             class="btn btn-sm btn-outline" 
-            @click="handleFollow"
+            @click="props.onFollow"
             :class="{
-              'btn-primary': followButtonText === 'Follow',
-              'btn-error': followButtonText === 'Unfollow',
-              'btn-warning': followButtonText === 'Requested'
+              'btn-primary': props.followType === 'Follow',
+              'btn-error': props.followType === 'Unfollow',
+              'btn-warning': props.followType === 'Requested',
             }"
           >
             <PhHeart class="w-4 h-4" />
-            {{ followButtonText }}
+            {{ followType }}
           </button>
           <button 
             class="btn btn-sm btn-outline btn-error"
@@ -180,16 +164,16 @@ const handleReport = (reportData) => {
       </div>
     </div>
     <div v-else>
-        <div class="flex flex-col items-center text-gray-500">
-            <PhLock class="w-10 h-10 text-gray-500" />
-            This profile is private
-        </div>
+      <div class="flex flex-col items-center text-gray-500">
+        <PhLock class="w-10 h-10 text-gray-500" />
+        This profile is private
+      </div>
     </div>
 
     <!-- Connections Modal -->
     <FollowModal
-      :is-open="isFollowModalOpen"  
-      :on-close="() => isFollowModalOpen = false"
+      :is-open="isFollowModalOpen"
+      :on-close="() => (isFollowModalOpen = false)"
       :user="props.user"
       :type="followModalType"
     />
