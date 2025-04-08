@@ -76,39 +76,67 @@
 ```
 /src
 ├── /assets                
-│   └── /images                   
+│   └── /images                    
 ├── /components            
-│   ├── Header.vue         # คอมโพเนนต์ Header ของโปรเจกต์
-│   ├── Footer.vue         # คอมโพเนนต์ Footer
-│   ├── Profile.vue        # หน้าโปรไฟล์ 
-│   ├── PostList.vue       # รายการโพสต์ 
-│   ├── PostItem.vue       # รายการโพสต์ 
-│   ├── PostForm.vue       # ฟอร์มสร้างโพสต์
-│   ├── CommentSection.vue # ระบบคอมเมนต์ 
-│   ├── EditPost.vue       # หน้าแก้ไขโพสต์ 
-│   ├── Search.vue         # ระบบค้นหาโพสต์และผู้ใช้
-│   ├── ReportProfile.vue  # หน้ารีพอร์ตโปรไฟล์
-│   ├── Notification.vue   # ระบบแจ้งเตือน
-│   ├── FollowButton.vue   # ปุ่มติดตาม/เลิกติดตามผู้ใช้
-│   └── Setting.vue        # หน้าตั้งค่าของผู้ใช้
-├── /views                 
-│   ├── Home.vue           # หน้า Home 
-│   ├── Login.vue          # หน้า Login
-│   ├── SignUp.vue         # หน้า SignUp
-│   ├── MyProfile.vue      # หน้าโปรไฟล์ของตัวเอง
-│   └── OtherProfile.vue   # หน้าโปรไฟล์ของผู้ใช้อื่น
+│   ├── /admin              
+│   │   └── AdminLogin.vue
+│   ├── /dialogs            
+│   │   └── tabs
+│   │       └── AuthenDailog.vue
+│   ├── /profile            
+│   │   ├── EditProfileDialog.vue
+│   │   ├── FollowModal.vue
+│   │   └── Profile.vue
+│   ├── /shared             
+│   │   └── Avatar.vue
+│   ├── CommentItem.vue     
+│   ├── CommentModal.vue    
+│   ├── CommentSection.vue  
+│   ├── EditPost.vue        
+│   ├── FeatureCard.vue     
+│   ├── MainMenu.vue        
+│   ├── Notification.vue   
+│   ├── PostComment.vue     
+│   ├── PostForm.vue        
+│   ├── PostItem.vue       
+│   ├── PostList.vue      
+│   ├── PublicPrivateMenu.vue 
+│   ├── RecentSearches.vue  
+│   ├── SearchBox.vue       
+│   ├── SideBar.vue         
+│   ├── TrendingTopics.vue  
+│   ├── UserCard.vue        
+│   ├── UserProfileCard.vue 
+│   └── UserSearchResults.vue 
+├── /data           
+│   └── avatar-list.js
+├── /libs                   
+│   ├── /auth               # Authentication utilities
+│   ├── /fetcher            # Fetcher utilities
+│   ├── Fetch.js            # Fetch API utilities
+│   └── index.js            # Libs index file
 ├── /router                
-│   └── index.js           # config การใช้ Vue Router
-├── /store                 
-│   └── index.js           # LocalStorage
-├── /utils                 
-│   └── localStorage.js    # ฟังก์ชันจัดการข้อมูลใน LocalStorage
-└── App.vue                
-└── main.js    
-              
+│   └── index.js            # Vue Router configuration
+├── /stores                 
+│   ├── auth-data.js        # Authentication data store
+│   ├── authen-dialog.js    # Authentication dialog store
+│   └── index.js            # Stores index file
+├── /utils                  # Utility functions
+├── /views                 
+│   ├── AdminDashboard.vue  # Admin dashboard view
+│   ├── AdminUserDetail.vue # Admin user detail view
+│   ├── HomeView.vue        # Home page
+│   ├── MyProfile.vue       # My profile page
+│   ├── OtherProfile.vue    # Other user's profile page
+│   ├── Search.vue          # Search page
+│   └── SignUp.vue          # Sign up page
+├── App.vue                 # Root component
+├── Layout.vue              # Layout component
+└── main.js                 # Application entry point
 ```        
 ## Inspiration
 
 [CTRL G](https://ctrlg.gg/) 
 
 [Threads](https://www.threads.net/)
+
