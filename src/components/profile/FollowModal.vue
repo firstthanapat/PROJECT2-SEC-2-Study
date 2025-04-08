@@ -36,14 +36,11 @@ const fetchConnections = async () => {
     isLoading.value = true;
     error.value = null;
     
-    // Get user IDs from followers/following array
     const userIds = props.type === 'followers' ? props.user.followers : props.user.following;
     
-    // Fetch each user's data
     const userPromises = userIds.map(id => Fetcher.user.get(id));
     const responses = await Promise.all(userPromises);
     
-    // Filter out failed responses and parse JSON
     const users = await Promise.all(
       responses
         .filter(response => response.ok)
@@ -64,14 +61,12 @@ const handleUserClick = (user) => {
   props.onClose();
 };
 
-// Fetch connections when modal opens
 onMounted(() => {
   if (props.isOpen) {
     fetchConnections();
   }
 });
 
-// Watch for changes in isOpen prop
 watch(() => props.isOpen, (newValue) => {
   if (newValue) {
     fetchConnections();

@@ -25,29 +25,27 @@ const authenDialogStore = useAuthenDialogStore();
 const user = authDataStore.user;
 
 const navigateTo = (path) => {
-  openNotification.value = false // Close notification when navigating
+  openNotification.value = false
   router.push(path);
 };
 
 const handleLogin = () => {
-  openNotification.value = false // Close notification when opening login dialog
+  openNotification.value = false
   authenDialogStore.open('signIn');
 };
 
 const handleLogout = () => {
-  openNotification.value = false // Close notification when logging out
+  openNotification.value = false
   authDataStore.dropUser();
   router.push('/');
 };
 
-// Close notification when clicking outside
 const handleClickOutside = (event) => {
   if (notificationRef.value && !notificationRef.value.contains(event.target)) {
     openNotification.value = false;
   }
 };
 
-// Add and remove event listener
 onMounted(() => {
   window.addEventListener('click', handleClickOutside);
 });
@@ -112,18 +110,9 @@ onUnmounted(() => {
         >
           <PhUser :size="24" />
         </button>
-
-        <!-- Logout -->
-        <button 
-          v-if="user"
-          @click="handleLogout"
-          class="w-12 h-12 flex items-center justify-center rounded-xl hover:bg-gray-100 transition-colors duration-200 group"
-        >
-          <PhSignOut :size="24" />
-        </button>
       </div>
 
-      <!-- Theme Menu -->
+      <!-- Main Menu -->
       <div class="mt-auto">
         <MainMenu @sendThemeEvent="sendThemeFromSideBar"/>
       </div>
@@ -133,14 +122,13 @@ onUnmounted(() => {
 
 <style scoped>
 aside {
-  width: 5rem; /* 80px */
+  width: 5rem;
   min-width: 5rem;
   max-width: 5rem;
   border-right: 1px solid rgba(0, 0, 0, 0.1);
   backdrop-filter: blur(10px);
 }
 
-/* Add margin to main content to prevent overlap */
 :deep(main) {
   margin-left: 5rem;
 }

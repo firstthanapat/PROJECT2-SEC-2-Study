@@ -45,7 +45,6 @@ const router = useRouter();
 const isConnectionsModalOpen = ref(false);
 const connectionsModalType = ref('followers');
 
-// Computed property for follow button text
 const followButtonText = computed(() => {
   if (props.isFollowing) {
     return 'Unfollow';
@@ -56,10 +55,9 @@ const followButtonText = computed(() => {
   return 'Follow';
 });
 
-// Open connections modal
-const openConnectionsModal = (type) => {
-  connectionsModalType.value = type;
-  isConnectionsModalOpen.value = true;
+const openFollowModal = (type) => {
+  followModalType.value = type;
+  isFollowModalOpen.value = true;
 };
 </script>
 
@@ -95,10 +93,10 @@ const openConnectionsModal = (type) => {
               </p>
             </div>
             <div class="flex items-center gap-2">
-              <p class="text-sm text-gray-500 cursor-pointer hover:text-primary" @click="openConnectionsModal('followers')">
+              <p class="text-sm text-gray-500 cursor-pointer hover:text-primary" @click="openFollowModal('followers')">
                 {{ props.user.followers.length }} followers
               </p>
-              <p class="text-sm text-gray-500 cursor-pointer hover:text-primary" @click="openConnectionsModal('following')">
+              <p class="text-sm text-gray-500 cursor-pointer hover:text-primary" @click="openFollowModal('following')">
                 {{ props.user.following.length }} following
               </p>
             </div>
@@ -169,10 +167,10 @@ const openConnectionsModal = (type) => {
 
     <!-- Connections Modal -->
     <FollowModal
-      :is-open="isConnectionsModalOpen"
-      :on-close="() => isConnectionsModalOpen = false"
+      :is-open="isFollowModalOpen"  
+      :on-close="() => isFollowModalOpen = false"
       :user="props.user"
-      :type="connectionsModalType"
+      :type="followModalType"
     />
   </div>
 </template>

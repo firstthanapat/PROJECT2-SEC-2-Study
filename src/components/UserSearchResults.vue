@@ -16,7 +16,6 @@ const props = defineProps({
 });
 
 const handleUserClick = (user) => {
-  // If logged in and clicking own profile, go to MyProfile
   if (authStore.user && user.id === authStore.user.id) {
     props.onUserClick({ ...user, isOwnProfile: true });
   } else {
