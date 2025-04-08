@@ -4,8 +4,8 @@ import { useRoute } from 'vue-router';
 import { Fetcher } from "@/libs";
 import Profile from '@/components/profile/Profile.vue';
 import { useAuthDataStore } from '@/stores';
-import { createNotification } from '@/utils/notification';
 import BackPage from '@/components/BackPage.vue';
+
 const route = useRoute();
 const authStore = useAuthDataStore();
 const user = ref(null);
@@ -72,19 +72,29 @@ const handleFollow = async () => {
         }
         if (!profileUser.pendingFollowers.includes(currentUser.id)) {
           profileUser.pendingFollowers.push(currentUser.id);
+          console.log('Creating follow request notification...');
+          try {
+            await Fetcher.notification.create('follow-request', currentUser.id, profileUser.id);
+            console.log('Follow request notification created successfully');
+          } catch (notifError) {
+            console.error('Failed to create follow request notification:', notifError);
+          }
         }
       } else {
         // For public profiles, follow directly
         if (!currentUser.following.includes(profileUser.id)) {
           currentUser.following.push(profileUser.id);
+          console.log('Creating follow notification...');
+          try {
+            await Fetcher.notification.create('followed', currentUser.id, profileUser.id);
+            console.log('Follow notification created successfully');
+          } catch (notifError) {
+            console.error('Failed to create follow notification:', notifError);
+          }
         }
         if (!profileUser.followers.includes(currentUser.id)) {
           profileUser.followers.push(currentUser.id);
         }
-      }
-      if (!currentUser.following.includes(profileUser.id)) {
-        currentUser.following.push(profileUser.id);
-        await createNotification('followed', currentUser.id, profileUser.id);
       }
     }
     
@@ -100,58 +110,39 @@ const handleFollow = async () => {
       console.error('Failed to update profile user:', await updateProfileUserResponse.text());
       throw new Error('Failed to update profile user');
     }
-    
-    // Update local state
+
+    // Update local user data
     user.value = profileUser;
-    
-    // Update auth store with latest user data
-    authStore.setUser(currentUser);
-  } catch (err) {
-    console.error('Error updating follow status:', err);
-    error.value = err.message || 'Failed to update follow status';
+  } catch (error) {
+    console.error('Error following/unfollowing user:', error);
   }
 };
+
 </script>
 
 <template>
-  <div class="container mx-auto px-4 py-8">
-    <div class="flex items-center gap-2">
-      <BackPage />
-    </div>
-  </div>
   <div>
-    <!-- Login Message -->
-    <div v-if="showLoginMessage" class="fixed top-4 right-4 bg-yellow-100 border border-yellow-400 text-yellow-700 px-4 py-3 rounded z-50">
-      Please login to follow users
-    </div>
-
-    <!-- Loading State -->
+    <BackPage />
     <div v-if="isLoading" class="flex justify-center items-center h-screen">
-      <div class="text-2xl font-bold">
-        Loading...
-      </div>
+      <div class="text-2xl font-bold">Loading...</div>
     </div>
-
-    <!-- Error State -->
-    <div v-else-if="error" class="flex justify-center items-center h-screen">
+    <div v-else-if="error" class="text-center py-8">
       <div class="bg-red-100 border border-red-400 text-red-700 px-4 py-3 rounded">
         {{ error }}
       </div>
     </div>
-
-    <!-- Profile Content -->
-    <Profile 
-      v-else-if="user" 
-      :user="user" 
-      :isOwner="false"
-      :isFollowing="isFollowing"
-      :onFollow="handleFollow"
-    />
-
-    <!-- Not Found State -->
-    <div v-else class="flex justify-center items-center h-screen">
-      <div class="bg-yellow-100 border border-yellow-400 text-yellow-700 px-4 py-3 rounded">
-        User not found
+    <div v-else>
+      <Profile
+        :user="user"
+        :isOwner="false"
+        :isFollowing="isFollowing"
+        @follow="handleFollow"
+      />
+      <div
+        v-if="showLoginMessage"
+        class="fixed bottom-4 right-4 bg-red-500 text-white px-6 py-3 rounded-lg shadow-lg"
+      >
+        Please login to follow users
       </div>
     </div>
   </div>

@@ -1,6 +1,7 @@
 <script setup>
 import { ref, computed, onMounted } from 'vue'
 import { useAuthDataStore } from '@/stores'
+import { Fetcher } from '@/libs'
 
 const AuthDataStore = useAuthDataStore();
 const user = AuthDataStore.user
@@ -32,41 +33,37 @@ function getUsernameById(id) {
 
 onMounted(async () => {
   try {
-    const usersRes = await fetch(`${import.meta.env.VITE_API_URL}/users`);  
-    const usersData = await usersRes.json();
-    users.value = usersData;  
+    console.log('Fetching notifications for user:', user?.id);
+    
+    const usersResponse = await Fetcher.user.get();
+    if (!usersResponse.ok) {
+      throw new Error('Failed to fetch users');
+    }
+    users.value = await usersResponse.json();
 
-    const res = await fetch(`${import.meta.env.VITE_API_URL}/notifications`);
-    const data = await res.json();
+    const notificationsResponse = await Fetcher.notification.get();
+    if (!notificationsResponse.ok) {
+      throw new Error('Failed to fetch notifications');
+    }
+    const data = await notificationsResponse.json();
+    console.log('All notifications:', data);
 
     notifications.value = data
-      .filter(n => n.toUserId === user.id)  // เช็ค user login ให้แสดงแจ้งเตือนแค่ user คนนั้น
+      .filter(n => {
+        console.log('Checking notification:', n, 'for user:', user?.id);
+        return n.toUserId === user?.id;
+      })
       .map(n => ({
         ...n,
-        timeAgo: getTimeAgo(n.createdAt)  // 
-      }));
+        timeAgo: getTimeAgo(n.createdAt)
+      }))
+      .sort((a, b) => new Date(b.createdAt) - new Date(a.createdAt));
+    
+    console.log('Filtered notifications:', notifications.value);
   } catch (error) {
-    console.error('Error fetching data:', error);
+    console.error('Error fetching notifications:', error);
   }
 })
-
-const thisWeek = computed(() =>
-  notifications.value.filter(n =>
-    n.timeAgo.includes('m ago') || n.timeAgo.includes('h ago')
-  )
-)
-
-const thisMonth = computed(() =>
-  notifications.value.filter(n =>
-    n.timeAgo.includes('d ago') && parseInt(n.timeAgo) <= 30
-  )
-)
-
-const earlier = computed(() =>
-  notifications.value.filter(n =>
-    n.timeAgo.includes('d ago') && parseInt(n.timeAgo) > 30
-  )
-)
 
 function renderMessage(n) {
   const username = getUsernameById(n.fromUserId);
@@ -106,41 +103,18 @@ function renderMessage(n) {
     </div>
 
     <div class="h-[calc(100vh-50px)] overflow-y-auto">
-      <!-- This Week -->
-      <div v-if="thisWeek.length" class="mb-6">
-        <h3 class="text-sm font-semibold mb-2 px-2 opacity-70">This Week</h3>
+      <!-- All Notifications -->
+      <div v-if="notifications.length" class="space-y-2">
         <div
-          v-for="(n, i) in thisWeek"
-          :key="'week' + i"
-          class="rounded-lg p-3 mb-2 transition-colors duration-200 hover:bg-base-200"
-          v-html="renderMessage(n)"
-        />
-      </div>
-
-      <!-- This Month -->
-      <div v-if="thisMonth.length" class="mb-6">
-        <h3 class="text-sm font-semibold mb-2 px-2 opacity-70">This Month</h3>
-        <div
-          v-for="(n, i) in thisMonth"
-          :key="'month' + i"
-          class="rounded-lg p-3 mb-2 transition-colors duration-200 hover:bg-base-200"
-          v-html="renderMessage(n)"
-        />
-      </div>
-
-      <!-- Earlier -->
-      <div v-if="earlier.length">
-        <h3 class="text-sm font-semibold mb-2 px-2 opacity-70">Earlier</h3>
-        <div
-          v-for="(n, i) in earlier"
-          :key="'earlier' + i"
-          class="rounded-lg p-3 mb-2 transition-colors duration-200 hover:bg-base-200"
+          v-for="(n, i) in notifications"
+          :key="n.id"
+          class="rounded-lg p-3 transition-colors duration-200 hover:bg-base-200"
           v-html="renderMessage(n)"
         />
       </div>
 
       <!-- Empty State -->
-      <div v-if="!notifications.length" class="flex flex-col items-center justify-center h-64 opacity-70">
+      <div v-else class="flex flex-col items-center justify-center h-64 opacity-70">
         <svg xmlns="http://www.w3.org/2000/svg" class="h-12 w-12 mb-2" fill="none" viewBox="0 0 24 24" stroke="currentColor">
           <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 17h5l-1.405-1.405A2.032 2.032 0 0118 14.158V11a6.002 6.002 0 00-4-5.659V5a2 2 0 10-4 0v.341C7.67 6.165 6 8.388 6 11v3.159c0 .538-.214 1.055-.595 1.436L4 17h5m6 0v1a3 3 0 11-6 0v-1m6 0H9" />
         </svg>
