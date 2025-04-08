@@ -6,7 +6,6 @@ import SignInTab from "./tabs/SignInTab.vue";
 import SignUpTab from "./tabs/SignUpTab.vue";
 import { PhWarning } from "@phosphor-icons/vue";
 import { avatars } from "@/data/avatar-list";
-import { useRouter } from "vue-router";
 
 import { useAuthenDialogStore, useAuthDataStore } from "@/stores";
 const authenDialogStore = useAuthenDialogStore();

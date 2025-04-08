@@ -10,12 +10,6 @@ const router = useRouter();
 const openNotification = ref(false)
 const notificationRef = ref(null)
 
-const emit = defineEmits(['sendThemeEventToLayout'])
-
-const sendThemeFromSideBar = (Theme) => {
-  emit('sendThemeEventToLayout', Theme) 
-}
-
 const toggleNotification = () => {
   openNotification.value = !openNotification.value
 }
@@ -114,7 +108,7 @@ onUnmounted(() => {
 
       <!-- Main Menu -->
       <div class="mt-auto">
-        <MainMenu @sendThemeEvent="sendThemeFromSideBar"/>
+        <MainMenu />
       </div>
     </aside>
   </div>
