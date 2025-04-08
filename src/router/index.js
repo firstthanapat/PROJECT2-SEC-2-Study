@@ -30,11 +30,6 @@ const router = createRouter({
       component: PostList,
     },
     {
-      path: '/search',
-      name: 'search',
-      component: Search,
-    },
-    {
       path: '/notification',
       name: 'notification',
       component: Notification,
