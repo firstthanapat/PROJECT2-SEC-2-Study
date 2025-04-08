@@ -2,8 +2,8 @@ export const NOTIFICATION_TYPES = {
     Followed: "followed",
     Commented: "commented",
     Liked: "liked",
-    FollowRequest: "followRequest",
-    FollowAccept: "followAccept",
-    ReplyComment: "replyComment",
+    FollowRequest: "follow-request",
+    FollowAccept: "follow-accept",
+    ReplyComment: "reply-comment",
 };
   

@@ -4,7 +4,7 @@ import PostItem from "./PostItem.vue";
 import { useAuthDataStore, useAuthenModalStore, usePostFormModalStore } from "@/stores";
 import { PhUserCircle } from "@phosphor-icons/vue";
 import { Fetcher } from "@/libs";
-
+import { NOTIFICATION_TYPES } from "@/constants";
 const posts = ref([]);
 const hashtag = ref([]);
 const authStore = useAuthDataStore();
@@ -33,7 +33,22 @@ const handleUpdateLikes = async (postId, {likes, likedBy}) => {
       likes: likes,
       likedBy: likedBy
     });
-    console.log(response);
+    if (response.ok) {
+      await Fetcher.notification.post({
+        type: NOTIFICATION_TYPES.Liked,
+        postId: postId,
+        userId: likedBy,
+        fromUsername: authStore.user.username,
+        toUsername: post.username,
+        postId: postId,
+        commentId: null,
+        createdAt: new Date().toISOString(),
+        isRead: false
+      });
+
+    } else {
+      console.error("Failed to update likes");
+    }
   } catch (error) {
     console.error(error.message);
   }

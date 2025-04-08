@@ -4,6 +4,8 @@ import { PhChat } from "@phosphor-icons/vue";
 import CommentModal from "./CommentModal.vue";
 import CommentItem from "./CommentItem.vue";
 import { getComment, addComment, editComment, deleteComment } from "../../../libs/Fetch.js";
+import { NOTIFICATION_TYPES } from "@/constants";
+import { Fetcher } from "@/libs";
 
 const showCommentModal = ref(false);
 const comments = ref([]);
@@ -22,6 +24,8 @@ const addNewComment = async (comment) => {
     const addedItem = await addComment(`${import.meta.env.VITE_API_URL}/comments`, comment);
     comments.value.push(addedItem);
     showCommentModal.value = false;
+
+zd
   } catch (error) {
     console.error(error);
   }

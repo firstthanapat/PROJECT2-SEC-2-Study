@@ -65,14 +65,15 @@ const handleReport = (reportData) => {
   }
   showReportModal.value = false;
 };
+
 </script>
 
 <template>
-  <div class="flex flex-col gap-4 lg:items-center">
+  <div class="flex flex-col gap-4 lg:items-center" v-if="props.user">
     <!-- Profile Header -->
     <div class="flex flex-col lg:flex-row gap-8">
       <!-- Avatar -->
-      <Avatar :avatar="props.user.avatar" class="w-24 lg:w-32" />
+      <Avatar :avatar="props.user?.avatar" class="w-24 lg:w-32" />
 
       <!-- Profile Info -->
       <div class="flex gap-4">

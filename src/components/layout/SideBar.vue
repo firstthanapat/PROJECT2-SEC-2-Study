@@ -6,17 +6,16 @@ import { useRouter } from 'vue-router';
 import { PhHouse, PhMagnifyingGlass, PhPlus, PhHeart, PhUser } from '@phosphor-icons/vue';
 // import PostForm from './PostForm.vue';
 import SearchTab from './tabs/search/SearchTab.vue';
+import NotificationTab from './tabs/notification/NotificationTab.vue';
+const isSearchTabOpen = ref(false)
+const isNotificationTabOpen = ref(false)
 
 const router = useRouter();
 const openNotification = ref(false)
 const notificationRef = ref(null)
-const isSearchTabOpen = ref(false)
 const authDataStore = useAuthDataStore();
 const authenModalStore = useAuthenModalStore();
 const createPostModalStore = usePostFormModalStore();
-const toggleNotification = () => {
-  openNotification.value = !openNotification.value
-}
 
 const navigateTo = (path) => {
   openNotification.value = false
@@ -34,15 +33,18 @@ const handleLogin = () => {
 
 const toggleSearchTab = () => {
   isSearchTabOpen.value = !isSearchTabOpen.value
+  isNotificationTabOpen.value = false
+}
+
+const toggleNotificationTab = () => {
+  isNotificationTabOpen.value = !isNotificationTabOpen.value
+  isSearchTabOpen.value = false
 }
 </script>
 
 <template>
   <div ref="notificationRef">
-    <Teleport to="body">
-      <Notification :openNoti="openNotification"/>
-    </Teleport>
-    <!-- <PostForm v-if="toggleform" @close="toggleform = false"></PostForm> -->
+    <NotificationTab :isOpen="isNotificationTabOpen" :onClose="toggleNotificationTab" />
     <SearchTab :onClose="toggleSearchTab" :isOpen="isSearchTabOpen" />
     <aside class="flex flex-col h-screen w-20 p-4 fixed left-0 top-0  shadow-lg z-50">
       <!-- Logo -->
@@ -81,9 +83,9 @@ const toggleSearchTab = () => {
 
         <!-- Notifications -->
         <button 
-          @click="authDataStore.user ? toggleNotification() : handleLogin()"
+          @click="authDataStore.user ? toggleNotificationTab() : handleLogin()"
           class="w-12 h-12 flex items-center justify-center rounded-xl hover:bg-gray-100 transition-colors duration-200 group"
-          :class="{ 'bg-gray-100': openNotification }"
+          :class="{ 'bg-gray-100': isNotificationTabOpen }"
         >
           <PhHeart :size="24" />
         </button>

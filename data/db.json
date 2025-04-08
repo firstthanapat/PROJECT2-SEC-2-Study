@@ -15,7 +15,9 @@
         "9170"
       ],
       "isPrivate": true,
-      "pendingFollowers": []
+      "pendingFollowers": [
+        "9170"
+      ]
     },
     {
       "id": "9170",
@@ -76,9 +78,10 @@
         "#afadsf"
       ],
       "timestamp": "2025-04-08T20:12:56.317Z",
-      "likes": 1,
+      "likes": 2,
       "likedBy": [
-        "edd8"
+        "edd8",
+        "9170"
       ],
       "isLiked": false,
       "userId": "edd8",
@@ -92,8 +95,11 @@
         "#test"
       ],
       "timestamp": "2025-04-08T20:22:04.000Z",
-      "likes": 0,
-      "likedBy": [],
+      "likes": 2,
+      "likedBy": [
+        "edd8",
+        "9170"
+      ],
       "isLiked": false,
       "userId": "edd8",
       "username": "oakk",
@@ -106,9 +112,10 @@
         "#asdfasdf"
       ],
       "timestamp": "2025-04-08T20:26:53.929Z",
-      "likes": 1,
+      "likes": 2,
       "likedBy": [
-        "edd8"
+        "edd8",
+        "9170"
       ],
       "isLiked": false,
       "userId": "edd8",
@@ -233,6 +240,16 @@
           "avatar": "vibrent_6.png",
           "timestamp": "2025-04-08T20:13:22.628Z",
           "postId": "d120"
+        },
+        {
+          "id": "b882",
+          "parentId": "f350",
+          "text": "Hey",
+          "userId": "9170",
+          "username": "kk123",
+          "avatar": "teams_7.png",
+          "timestamp": "2025-04-08T22:21:47.268Z",
+          "postId": "d120"
         }
       ]
     },
@@ -254,57 +271,106 @@
       "avatar": "",
       "timestamp": "2025-04-08T21:23:19.479Z",
       "postId": "973b"
+    },
+    {
+      "id": "163d",
+      "text": "Hello",
+      "userId": "9170",
+      "username": "kk123",
+      "avatar": "teams_7.png",
+      "timestamp": "2025-04-08T22:20:29.993Z",
+      "postId": "d120"
+    },
+    {
+      "id": "2eef",
+      "text": "XXX",
+      "userId": "9170",
+      "username": "kk123",
+      "avatar": "teams_7.png",
+      "timestamp": "2025-04-08T22:20:52.105Z",
+      "postId": "d120"
+    },
+    {
+      "id": "b882",
+      "parentId": "f350",
+      "text": "Hey",
+      "userId": "9170",
+      "username": "kk123",
+      "avatar": "teams_7.png",
+      "timestamp": "2025-04-08T22:21:47.268Z",
+      "postId": "d120"
+    },
+    {
+      "id": "dc9f",
+      "text": "Etest",
+      "userId": "9170",
+      "username": "kk123",
+      "avatar": "teams_7.png",
+      "timestamp": "2025-04-08T22:22:47.765Z",
+      "postId": "d120"
+    },
+    {
+      "id": "b50c",
+      "text": "AAA",
+      "userId": "9170",
+      "username": "kk123",
+      "avatar": "teams_7.png",
+      "timestamp": "2025-04-08T22:24:20.265Z",
+      "postId": "d120"
+    },
+    {
+      "id": "a041",
+      "text": "xxxxxxxxxx",
+      "userId": "9170",
+      "username": "kk123",
+      "avatar": "teams_7.png",
+      "timestamp": "2025-04-08T22:24:43.939Z",
+      "postId": "d120"
     }
   ],
   "notifications": [
     {
       "id": "ntf1",
-      "type": "replycomment",
-      "fromUserId": "edd8",
-      "toUserId": "9170",
+      "type": "reply-comment",
+      "fromUsername": "kk123",
+      "toUsername": "oakk",
       "postId": null,
       "commentId": null,
       "createdAt": "2025-04-06T13:00:00.000Z",
       "isRead": false
     },
     {
-      "id": "ntf1743971797948",
-      "type": "followed",
-      "fromUserId": "edd8",
-      "toUserId": "d733",
-      "postId": null,
+      "id": "baeb",
+      "type": "liked",
+      "postId": "6a7f",
+      "userId": [
+        "edd8",
+        "9170"
+      ],
+      "fromUsername": "kk123",
+      "toUsername": "oakk",
       "commentId": null,
-      "createdAt": "2025-04-06T20:36:37.948Z",
+      "createdAt": "2025-04-08T22:15:42.682Z",
       "isRead": false
     },
     {
-      "id": "ntf1743971938561",
-      "type": "followed",
-      "fromUserId": "d733",
-      "toUserId": "d733",
-      "postId": null,
-      "commentId": null,
-      "createdAt": "2025-04-06T20:38:58.561Z",
+      "id": "a42a",
+      "type": "reply-comment",
+      "postId": "d120",
+      "commentId": "f350",
+      "fromUsername": "kk123",
+      "toUsername": "oakk",
+      "createdAt": "2025-04-08T22:21:47.287Z",
       "isRead": false
     },
     {
-      "id": "ntf1743972831455",
-      "type": "followed",
-      "fromUserId": "edd8",
-      "toUserId": "d733",
-      "postId": null,
-      "commentId": null,
-      "createdAt": "2025-04-06T20:53:51.455Z",
-      "isRead": false
-    },
-    {
-      "id": "ntf1744109709588",
-      "type": "followed",
-      "fromUserId": "edd8",
-      "toUserId": "d733",
-      "postId": null,
-      "commentId": null,
-      "createdAt": "2025-04-08T10:55:09.588Z",
+      "id": "bc62",
+      "type": "commented",
+      "postId": "d120",
+      "commentId": "a041",
+      "fromUsername": "kk123",
+      "toUsername": "kk123",
+      "createdAt": "2025-04-08T22:24:43.952Z",
       "isRead": false
     }
   ],

@@ -6,6 +6,8 @@ import CommentModal from "./CommentModal.vue";
 import CommentItem from "./CommentItem.vue";
 import { useAuthDataStore, useAuthenModalStore } from "@/stores";
 import BackPage from "@/components/shared/BackPage.vue";
+import { NOTIFICATION_TYPES } from "@/constants";
+import { Fetcher } from "@/libs";
 
 const authStore = useAuthDataStore();
 const authenModalStore = useAuthenModalStore();
@@ -128,6 +130,16 @@ const handleReply = async (replyData) => {
     await editComment(`${import.meta.env.VITE_API_URL}/comments`, replyData.parentId, {
       ...parentComment,
       replies: parentComment.replies
+    });
+
+    await Fetcher.notification.post({
+      type: NOTIFICATION_TYPES.ReplyComment,
+      postId: post.value.id,
+      commentId: replyData.parentId,
+      fromUsername: authStore.user.username,
+      toUsername: parentComment.username,
+      createdAt: new Date().toISOString(),
+      isRead: false
     });
   } catch (error) {
     console.error(error);
