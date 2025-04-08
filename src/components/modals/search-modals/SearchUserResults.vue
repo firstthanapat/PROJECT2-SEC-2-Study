@@ -1,5 +1,5 @@
 <script setup>
-import SearchUserCard from "./modals/search-modals/SearchUserCard.vue";
+import SearchUserCard from "./SearchUserCard.vue";
 import { useAuthDataStore } from '@/stores';
 
 const authStore = useAuthDataStore();

@@ -6,5 +6,5 @@ const notification = new NotificationAPI(import.meta.env.VITE_API_URL);
 
 export default {
   user,
-  notification
+  notification,
 };

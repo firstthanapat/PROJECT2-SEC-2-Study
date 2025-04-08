@@ -31,7 +31,7 @@ watch([searchQuery, searchType], () => {
     </div>
     <div class="flex gap-2 mt-2">
       <button
-        v-for="type in ['all', 'users']"
+        v-for="type in ['users']"
         :key="type"
         @click="searchType = type"
         :class="[

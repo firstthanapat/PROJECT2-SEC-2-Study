@@ -107,7 +107,7 @@ loadRecentSearches();
 </script>
 
 <template>
-  <div class="fixed inset-0 flex items-start justify-start">
+  <div class="fixed inset-0 flex items-start justify-start z-50">
     <div class="w-96 h-screen bg-white shadow-xl overflow-hidden ml-20">
       <div class="p-6 h-full flex flex-col">
         <div class="flex justify-between items-center mb-4">
