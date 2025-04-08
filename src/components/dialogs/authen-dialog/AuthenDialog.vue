@@ -1,5 +1,6 @@
 <script setup>
-import { ref, watch, } from "vue";
+import { ref, watch } from "vue";
+import { useRouter } from "vue-router";
 import { storeToRefs } from "pinia";
 import { Fetcher, Auth } from "@/libs";
 import SignInTab from "./tabs/SignInTab.vue";
@@ -10,6 +11,7 @@ import { avatars } from "@/data/avatar-list";
 import { useAuthenDialogStore, useAuthDataStore } from "@/stores";
 const authenDialogStore = useAuthenDialogStore();
 const authDataStore = useAuthDataStore();
+const router = useRouter();
 const { currentTab } = storeToRefs(authenDialogStore);
 
 const error = ref(null);
@@ -43,7 +45,7 @@ const signUp = async (user) => {
     authenDialogStore.close();
     error.value = null;
 
-    window.location.reload();
+    router.push('/');
   } catch (e) {
     error.value = e.message;
   }
@@ -56,7 +58,7 @@ const signIn = async ({ username, password }) => {
     authenDialogStore.close();
     error.value = null;
 
-    window.location.reload();
+    router.push('/');
   } catch (e) {
     error.value = e.message;
   }

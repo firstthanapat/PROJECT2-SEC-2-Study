@@ -22,10 +22,6 @@ const props = defineProps({
     type: Boolean,
     required: true,
   },
-  editProfile: {
-    type: Function,
-    required: false,
-  },
   onEditProfile: {
     type: Function,
     required: true,

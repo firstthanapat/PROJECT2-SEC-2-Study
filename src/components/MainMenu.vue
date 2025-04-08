@@ -23,21 +23,11 @@ const openSetting = () => {
 }
 const closeSetting = () => {
   isSettingOpen.value = false
-  isMenuOt = async () => {
-  authStore.dropUser();
-  router.push('/');
-  setTimeout(() => {
-    window.location.reload( );
-  }, 100);
-  }
+  isMenuOpen.value = true
 }
-
 const handleLogout = () => {
   authStore.dropUser();
   router.push('/');
-  setTimeout(() => {
-    window.location.reload( );
-  }, 100);
 }
 </script>
 

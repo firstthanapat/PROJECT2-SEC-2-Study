@@ -2,11 +2,14 @@
 import { RouterView } from "vue-router";
 import { AuthenDialog } from "./components/dialogs";
 import SideBar from "./components/SideBar.vue";
+import { Teleport } from "vue";
 </script>
 
 <template>
   <div class="overflow-x-hidden">
-    <AuthenDialog />
+    <Teleport to="body">
+      <AuthenDialog />
+    </Teleport>
     <div class="flex h-full ml-4">
       <SideBar
         class="w-16 shrink-0"

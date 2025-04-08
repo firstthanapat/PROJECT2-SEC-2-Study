@@ -16,7 +16,6 @@ const toggleNotification = () => {
 
 const authDataStore = useAuthDataStore();
 const authenDialogStore = useAuthenDialogStore();
-const user = authDataStore.user;
 
 const navigateTo = (path) => {
   openNotification.value = false
@@ -26,12 +25,6 @@ const navigateTo = (path) => {
 const handleLogin = () => {
   openNotification.value = false
   authenDialogStore.open('signIn');
-};
-
-const handleLogout = () => {
-  openNotification.value = false
-  authDataStore.dropUser();
-  router.push('/');
 };
 
 const handleClickOutside = (event) => {
@@ -80,7 +73,7 @@ onUnmounted(() => {
 
         <!-- New Post -->
         <button 
-          @click="user ? navigateTo('/create-post') : handleLogin()"
+          @click="authDataStore.user ? navigateTo('/create-post') : handleLogin()"
           class="w-12 h-12 flex items-center justify-center rounded-xl hover:bg-gray-100 transition-colors duration-200 group"
           :class="{ 'bg-gray-100': $route.path === '/create-post' }"
         >
@@ -89,7 +82,7 @@ onUnmounted(() => {
 
         <!-- Notifications -->
         <button 
-          @click="user ? toggleNotification() : handleLogin()"
+          @click="authDataStore.user ? toggleNotification() : handleLogin()"
           class="w-12 h-12 flex items-center justify-center rounded-xl hover:bg-gray-100 transition-colors duration-200 group"
           :class="{ 'bg-gray-100': openNotification }"
         >
@@ -98,7 +91,7 @@ onUnmounted(() => {
 
         <!-- Profile -->
         <button 
-          @click="user ? navigateTo('/my-profile') : handleLogin()"
+          @click="authDataStore.user ? navigateTo('/my-profile') : handleLogin()"
           class="w-12 h-12 flex items-center justify-center rounded-xl hover:bg-gray-100 transition-colors duration-200 group"
           :class="{ 'bg-gray-100': $route.path === '/my-profile' }"
         >

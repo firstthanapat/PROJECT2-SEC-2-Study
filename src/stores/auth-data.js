@@ -16,7 +16,6 @@ export const useAuthDataStore = defineStore("authData", () => {
   const dropUser = () => {
     user.value = null;
     localStorage.removeItem("user");
-    window.location.reload();
   };
 
   return { user, setUser, dropUser };

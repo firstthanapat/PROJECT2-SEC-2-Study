@@ -6,13 +6,11 @@
       "lastName": "Inwtruexa",
       "username": "oakk",
       "password": "test",
-      "bio": "asdfasdfzzz",
+      "bio": "Hello",
       "avatar": "vibrent_6.png",
       "createdAt": "2025-03-30T06:16:45.653Z",
       "followers": [],
-      "following": [
-        "d733"
-      ]
+      "following": []
     },
     {
       "id": "9170",
@@ -39,7 +37,6 @@
       "avatar": "teams_5.png",
       "createdAt": "2025-04-06T15:54:29.725Z",
       "followers": [
-        "edd8",
         "d733",
         "9170"
       ],
@@ -155,69 +152,6 @@
       "username": "kk123",
       "avatar": "teams_7.png",
       "timestamp": "2025-04-08T02:46:31.070Z",
-      "postId": "1"
-    },
-    {
-      "id": "137a",
-      "text": "test",
-      "userId": "9170",
-      "username": "kk123",
-      "avatar": "teams_7.png",
-      "timestamp": "2025-04-08T04:47:36.652Z",
-      "postId": "1"
-    },
-    {
-      "id": "56bf",
-      "text": "test",
-      "userId": "9170",
-      "username": "kk123",
-      "avatar": "teams_7.png",
-      "timestamp": "2025-04-08T04:47:38.121Z",
-      "postId": "1"
-    },
-    {
-      "id": "92a3",
-      "text": "test",
-      "userId": "9170",
-      "username": "kk123",
-      "avatar": "teams_7.png",
-      "timestamp": "2025-04-08T04:47:40.320Z",
-      "postId": "1"
-    },
-    {
-      "id": "4cd2",
-      "text": "test",
-      "userId": "9170",
-      "username": "kk123",
-      "avatar": "teams_7.png",
-      "timestamp": "2025-04-08T04:47:41.892Z",
-      "postId": "1"
-    },
-    {
-      "id": "2829",
-      "text": "test",
-      "userId": "9170",
-      "username": "kk123",
-      "avatar": "teams_7.png",
-      "timestamp": "2025-04-08T04:47:43.571Z",
-      "postId": "1"
-    },
-    {
-      "id": "99ea",
-      "text": "test",
-      "userId": "9170",
-      "username": "kk123",
-      "avatar": "teams_7.png",
-      "timestamp": "2025-04-08T04:47:44.964Z",
-      "postId": "1"
-    },
-    {
-      "id": "867f",
-      "text": "test",
-      "userId": "9170",
-      "username": "kk123",
-      "avatar": "teams_7.png",
-      "timestamp": "2025-04-08T04:47:49.613Z",
       "postId": "1"
     }
   ],

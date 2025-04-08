@@ -1,5 +1,5 @@
 <script setup>
-import { ref, onMounted } from "vue";
+import { ref, onMounted, onBeforeMount } from "vue";
 import { useRouter } from "vue-router";
 import Profile from "@/components/profile/Profile.vue";
 import { useAuthDataStore } from "@/stores";
@@ -11,8 +11,14 @@ const router = useRouter();
 const user = ref(null);
 const isEditProfileDialogOpen = ref(false);
 
+onBeforeMount(() => {
+  if (!authDataStore.user) {
+    router.push("/");
+  }
+});
+
 onMounted(async () => {
-  const userId = authDataStore.user.id;
+  const userId = authDataStore.user?.id;
   if (!userId) {
     router.push("/");
   }
