@@ -66,69 +66,47 @@
   "posts": [
     {
       "id": "2",
-      "content": "test",
-      "timestamp": "2025-04-08T03:06:07.077Z",
+      "content": "f",
+      "timestamp": "2025-04-08T15:52:17.298Z",
       "hashtags": [
-        "#test"
+        "#f"
       ],
-      "userid": "9170",
-      "username": "kk123",
-      "avatar": "teams_7.png"
+      "likes": 2,
+      "likedBy": [
+        "d733",
+        "edd8"
+      ],
+      "isLiked": true,
+      "userid": "d733",
+      "username": "F",
+      "avatar": "teams_5.png"
     },
     {
       "id": "3",
-      "content": "qwe",
-      "timestamp": "2025-04-08T03:32:18.568Z",
+      "content": "oakk",
       "hashtags": [
-        "#12345"
+        "#oak"
       ],
-      "userid": "d733",
-      "username": "F",
-      "avatar": "teams_5.png"
+      "timestamp": "2025-04-08T16:17:45.133Z",
+      "likedBy": [],
+      "isLiked": false,
+      "userid": "edd8",
+      "username": "oakk",
+      "avatar": "vibrent_6.png"
     },
     {
       "id": "4",
-      "content": "abc",
-      "timestamp": "2025-04-08T04:59:21.691Z",
-      "hashtags": [
-        "#12345"
+      "content": "kk",
+      "timestamp": "2025-04-08T16:23:05.768Z",
+      "hashtags": [],
+      "likes": 1,
+      "likedBy": [
+        "9170"
       ],
-      "userid": "d733",
-      "username": "F",
-      "avatar": "teams_5.png"
-    },
-    {
-      "id": "6",
-      "content": "test",
-      "timestamp": "2025-04-08T04:59:33.204Z",
-      "hashtags": [
-        "#12345"
-      ],
-      "userid": "d733",
-      "username": "F",
-      "avatar": "teams_5.png"
-    },
-    {
-      "id": "7",
-      "content": "abc",
-      "timestamp": "2025-04-08T04:59:41.499Z",
-      "hashtags": [
-        "#abc"
-      ],
-      "userid": "d733",
-      "username": "F",
-      "avatar": "teams_5.png"
-    },
-    {
-      "id": "8",
-      "content": "ab",
-      "timestamp": "2025-04-08T04:59:45.927Z",
-      "hashtags": [
-        "#acbds"
-      ],
-      "userid": "d733",
-      "username": "F",
-      "avatar": "teams_5.png"
+      "isLiked": true,
+      "userid": "9170",
+      "username": "kk123",
+      "avatar": "teams_7.png"
     }
   ],
   "draft": [],
@@ -149,7 +127,87 @@
       "username": "kk123",
       "avatar": "teams_7.png",
       "timestamp": "2025-04-08T02:46:31.070Z",
-      "postId": null
+      "postId": "1"
+    },
+    {
+      "id": "8d80",
+      "text": "1",
+      "userId": "d733",
+      "username": "F",
+      "avatar": "teams_5.png",
+      "timestamp": "2025-04-08T15:52:56.780Z",
+      "postId": "2",
+      "replies": [
+        {
+          "id": "af3b",
+          "parentId": "8d80",
+          "text": "1",
+          "userId": "d733",
+          "username": "F",
+          "avatar": "teams_5.png",
+          "timestamp": "2025-04-08T16:12:10.515Z",
+          "postId": "2"
+        },
+        {
+          "id": "afd9",
+          "parentId": "8d80",
+          "text": "2",
+          "userId": "d733",
+          "username": "F",
+          "avatar": "teams_5.png",
+          "timestamp": "2025-04-08T16:12:28.131Z",
+          "postId": "2"
+        },
+        {
+          "id": "1191",
+          "parentId": "8d80",
+          "text": "1",
+          "userId": "edd8",
+          "username": "oakk",
+          "avatar": "vibrent_6.png",
+          "timestamp": "2025-04-08T16:13:30.514Z",
+          "postId": "2"
+        }
+      ]
+    },
+    {
+      "id": "af3b",
+      "parentId": "8d80",
+      "text": "1",
+      "userId": "d733",
+      "username": "F",
+      "avatar": "teams_5.png",
+      "timestamp": "2025-04-08T16:12:10.515Z",
+      "postId": "2"
+    },
+    {
+      "id": "afd9",
+      "parentId": "8d80",
+      "text": "2",
+      "userId": "d733",
+      "username": "F",
+      "avatar": "teams_5.png",
+      "timestamp": "2025-04-08T16:12:28.131Z",
+      "postId": "2"
+    },
+    {
+      "id": "23a5",
+      "text": "oak",
+      "userId": "edd8",
+      "username": "oakk",
+      "avatar": "vibrent_6.png",
+      "timestamp": "2025-04-08T16:13:26.510Z",
+      "postId": "2"
+    },
+    {
+      "id": "1191",
+      "parentId": "8d80",
+      "text": "1",
+      "userId": "edd8",
+      "username": "oakk",
+      "avatar": "vibrent_6.png",
+      "timestamp": "2025-04-08T16:13:30.514Z",
+      "postId": "2"
     }
   ],
   "notifications": [

@@ -1,8 +1,12 @@
 <script setup>
-import { ref } from "vue";
-import { useAuthDataStore } from "@/stores/auth-data";
 import ReportModal from './ReportModal.vue';
 import { addReport } from '../libs/Fetch';
+import { ref, onMounted } from "vue";
+import {
+  getComment
+} from "../libs/Fetch";
+
+import { useAuthDataStore, useAuthenModalStore } from "@/stores";
 
 import {
   PhHeart,
@@ -11,29 +15,71 @@ import {
   PhWarning,
   PhBookmarkSimple,
   PhTrash,
-  PhPen
+  PhPen,
 } from "@phosphor-icons/vue";
 
 const swithdot = ref(false);
 const authStore = useAuthDataStore();
 const showReportModal = ref(false);
 
+const emit = defineEmits(["updateLikes", "edit", "openedit", "delete"]);
 const props = defineProps({
   post: {
     type: Object,
     required: true,
+  },
+  comments: {
+    type: Object,
+  },
+});
+
+const authenModalStore = useAuthenModalStore();
+const comment = ref(props.comments);
+const postt = ref(props.post);
+const countComment = ref(0);
+
+const checkIfUserLiked = (likedBy, userId) => {
+  return likedBy.includes(userId);
+};
+
+onMounted(async () => {
+  if (authStore.user && postt.value) {
+    postt.value.isLiked = checkIfUserLiked(
+      postt.value.likedBy,
+      authStore.user.id
+    );
+    comment.value = await getComment(
+      `${import.meta.env.VITE_API_URL}/comments`,
+      postt.value.id
+    );
+    countComment.value = comment.value.length;
+  } else {
+    postt.value.isLiked = false;
+    comment.value = await getComment(
+      `${import.meta.env.VITE_API_URL}/comments`,
+      post.id
+    );
+    countComment.value = comment.value.length;
   }
 });
 
+const toggleLike = (post) => {
+  const newIsLiked = !post.isLiked;
+  const newLikes = newIsLiked ? post.likes + 1 : post.likes - 1;
 
-const emit = defineEmits(["updateLikes", "edit","openedit","delete"]);
+  post.isLiked = newIsLiked;
+  post.likes = newLikes;
 
-function toggleLike() {
-  const newIsLiked = !props.post.isLiked;
-  const newLikes = newIsLiked ? props.post.likes + 1 : props.post.likes - 1;
+  if (newIsLiked) {
+    if (!post.likedBy.includes(authStore.user.id)) {
+      post.likedBy.push(authStore.user.id);
+    }
+  } else {
+    post.likedBy = post.likedBy.filter((user) => user !== authStore.user);
+  }
 
-  emit("updateLikes", props.post.index, newLikes, newIsLiked);
-}
+  emit("updateLikes", post.id, newLikes, newIsLiked);
+};
 
 const formatTime = (timestamp) => {
   const timestampInMilliseconds =
@@ -55,7 +101,6 @@ const formatTime = (timestamp) => {
 const ShowPageDot = () => {
   swithdot.value = !swithdot.value;
   console.log(props.post.avatar);
-  
 };
 
 const handleReport = async (reportData) => {
@@ -73,13 +118,21 @@ const handleReport = async (reportData) => {
   }
 };
 
+const handleLogin = () => {
+  // openNotification.value = false
+  authenModalStore.open("signIn");
+};
 </script>
 
 <template>
   <div class="flex flex-col">
-    <div class="flex ">
+    <div class="flex">
       <div class="mr-3">
-        <img :src="`images/avatars/${props.post.avatar}`" alt="Avatar" class="w-10 h-10 rounded-full" />
+        <img
+          :src="`images/avatars/${props.post.avatar}`"
+          alt="Avatar"
+          class="w-10 h-10 rounded-full"
+        />
       </div>
       <div class="w-150">
         <div class="flex flex-row justify-between w-full">
@@ -90,10 +143,20 @@ const handleReport = async (reportData) => {
             </p>
           </div>
           <div class="p-auto relative" @click="ShowPageDot">
-            <PhDotsThreeVertical :size="20" weight="bold" class="cursor-pointer" />
-            <ul v-if="swithdot"
-              class="absolute right-0 botton-0 mt-1 menu menu-xs bg-base-200 rounded-box w-40 shadow-lg">
-              <li class=" " @click="$emit('edit',props.post)" v-if="authStore.user.username === post.username" >
+            <PhDotsThreeVertical
+              :size="20"
+              weight="bold"
+              class="cursor-pointer"
+            />
+            <ul
+              v-if="swithdot"
+              class="absolute right-0 botton-0 mt-1 menu menu-xs bg-base-200 rounded-box w-40 shadow-lg"
+            >
+              <li
+                class=" "
+                @click="$emit('edit', props.post)"
+                v-if="authStore.user.username === post.username"
+              >
                 <a class="flex justify-between">
                   <p class="text-sm">Edit</p>
                   <PhPen :size="18" weight="bold" />
@@ -111,8 +174,11 @@ const handleReport = async (reportData) => {
                   <PhWarning :size="18" weight="bold" />
                 </a>
               </li>
-              <li class="text-red-600 mt-2" @click="$emit('delete',props.post)"
-                v-if="authStore.user.username === post.username">
+              <li
+                class="text-red-600 mt-2"
+                @click="$emit('delete', props.post)"
+                v-if="authStore.user.username === post.username"
+              >
                 <a class="flex justify-between">
                   <p class="text-sm">Delete</p>
                   <PhTrash :size="18" weight="bold" />
@@ -130,15 +196,29 @@ const handleReport = async (reportData) => {
           </div>
         </div>
         <div class="pt-5 flex flex-row items-center space-x-3">
-          <div class="flex flex-row items-center w-15" @click="toggleLike">
-            <PhHeart :size="28" color="#b42b5d" weight="fill" v-if="post.isLiked" class="text-red-500 cursor-pointer" />
+          <button
+            type="button"
+            class="flex flex-row items-center w-15"
+            @click="authStore.user ? toggleLike(post) : handleLogin()"
+          >
+            <PhHeart
+              :size="28"
+              color="#b42b5d"
+              weight="fill"
+              v-if="post.isLiked && authStore.user"
+              class="text-red-500 cursor-pointer"
+            />
+
             <PhHeart :size="28" weight="bold" v-else class="cursor-pointer" />
+
             <p class="ml-2">{{ post.likes }}</p>
-          </div>
+          </button>
           <div class="flex flex-row items-center flex-shrink-0">
-            <router-link :to="{ name: 'postComment', params: { id: post.id } }" >
+            <router-link :to="{ name: 'postComment', params: { id: post.id } }">
               <PhChat :size="28" weight="bold" class="cursor-pointer" />
             </router-link>
+            <p class="ml-2">             {{ countComment }}
+             </p>
           </div>
         </div>
       </div>

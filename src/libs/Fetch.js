@@ -207,9 +207,42 @@ async function updateReportStatus(url, reportId, status) {
   }
 }
 
+
+async function getlike(url, postId) {
+  try {
+    const response = await fetch(`${url}/posts/${postId}`);
+    
+    return await response.json();  // ดึงข้อมูลเป็น JSON
+  } catch (error) {
+    console.error('Error fetching likes:', error.message);
+    return 0;  // คืนค่า default เป็น 0 หากเกิดข้อผิดพลาด
+  }
+}
+
+ async function updateLike(url, postId, updatedPostData) {
+  try {
+    const response = await fetch(`${url}/posts/${postId}`, {
+      method: "PUT",
+      headers: {
+        "Content-Type": "application/json",
+      },
+      body: JSON.stringify(updatedPostData),
+    });
+
+    if (!response.ok) {
+      throw new Error(`PUT failed: ${response.status}`);
+    }
+
+    return await response.json();
+  } catch (error) {
+    console.error("Error in updateLike PUT:", error.message);
+    return null;
+  }
+}
+
 export { 
   getPost, addPost, deletePost, editPost, 
   getDraft, addDraft, deleteDraft, 
   getComment, addComment, editComment, deleteComment, getPostById,
-  addReport, getReports, updateReportStatus 
+  addReport, getReports, updateReportStatus, getlike, updateLike
 }

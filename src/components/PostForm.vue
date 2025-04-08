@@ -64,6 +64,9 @@ const addPost = () => {
 
   newProduct.value.hashtags = [...selectedTags.value];
   newProduct.value.timestamp = new Date().toISOString();
+  newProduct.value.likes = 0;
+  newProduct.value.likedBy = []
+  newProduct.value.isLiked = false;
   newProduct.value.userid = authStore.user.id;
   newProduct.value.username = authStore.user?.username || "anonymous";
   newProduct.value.avatar = authStore.user.avatar;
@@ -86,6 +89,9 @@ const editPost = () => {
   }
   newProduct.value.hashtags = [...selectedTags.value];
   newProduct.value.timestamp = new Date().toISOString();
+  newProduct.value.likes = newProduct.value.likes || 0;
+  newProduct.value.likedBy = newProduct.value.likedBy || []
+  newProduct.value.isLiked = newProduct.value.isLiked || false;
   newProduct.value.userid = authStore.user.id;
   newProduct.value.username = authStore.user?.username || "anonymous";
   newProduct.value.avatar = authStore.user.avatar;
@@ -154,6 +160,9 @@ const saveToDraft = () => {
   newProduct.value.id = String(allPost.value.length + drafts.value.length + 1);
   newProduct.value.hashtags = [...selectedTags.value];
   newProduct.value.timestamp = new Date().toISOString();
+  newProduct.value.likes = 0;
+  newProduct.value.likedBy = []
+  newProduct.value.isLiked = false;
   newProduct.value.userid = authStore.user.id;
   newProduct.value.username = authStore.user?.username || "anonymous";
 
@@ -229,7 +238,7 @@ const userDrafts = computed(
           alt="Avatar"
           class="w-10 h-10 rounded-full"
         />
-        <p class="w-full h-10 p-2 rounded-md"           v-if="authStore.user != null"       >{{ authStore.user.username }}</p>
+        <p class="w-full h-10 p-2 rounded-md" v-if="authStore.user != null" >{{ authStore.user.username }}</p>
       </div>
 
       <form

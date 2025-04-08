@@ -2,7 +2,7 @@
 import { ref, onMounted, computed } from "vue";
 import PostItem from "./PostItem.vue";
 import PostForm from "./PostForm.vue";
-import { getPost, addPost, editPost, deletePost, getDraft, addDraft, deleteDraft } from "../libs/Fetch";
+import { getPost, addPost, editPost, deletePost, getDraft, addDraft, deleteDraft, getlike, updateLike, getComment } from "../libs/Fetch";
 import { useAuthDataStore, useAuthenModalStore } from "@/stores";
 import { PhUserCircle } from "@phosphor-icons/vue";
 
@@ -14,7 +14,7 @@ const allpost = ref(null);
 const draft = ref([])
 const authStore = useAuthDataStore();
 const authenModalStore = useAuthenModalStore();
-
+const comment = ref([])
 
 onMounted(async () => {
   try {
@@ -24,18 +24,35 @@ onMounted(async () => {
     }
     posts.value = await getPost(`${import.meta.env.VITE_API_URL}/posts`);
     draft.value = await getDraft(`${import.meta.env.VITE_API_URL}/draft`);
-
     allpost.value = posts;
   } catch (error) {
     console.log("Error fetching data:",error);
   }
 });
 
-function updateLikes(postIndex, newLikes, newIsLiked) {
-  posts.value[postIndex].likes = newLikes;
-  posts.value[postIndex].isLiked = newIsLiked;
-  localStorage.setItem("posts", JSON.stringify(posts.value));
-}
+
+const handleUpdateLikes = async (postId, newLikes, newIsLiked) => {
+  const post = posts.value.find((p) => p.id === postId);
+  if (post) {
+    post.likes = newLikes;
+    post.isLiked = newIsLiked;
+
+    const currentUser = authStore.user.id; 
+    if (newIsLiked) {
+      if (!post.likedBy.includes(currentUser)) {
+        post.likedBy.push(currentUser);
+      }
+    } else {
+      post.likedBy = post.likedBy.filter((user) => user !== currentUser);
+    }
+
+    const updatedPost = await updateLike(`${import.meta.env.VITE_API_URL}`, postId, post);
+
+  }
+};
+
+
+  
 
 const addProduct = async (post) => {
   try {
@@ -164,9 +181,10 @@ const handleLogin = () => {
       >
         <PostItem
           :post="post"
-          @updateLikes="updateLikes"
+          @updateLikes="handleUpdateLikes"
           @edit="setEditPost"
           @delete="removePost"
+          :comments="comment"
         />
       </div>
       <PostForm
