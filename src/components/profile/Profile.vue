@@ -41,9 +41,8 @@ const props = defineProps({
   }
 });
 
-const router = useRouter();
-const isConnectionsModalOpen = ref(false);
-const connectionsModalType = ref('followers');
+const isFollowModalOpen = ref(false);
+const followModalType = ref('followers');
 
 const followButtonText = computed(() => {
   if (props.isFollowing) {
