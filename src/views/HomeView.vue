@@ -1,5 +1,5 @@
 <script setup>
-import { PhArrowRight} from "@phosphor-icons/vue";
+import { PhArrowRight } from "@phosphor-icons/vue";
 import { useAuthDataStore, useAuthenDialogStore } from "@/stores";
 import PostList from "@/components/PostList.vue";
 import UserProfileCard from "@/components/UserProfileCard.vue";
@@ -15,7 +15,7 @@ const loading = ref(true);
 
 // เพิ่ม computed property เพื่อตรวจสอบสถานะการล็อกอิน
 const isLoggedIn = computed(() => {
-  return !!authStore.user;
+  return authStore.user;
 });
 
 const handleLogin = () => {
@@ -40,19 +40,19 @@ onMounted(() => {
   if (isLoggedIn.value) {
     fetchPosts();
   }
+
   console.log("Auth status:", {
     user: authStore.user,
     isLoggedIn: isLoggedIn.value,
   });
 });
+
 </script>
 
 <template>
-  <!-- หน้า Home สำหรับผู้ใช้ที่ยังไม่ได้ล็อกอิน -->
   <div v-if="!isLoggedIn" class="min-h-screen bg-base-100">
     <div class="container mx-auto px-4 py-8">
       <div class="flex flex-col lg:flex-row gap-8">
-        <!-- Main Content - Post List -->
         <main class="flex-1">
           <div
             v-if="loading"
@@ -67,10 +67,8 @@ onMounted(() => {
           </div>
         </main>
 
-        <!-- Sidebar with Login UI -->
         <aside class="w-full lg:w-96">
           <div class="sticky top-24 space-y-6">
-            <!-- Login Card -->
             <div class="card bg-white/80 backdrop-blur-sm shadow-xl">
               <div class="card-body">
                 <h2 class="card-title text-2xl mb-4">Join the conversation</h2>
@@ -105,11 +103,9 @@ onMounted(() => {
     </div>
   </div>
 
-  <!-- หน้า Home สำหรับผู้ใช้ที่ล็อกอินแล้ว-->
   <div v-else class="min-h-screen bg-base-100">
     <div class="container mx-auto px-4 py-8">
       <div class="flex flex-col lg:flex-row gap-8 justify-center">
-        <!-- Main Content -->
         <main class="flex-1 max-w-2xl mx-auto lg:mx-0">
           <div
             v-if="loading"
@@ -124,7 +120,6 @@ onMounted(() => {
           </div>
         </main>
 
-        <!-- Sidebar -->
         <aside class="w-full lg:w-80 xl:w-96 mx-auto lg:mx-0">
           <div class="sticky top-24 space-y-6">
             <UserProfileCard />
