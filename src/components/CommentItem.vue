@@ -35,7 +35,7 @@ const ShowPageDot = () => {
 </script>
 
 <template>
-  <div class="flex flex-col border border-gray-300 shadow-md rounded-xl p-4 mt-4">
+  <div class="flex flex-col border border-gray-300 text-shadow-lg rounded-xl p-4 mt-4">
     <div class="flex items-start">
       <img :src="`/images/avatars/${props.comment.avatar}`" alt="Avatar" class="w-10 h-10 rounded-full" />
       <div class="w-full">

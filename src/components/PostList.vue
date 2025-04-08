@@ -3,7 +3,8 @@ import { ref, onMounted, computed } from "vue";
 import PostItem from "./PostItem.vue";
 import PostForm from "./PostForm.vue";
 import { getPost, addPost, editPost, deletePost, getDraft, addDraft, deleteDraft } from "../libs/Fetch";
-import { useAuthDataStore } from "@/stores/auth-data";
+import { useAuthDataStore, useAuthenDialogStore } from "@/stores";
+import { PhUserCircle } from "@phosphor-icons/vue";
 
 const posts = ref([]);
 const hashtag = ref([]);
@@ -12,13 +13,14 @@ const selectedPost = ref(null);
 const allpost = ref(null);
 const draft = ref([])
 const authStore = useAuthDataStore();
+const authenDialogStore = useAuthenDialogStore();
 
 
 onMounted(async () => {
   try {
     if (!authStore.user) {
-      console.error("User is not logged in");
-      return;
+      posts.value = await getPost(`${import.meta.env.VITE_API_URL}/posts`);
+      allpost.value = posts;
     }
     posts.value = await getPost(`${import.meta.env.VITE_API_URL}/posts`);
     draft.value = await getDraft(`${import.meta.env.VITE_API_URL}/draft`);
@@ -118,6 +120,11 @@ const removeDraft = async (id) => {
 const shuffledPosts = computed(() => {
   return posts.value.sort(() => Math.random() - 0.5);
 });
+
+const handleLogin = () => {
+  // openNotification.value = false
+  authenDialogStore.open('signIn');
+};
 </script>
 
 <template>
@@ -129,9 +136,14 @@ const shuffledPosts = computed(() => {
         <div class="h-10 w-full flex justify-between items-center">
           <div class="flex justify-center items-center">
             <div class="mr-3">
-              <img v-if="authStore.user && authStore.user.avatar"  :src="`images/avatars/${authStore.user.avatar}`" alt="Avatar" class="w-10 h-10 rounded-full" />
+              <div v-if="authStore.user !== null">
+              <img  :src="`images/avatars/${authStore.user.avatar}`" alt="Avatar" class="w-10 h-10 rounded-full" />
             </div>
-            <div @click="setEditPost" class="w-130 h-10 flex items-center cursor-text" >
+            <div v-else>
+              <PhUserCircle :size="45"></PhUserCircle>
+            </div>
+            </div>
+            <div @click="authStore.user ? setEditPost() : handleLogin()" class="w-130 h-10 flex items-center cursor-text" >
               <span
                 type="text"
                 class="rounded-md text-gray-400 pointer-events-none ml-4  "
@@ -139,13 +151,14 @@ const shuffledPosts = computed(() => {
               >input a text</span>
             </div>
           </div>
-          <div class="mr-5 border border-gray-200 py-1 px-2 rounded-md">
-            <button @click="setEditPost">Post</button>
+          <div class="mr-5 border border-gray-200 py-1 px-2 rounded-md" @click="authStore.user ? setEditPost() : handleLogin()"
+          >
+            <button >Post</button>
           </div>
         </div>
       </div>
       <div
-        class="max-w-180 m-auto  bg-white border border-gray-200 p-6 h-55 flex items-center"
+        class="max-w-180 m-auto  bg-white border border-gray-200 p-6 h-53 flex items-center"
         v-for="(post, index) in shuffledPosts"
         :key="index"
       >

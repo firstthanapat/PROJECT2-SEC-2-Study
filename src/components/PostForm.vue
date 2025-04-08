@@ -199,8 +199,8 @@ const userDrafts = computed(
 </script>
 
 <template>
-  <div class="fixed inset-0 flex justify-center items-center bg-opacity-50 p-4">
-    <div class="absolute inset-0 bg-black opacity-75" @click="closeForm"></div>
+  <div class="fixed inset-0 flex justify-center items-center bg-opacity-50 p-4 z-100">
+    <div class="absolute inset-0 bg-black opacity-75 " @click="closeForm"></div>
 
     <div
       class="relative bg-white p-6 rounded-xl shadow-xl w-96 h-100 max-w-full"
@@ -225,16 +225,15 @@ const userDrafts = computed(
 
       <div class="flex items-center space-x-2 mb-6">
         <img
-          v-if="authStore.user && authStore.user.avatar"
           :src="`images/avatars/${authStore.user.avatar}`"
           alt="Avatar"
           class="w-10 h-10 rounded-full"
         />
-        <p class="w-full h-10 p-2 rounded-md">{{ authStore.user.username }}</p>
+        <p class="w-full h-10 p-2 rounded-md"           v-if="authStore.user != null"       >{{ authStore.user.username }}</p>
       </div>
 
       <form
-        @submit.prevent="postedit.id === undefined ? addPost() : editPost()"
+        @submit.prevent="postedit.id === undefined ? addPost() : editPost()" class="text-shadow-lg"
       >
         <input
           v-model="newProduct.content"

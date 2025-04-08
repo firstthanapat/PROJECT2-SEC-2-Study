@@ -22,7 +22,6 @@ const props = defineProps({
   }
 });
 
-console.log(props.post);
 
 const emit = defineEmits(["updateLikes", "edit","openedit","delete"]);
 
@@ -52,6 +51,8 @@ const formatTime = (timestamp) => {
 
 const ShowPageDot = () => {
   swithdot.value = !swithdot.value;
+  console.log(props.post.avatar);
+  
 };
 
 </script>
@@ -74,7 +75,7 @@ const ShowPageDot = () => {
             <PhDotsThreeVertical :size="20" weight="bold" class="cursor-pointer" />
             <ul v-if="swithdot"
               class="absolute right-0 botton-0 mt-1 menu menu-xs bg-base-200 rounded-box w-40 shadow-lg">
-              <li class=" " @click="$emit('edit',props.post)" v-if="authStore.user.username === post.username">
+              <li class=" " @click="$emit('edit',props.post)" v-if="authStore.user.username === post.username" >
                 <a class="flex justify-between">
                   <p class="text-sm">Edit</p>
                   <PhPen :size="18" weight="bold" />

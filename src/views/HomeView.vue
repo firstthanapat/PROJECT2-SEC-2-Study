@@ -45,23 +45,16 @@ onMounted(() => {
 <template>
   <div v-if="!isLoggedIn" class="min-h-screen bg-base-100">
     <div class="container mx-auto px-4 py-8">
-      <div class="flex flex-col lg:flex-row gap-8">
-        <main class="flex-1">
-          <div
-            v-if="loading"
-            class="flex justify-center items-center min-h-[400px]"
-          >
-            <span
-              class="loading loading-spinner loading-lg text-primary"
-            ></span>
-          </div>
-          <div v-else>
-            <PostList :posts="posts" />
+      <div class="flex flex-col lg:flex-row gap-8 justify-center">
+        <main class="">
+          
+          <div class="max-w-3xl overflow-y-auto max-h-[92vh] pr-2">
+            <PostList :posts="posts" class="max-w-2xl"/>
           </div>
         </main>
 
-        <div class="w-full lg:w-96">
-          <div class="sticky top-24 space-y-6">
+        <div class="sticky top-13 lg:w-80 xl:w-96 mx-auto lg:mx-0">
+          <div class="space-y-10">
             <LoginCard />
             <FeatureCard />
             <TrendingTopics />
@@ -74,16 +67,9 @@ onMounted(() => {
   <div v-else class="min-h-screen bg-base-100">
     <div class="container mx-auto px-4 py-8">
       <div class="flex flex-col lg:flex-row gap-8 justify-center">
-        <main class="flex-1 max-w-2xl mx-auto lg:mx-0">
-          <div
-            v-if="loading"
-            class="flex justify-center items-center min-h-[400px]"
-          >
-            <span
-              class="loading loading-spinner loading-lg text-primary"
-            ></span>
-          </div>
-          <div v-else>
+        <main class="">
+          
+          <div  class="max-w-3xl overflow-y-auto max-h-[92vh] pr-2">
             <PostList :posts="posts" class="max-w-2xl" />
           </div>
         </main>

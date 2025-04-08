@@ -23,12 +23,14 @@ const openSetting = () => {
 }
 const closeSetting = () => {
   isSettingOpen.value = false
-  isMenuOpen.value = true
+  router.go(0);
 }
-const handleLogout = () => {
-  authStore.dropUser();
-  router.push('/');
-}
+
+const handleLogout = async () => {
+  await authStore.dropUser();
+  await router.replace('/');
+  router.go(0);
+};
 </script>
 
 <template>

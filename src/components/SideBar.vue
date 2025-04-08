@@ -1,14 +1,16 @@
 <script setup>
-import { ref, onMounted, onUnmounted } from 'vue'
+import { ref} from 'vue'
 import MainMenu from './MainMenu.vue'
 import { useAuthDataStore, useAuthenDialogStore } from '@/stores';
 import Notification from './Notification.vue';
 import { useRouter } from 'vue-router';
 import { PhHouse, PhMagnifyingGlass, PhPlus, PhSignOut, PhHeart, PhUser } from '@phosphor-icons/vue';
+import PostForm from './PostForm.vue';
 
 const router = useRouter();
 const openNotification = ref(false)
 const notificationRef = ref(null)
+const toggleform = ref(false)
 
 const toggleNotification = () => {
   openNotification.value = !openNotification.value
@@ -16,35 +18,27 @@ const toggleNotification = () => {
 
 const authDataStore = useAuthDataStore();
 const authenDialogStore = useAuthenDialogStore();
+const user = authDataStore.user;
 
 const navigateTo = (path) => {
   openNotification.value = false
   router.push(path);
 };
 
+const togglePostform = () => {
+  toggleform.value = !toggleform.value
+}
+
 const handleLogin = () => {
   openNotification.value = false
   authenDialogStore.open('signIn');
 };
-
-const handleClickOutside = (event) => {
-  if (notificationRef.value && !notificationRef.value.contains(event.target)) {
-    openNotification.value = false;
-  }
-};
-
-onMounted(() => {
-  window.addEventListener('click', handleClickOutside);
-});
-
-onUnmounted(() => {
-  window.removeEventListener('click', handleClickOutside);
-});
 </script>
 
 <template>
   <div ref="notificationRef">
     <Notification :openNoti="openNotification"/>
+    <PostForm v-if="toggleform" @close="toggleform = false"></PostForm>
     <aside class="flex flex-col h-screen w-20 p-4 fixed left-0 top-0  shadow-lg z-50">
       <!-- Logo -->
       <div class="flex justify-center mb-8">
@@ -73,7 +67,7 @@ onUnmounted(() => {
 
         <!-- New Post -->
         <button 
-          @click="authDataStore.user ? navigateTo('/create-post') : handleLogin()"
+          @click="authDataStore.user ? togglePostform() : handleLogin()"
           class="w-12 h-12 flex items-center justify-center rounded-xl hover:bg-gray-100 transition-colors duration-200 group"
           :class="{ 'bg-gray-100': $route.path === '/create-post' }"
         >
