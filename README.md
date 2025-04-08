@@ -27,18 +27,16 @@
 - 📝 สร้างโพสต์ข้อความ รูปภาพ
 - ✏️ การแก้ไข / ลบโพสต์ของตัวเอง
 - 👍 ระบบ Like / Dislike
-- 💬 ระบบคอมเมนต์และการโต้ตอบ (Reply, Quote)
+- 💬 ระบบคอมเมนต์และการโต้ตอบ (Reply)
 
 ### 🔍 การค้นหาและการแนะนำเนื้อหา
 - 🔎 ระบบค้นหาโพสต์หรือผู้ใช้
 
 ### 👤 โปรไฟล์ของตัวเอง (My Profile)
 - 📄 หน้าข้อมูลส่วนตัว (ชื่อ, รูปโปรไฟล์, คำอธิบาย Bio)
-- 🛠 การแก้ไขโปรไฟล์ (เปลี่ยนชื่อ, รูป, ปรับแต่งธีมโปรไฟล์)
+- 🛠 การแก้ไขโปรไฟล์ (เปลี่ยนชื่อ, รูป)
 - 📝 โพสต์ทั้งหมดของตัวเอง (รวมโพสต์และคอมเมนต์ที่เคยทำ)
-- 👥 รายการเพื่อน / จำนวนผู้ติดตาม
-- 📊 สถิติส่วนตัว (จำนวนโพสต์, ไลก์ที่ได้รับ)
-- 📜 Activity Log (ดูประวัติการกระทำ เช่น ไลก์โพสต์, ตอบคอมเมนต์)
+- 👥 จำนวนผู้ติดตาม
 
 ### 🔍 การดูโปรไฟล์ของคนอื่น (Viewing Other Profiles)
 - 👀 ดูข้อมูลโปรไฟล์ของผู้ใช้คนอื่น
@@ -48,16 +46,19 @@
 
 ### 🔔 ระบบแจ้งเตือน
 - ผู้ใช้จะได้รับการแจ้งเตือนเมื่อมีการติดตาม, ไลค์, คอมเมนต์ หรือการกล่าวถึงในโพสต์
+
 ### 🔒 โปรไฟล์สาธารณะ/ส่วนตัว
 - สามารถตั้งค่า Profile เป็นสาธารณะหรือส่วนตัวได้
 - โปรไฟล์สาธารณะ: ทุกคนสามารถดูโพสต์และข้อมูลโปรไฟล์ได้
 - โปรไฟล์ส่วนตัว: เฉพาะผู้ติดตามที่ได้รับการอนุมัติเท่านั้นที่สามารถดูโพสต์และข้อมูลอื่นๆ ได้
-### 🌙 โหมดมืด (Dark Mode)
-- User สามารถเปลี่ยนธีมเป็นโหมดมืดหรือโหมดสว่างได้
+
+### 🔒 ระบบหลังบ้าน
+- 🚨 จัดการกับ post ที่ถูก report
+- dashboard จัดการกับ user ที่มีทั้งหมดในระบบ (edit, delete)
 
 ## ภาพรวมการแบ่งงาน
 - 074 -  SignIn (save to store), SignUp, MyProfile (editable eg. firstname, lastname)
-- 078 - Viewing Other Profiles, Search feature (by content post, user name), filter post(by last updated, new post)
+- 078 - Viewing Other Profiles, Search modal (user name), admin dashboard(จัดการ user), follower/following system(only public profile) and modal
 - 090 - like/dislike-comment ,reply-comment ,report-comment
 - 098 - post editpost savepost save-Draft hashtag
 - 103 - Notification user like comment or follow  , setting , follow unfollower button
