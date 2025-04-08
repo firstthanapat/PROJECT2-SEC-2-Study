@@ -1,7 +1,6 @@
 <script setup>
 import { ref, computed, onMounted } from 'vue'
 import { useAuthDataStore } from '@/stores'
-import { createNotification } from '@/utils/notification'
 
 const AuthDataStore = useAuthDataStore();
 const user = AuthDataStore.user
@@ -33,11 +32,11 @@ function getUsernameById(id) {
 
 onMounted(async () => {
   try {
-    const usersRes = await fetch('http://localhost:5000/users');  
+    const usersRes = await fetch(`${import.meta.env.VITE_API_URL}/users`);  
     const usersData = await usersRes.json();
     users.value = usersData;  
 
-    const res = await fetch('http://localhost:5000/notifications');
+    const res = await fetch(`${import.meta.env.VITE_API_URL}/notifications`);
     const data = await res.json();
 
     notifications.value = data

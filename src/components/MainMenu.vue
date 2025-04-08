@@ -35,17 +35,15 @@ const openSetting = () => {
 }
 const closeSetting = () => {
   isSettingOpen.value = false
-  isMenuOpen.value = true
-}
-
-// Handle logout
-const handleLogout = () => {
-  authStore.setUser(null);
+  isMenuOt = async () => {
+  authStore.dropUser();
   router.push('/');
-  window.location.reload();
+  setTimeout(() => {
+    window.location.reload( );
+  }, 100);
 }
 
-// emit
+}
 const emit = defineEmits(['sendThemeEvent'])
 
 const sendLightTheme = () => {
@@ -56,6 +54,14 @@ const sendLightTheme = () => {
 const sendDarkTheme = () => {
   emit('sendThemeEvent', 'dark')
   console.log('mainmenu success') 
+}
+
+const handleLogout = () => {
+  authStore.dropUser();
+  router.push('/');
+  setTimeout(() => {
+    window.location.reload( );
+  }, 100);
 }
 </script>
 
@@ -143,17 +149,9 @@ const sendDarkTheme = () => {
           </button>
           <h2 class="text-lg font-semibold">Privacy Setting</h2>
         </div>
-        <!-- Private Profile Toggle -->
-        <div class="mt-6 flex items-center justify-between">
-          <div class="flex items-center gap-2">
-            <span class="text-xl">🔒</span>
-            <span class="font-medium">Private profile</span>
-          </div>
-          <input type="checkbox" class="toggle toggle-lg " :checked="isPrivateProfile"
-            @change="isPrivateProfile = !isPrivateProfile" />
-        </div>
       </div>
     </transition>
   </div>
 </template>
+
 
