@@ -27,7 +27,8 @@
       "following": [
         "d733"
       ],
-      "isPrivate": false
+      "isPrivate": false,
+      "isBanned": true
     },
     {
       "id": "d733",
@@ -349,6 +350,82 @@
         "userid": "9170",
         "username": "kk123",
         "avatar": "teams_7.png"
+      }
+    },
+    {
+      "id": "6f37",
+      "userId": "9170",
+      "reporterId": "edd8",
+      "reporterName": "oakk",
+      "reportType": "ชื่อผู้ใช้ไม่เหมาะสม",
+      "additionalInfo": "",
+      "timestamp": "2025-04-08T15:40:06.468Z",
+      "status": "pending",
+      "user": {
+        "id": "9170",
+        "firstName": "test",
+        "lastName": "abc",
+        "username": "kk123",
+        "password": "12345",
+        "bio": "abcdefd",
+        "avatar": "teams_7.png",
+        "createdAt": "2025-04-06T12:32:12.795Z",
+        "followers": [],
+        "following": [
+          "d733"
+        ],
+        "isPrivate": false
+      }
+    },
+    {
+      "id": "db67",
+      "userId": "9170",
+      "reporterId": "edd8",
+      "reporterName": "oakk",
+      "reportType": "เนื้อหาไม่เหมาะสม",
+      "additionalInfo": "",
+      "timestamp": "2025-04-08T15:40:45.046Z",
+      "status": "pending",
+      "user": {
+        "id": "9170",
+        "firstName": "test",
+        "lastName": "abc",
+        "username": "kk123",
+        "password": "12345",
+        "bio": "abcdefd",
+        "avatar": "teams_7.png",
+        "createdAt": "2025-04-06T12:32:12.795Z",
+        "followers": [],
+        "following": [
+          "d733"
+        ],
+        "isPrivate": false
+      }
+    },
+    {
+      "id": "03bb",
+      "userId": "9170",
+      "reporterId": "edd8",
+      "reporterName": "oakk",
+      "reportType": "ส่งข้อความคุกคาม",
+      "additionalInfo": "",
+      "timestamp": "2025-04-08T15:48:20.204Z",
+      "status": "pending",
+      "user": {
+        "id": "9170",
+        "firstName": "test",
+        "lastName": "abc",
+        "username": "kk123",
+        "password": "12345",
+        "bio": "abcdefd",
+        "avatar": "teams_7.png",
+        "createdAt": "2025-04-06T12:32:12.795Z",
+        "followers": [],
+        "following": [
+          "d733"
+        ],
+        "isPrivate": false,
+        "isBanned": true
       }
     }
   ]

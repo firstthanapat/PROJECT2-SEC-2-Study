@@ -5,12 +5,15 @@ import {
   PhLock,
   PhLockOpen,
   PhHeart,
+  PhWarning
 } from "@phosphor-icons/vue";
 import Avatar from "@/components/shared/Avatar.vue";
 import { ref, computed } from "vue";
 import FollowModal from './FollowModal.vue';
+import ReportProfileModal from './ReportProfileModal.vue';
 
 const currentTab = ref("posts");
+const showReportModal = ref(false);
 
 const props = defineProps({
   user: {
@@ -31,6 +34,10 @@ const props = defineProps({
     default: false
   },
   onFollow: {
+    type: Function,
+    required: false
+  },
+  onReport: {
     type: Function,
     required: false
   }
@@ -58,6 +65,13 @@ const emit = defineEmits(['follow']);
 
 const handleFollow = () => {
   emit('follow');
+};
+
+const handleReport = (reportData) => {
+  if (props.onReport) {
+    props.onReport(reportData);
+  }
+  showReportModal.value = false;
 };
 </script>
 
@@ -131,6 +145,13 @@ const handleFollow = () => {
             <PhHeart class="w-4 h-4" />
             {{ followButtonText }}
           </button>
+          <button 
+            class="btn btn-sm btn-outline btn-error"
+            @click="showReportModal = true"
+          >
+            <PhWarning class="w-4 h-4" />
+            Report
+          </button>
         </div>
       </div>
     </div>
@@ -171,6 +192,15 @@ const handleFollow = () => {
       :on-close="() => isFollowModalOpen = false"
       :user="props.user"
       :type="followModalType"
+    />
+
+    <!-- Report Modal -->
+    <ReportProfileModal
+      v-if="showReportModal"
+      :is-open="showReportModal"
+      :on-close="() => showReportModal = false"
+      :user="user"
+      @submit="handleReport"
     />
   </div>
 </template>

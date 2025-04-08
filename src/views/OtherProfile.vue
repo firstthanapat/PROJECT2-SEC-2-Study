@@ -5,6 +5,8 @@ import { Fetcher } from "@/libs";
 import Profile from '@/components/profile/Profile.vue';
 import { useAuthDataStore } from '@/stores';
 import BackPage from '@/components/BackPage.vue';
+import { addReport } from '@/libs/Fetch';
+
 const route = useRoute();
 const authStore = useAuthDataStore();
 const user = ref(null);
@@ -93,12 +95,35 @@ const handleFollow = async () => {
     }
     
     user.value = profileUser;
-    
-
     authStore.setUser(currentUser);
   } catch (err) {
     console.error('Error updating follow status:', err);
     error.value = err.message || 'Failed to update follow status';
+  }
+};
+
+const handleReport = async (reportData) => {
+  if (!authStore.user) {
+    showLoginMessage.value = true;
+    setTimeout(() => {
+      showLoginMessage.value = false;
+    }, 3000);
+    return;
+  }
+
+  try {
+    await addReport(`${import.meta.env.VITE_API_URL}/reports`, reportData);
+    // Show success message
+    const successMessage = ref('Report submitted successfully');
+    setTimeout(() => {
+      successMessage.value = null;
+    }, 3000);
+  } catch (err) {
+    console.error('Error submitting report:', err);
+    error.value = 'Failed to submit report';
+    setTimeout(() => {
+      error.value = null;
+    }, 3000);
   }
 };
 </script>
@@ -123,10 +148,13 @@ const handleFollow = async () => {
     </div>
 
     <!-- Error State -->
-    <div v-else-if="error" class="flex justify-center items-center h-screen">
-      <div class="bg-red-100 border border-red-400 text-red-700 px-4 py-3 rounded">
-        {{ error }}
-      </div>
+    <div v-else-if="error" class="fixed top-4 right-4 bg-red-100 border border-red-400 text-red-700 px-4 py-3 rounded z-50">
+      {{ error }}
+    </div>
+
+    <!-- Success Message -->
+    <div v-if="successMessage" class="fixed top-4 right-4 bg-green-100 border border-green-400 text-green-700 px-4 py-3 rounded z-50">
+      {{ successMessage }}
     </div>
 
     <!-- Profile Content -->
@@ -136,6 +164,7 @@ const handleFollow = async () => {
       :isOwner="false"
       :isFollowing="isFollowing"
       :onFollow="handleFollow"
+      :onReport="handleReport"
     />
 
     <!-- Not Found State -->
