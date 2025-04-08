@@ -7,6 +7,8 @@ import Notification from '@/components/Notification.vue';
 import MyProfile from '@/views/MyProfile.vue';
 import OtherProfile from '../views/OtherProfile.vue';
 import PostComment from '@/components/PostComment.vue';
+import AdminReports from '@/views/AdminReports.vue';
+
 const router = createRouter({
   history: createWebHistory(import.meta.env.BASE_URL),
   routes: [
@@ -67,6 +69,11 @@ const router = createRouter({
       name: 'postComment', 
       component: PostComment,
       props: true, 
+    },
+    {
+      path: '/admin/reports',
+      name: 'AdminReports',
+      component: AdminReports
     },
   ],
 })

@@ -162,4 +162,54 @@ async function getPostById(url) {
   }
   return await res.json();
 }
-export { getPost, addPost, deletePost, editPost, getDraft, addDraft, deleteDraft, getComment, addComment, editComment, deleteComment ,getPostById}
+
+async function addReport(url, reportData) {
+  try {
+    const response = await fetch(url, {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+      },
+      body: JSON.stringify(reportData),
+    });
+    
+    const data = await response.json();
+    return data;
+  } catch (error) {
+    throw new Error('Cannot submit report');
+  }
+}
+
+async function getReports(url) {
+  try {
+    const response = await fetch(url);
+    const data = await response.json();
+    return data;
+  } catch (error) {
+    throw new Error('Cannot fetch reports');
+  }
+}
+
+async function updateReportStatus(url, reportId, status) {
+  try {
+    const response = await fetch(`${url}/${reportId}`, {
+      method: 'PATCH',
+      headers: {
+        'Content-Type': 'application/json',
+      },
+      body: JSON.stringify({ status }),
+    });
+    
+    const data = await response.json();
+    return data;
+  } catch (error) {
+    throw new Error('Cannot update report status');
+  }
+}
+
+export { 
+  getPost, addPost, deletePost, editPost, 
+  getDraft, addDraft, deleteDraft, 
+  getComment, addComment, editComment, deleteComment, getPostById,
+  addReport, getReports, updateReportStatus 
+}

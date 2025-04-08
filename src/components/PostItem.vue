@@ -1,6 +1,8 @@
 <script setup>
 import { ref } from "vue";
 import { useAuthDataStore } from "@/stores/auth-data";
+import ReportModal from './ReportModal.vue';
+import { addReport } from '../libs/Fetch';
 
 import {
   PhHeart,
@@ -14,7 +16,8 @@ import {
 
 const swithdot = ref(false);
 const authStore = useAuthDataStore();
- 
+const showReportModal = ref(false);
+
 const props = defineProps({
   post: {
     type: Object,
@@ -55,6 +58,21 @@ const ShowPageDot = () => {
   
 };
 
+const handleReport = async (reportData) => {
+  try {
+    await addReport(`${import.meta.env.VITE_API_URL}/reports`, {
+      ...reportData,
+      timestamp: new Date().toISOString(),
+      status: 'pending'
+    });
+    
+    showReportModal.value = false;
+    swithdot.value = false;
+  } catch (error) {
+    console.error('Error submitting report:', error);
+  }
+};
+
 </script>
 
 <template>
@@ -88,7 +106,7 @@ const ShowPageDot = () => {
                 </a>
               </li>
               <li class=" mt-2">
-                <a class="flex justify-between">
+                <a class="flex justify-between" @click="showReportModal = true">
                   <p class="text-sm">Report</p>
                   <PhWarning :size="18" weight="bold" />
                 </a>
@@ -126,4 +144,13 @@ const ShowPageDot = () => {
       </div>
     </div>
   </div>
+  
+  <Teleport to="body">
+    <ReportModal
+      v-if="showReportModal"
+      :post="post"
+      @close="showReportModal = false"
+      @submit="handleReport"
+    />
+  </Teleport>
 </template>

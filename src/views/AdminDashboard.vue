@@ -65,12 +65,20 @@ const filteredUsers = computed(() => {
   <div class="container mx-auto px-4 py-8">
     <div class="flex justify-between items-center mb-6">
       <h1 class="text-2xl font-bold">Admin Dashboard</h1>
-      <button
-        @click=handleAdminLogout
-        class="bg-red-500 text-white px-4 py-2 rounded-lg hover:bg-red-600"
-      >
-        Logout
-      </button>
+      <div class="flex space-x-4">
+        <button
+          @click="router.push('/admin/reports')"
+          class="bg-yellow-500 text-white px-4 py-2 rounded-lg hover:bg-yellow-600"
+        >
+          จัดการรายงาน
+        </button>
+        <button
+          @click="handleAdminLogout"
+          class="bg-red-500 text-white px-4 py-2 rounded-lg hover:bg-red-600"
+        >
+          Logout
+        </button>
+      </div>
     </div>
 
 

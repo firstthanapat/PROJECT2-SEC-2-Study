@@ -64,17 +64,6 @@
   ],
   "posts": [
     {
-      "id": "1",
-      "content": "a",
-      "timestamp": "2025-04-08T02:11:25.226Z",
-      "hashtags": [
-        "#ab"
-      ],
-      "userid": "9170",
-      "username": "kk123",
-      "avatar": "teams_7.png"
-    },
-    {
       "id": "2",
       "content": "test",
       "timestamp": "2025-04-08T03:06:07.077Z",
@@ -102,17 +91,6 @@
       "timestamp": "2025-04-08T04:59:21.691Z",
       "hashtags": [
         "#12345"
-      ],
-      "userid": "d733",
-      "username": "F",
-      "avatar": "teams_5.png"
-    },
-    {
-      "id": "5",
-      "content": "test",
-      "timestamp": "2025-04-08T04:59:28.310Z",
-      "hashtags": [
-        "#test"
       ],
       "userid": "d733",
       "username": "F",
@@ -161,7 +139,7 @@
       "username": "kk123",
       "avatar": "teams_7.png",
       "timestamp": "2025-04-08T02:11:38.607Z",
-      "postId": "1"
+      "postId": null
     },
     {
       "id": "670f",
@@ -170,7 +148,7 @@
       "username": "kk123",
       "avatar": "teams_7.png",
       "timestamp": "2025-04-08T02:46:31.070Z",
-      "postId": "1"
+      "postId": null
     }
   ],
   "notifications": [
@@ -223,6 +201,155 @@
       "commentId": null,
       "createdAt": "2025-04-08T10:55:09.588Z",
       "isRead": false
+    }
+  ],
+  "reports": [
+    {
+      "id": "0c9a",
+      "postId": null,
+      "reporterId": "edd8",
+      "reporterName": "oakk",
+      "reportType": "เนื้อหาไม่เหมาะสม",
+      "additionalInfo": "",
+      "timestamp": "2025-04-08T14:16:52.500Z",
+      "status": "reviewed",
+      "post": {
+        "id": "5",
+        "content": "test",
+        "timestamp": "2025-04-08T04:59:28.310Z",
+        "hashtags": [
+          "#test"
+        ],
+        "userid": "d733",
+        "username": "F",
+        "avatar": "teams_5.png"
+      }
+    },
+    {
+      "id": "3198",
+      "postId": null,
+      "reporterId": "edd8",
+      "reporterName": "oakk",
+      "reportType": "คำพูดสร้างความเกลียดชัง/เหยียดเชื้อชาติ",
+      "additionalInfo": "",
+      "timestamp": "2025-04-08T14:17:28.926Z",
+      "status": "pending",
+      "post": {
+        "id": "5",
+        "content": "test",
+        "timestamp": "2025-04-08T04:59:28.310Z",
+        "hashtags": [
+          "#test"
+        ],
+        "userid": "d733",
+        "username": "F",
+        "avatar": "teams_5.png"
+      }
+    },
+    {
+      "id": "9050",
+      "postId": "3",
+      "reporterId": "edd8",
+      "reporterName": "oakk",
+      "reportType": "สแปม",
+      "additionalInfo": "",
+      "timestamp": "2025-04-08T14:17:39.647Z",
+      "status": "pending",
+      "post": {
+        "id": "3",
+        "content": "qwe",
+        "timestamp": "2025-04-08T03:32:18.568Z",
+        "hashtags": [
+          "#12345"
+        ],
+        "userid": "d733",
+        "username": "F",
+        "avatar": "teams_5.png"
+      }
+    },
+    {
+      "id": "7d78",
+      "postId": "8",
+      "reporterId": "edd8",
+      "reporterName": "oakk",
+      "reportType": "เนื้อหาไม่เหมาะสม",
+      "additionalInfo": "",
+      "timestamp": "2025-04-08T14:18:51.009Z",
+      "status": "pending",
+      "post": {
+        "id": "8",
+        "content": "ab",
+        "timestamp": "2025-04-08T04:59:45.927Z",
+        "hashtags": [
+          "#acbds"
+        ],
+        "userid": "d733",
+        "username": "F",
+        "avatar": "teams_5.png"
+      }
+    },
+    {
+      "id": "7379",
+      "postId": "2",
+      "reporterId": "edd8",
+      "reporterName": "oakk",
+      "reportType": "สแปม",
+      "additionalInfo": "",
+      "timestamp": "2025-04-08T14:18:55.057Z",
+      "status": "pending",
+      "post": {
+        "id": "2",
+        "content": "test",
+        "timestamp": "2025-04-08T03:06:07.077Z",
+        "hashtags": [
+          "#test"
+        ],
+        "userid": "9170",
+        "username": "kk123",
+        "avatar": "teams_7.png"
+      }
+    },
+    {
+      "id": "4d9c",
+      "postId": "7",
+      "reporterId": "edd8",
+      "reporterName": "oakk",
+      "reportType": "คำพูดสร้างความเกลียดชัง/เหยียดเชื้อชาติ",
+      "additionalInfo": "",
+      "timestamp": "2025-04-08T14:18:59.669Z",
+      "status": "pending",
+      "post": {
+        "id": "7",
+        "content": "abc",
+        "timestamp": "2025-04-08T04:59:41.499Z",
+        "hashtags": [
+          "#abc"
+        ],
+        "userid": "d733",
+        "username": "F",
+        "avatar": "teams_5.png"
+      }
+    },
+    {
+      "id": "8558",
+      "postId": "2",
+      "reporterId": "edd8",
+      "reporterName": "oakk",
+      "reportType": "อื่นๆ",
+      "additionalInfo": "kuy\n",
+      "timestamp": "2025-04-08T14:19:07.454Z",
+      "status": "pending",
+      "post": {
+        "id": "2",
+        "content": "test",
+        "timestamp": "2025-04-08T03:06:07.077Z",
+        "hashtags": [
+          "#test"
+        ],
+        "userid": "9170",
+        "username": "kk123",
+        "avatar": "teams_7.png"
+      }
     }
   ]
 }
