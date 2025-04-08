@@ -1,6 +1,6 @@
 <script setup>
 import { PhClock, PhX } from "@phosphor-icons/vue";
-import UserCard from "./UserCard.vue";
+import SearchUserCard from "./SearchUserCard.vue";
 
 const props = defineProps({
   recentSearches: {
@@ -33,7 +33,7 @@ const props = defineProps({
       </div>
       <button
         @click="onClearAll"
-        class="text-sm text-gray-500 hover:text-gray-700 hover:underline"
+        class="text-sm text-sky-500 hover:text-sky-600 hover:underline"
       >
         Clear All
       </button>
@@ -44,7 +44,7 @@ const props = defineProps({
         :key="user.id"
         class="flex items-center justify-between p-2 hover:bg-base-200 rounded-lg transition-colors"
       >
-        <UserCard
+        <SearchUserCard
           :user="user"
           :onUserClick="onUserClick"
           size="sm"

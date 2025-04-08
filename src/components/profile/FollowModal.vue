@@ -1,7 +1,7 @@
 <script setup>
 import { ref, onMounted, watch } from "vue";
 import { useRouter } from "vue-router";
-import UserCard from "@/components/UserCard.vue";
+import UserCard from "@/components/modals/search-modals/SearchUserCard.vue";
 import { Fetcher } from "@/libs";
 
 const props = defineProps({

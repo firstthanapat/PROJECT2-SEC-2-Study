@@ -43,7 +43,7 @@ const followButtonText = computed(() => {
   if (props.isFollowing) {
     return 'Unfollow';
   }
-  if (props.user.isPrivate && props.user.pendingFollowers?.includes("")) {
+  if (props.user.isPrivate && props.user.pendingFollowers?.includes(props.user.id)) {
     return 'Requested';
   }
   return 'Follow';
@@ -52,6 +52,12 @@ const followButtonText = computed(() => {
 const openFollowModal = (type) => {
   followModalType.value = type;
   isFollowModalOpen.value = true;
+};
+
+const emit = defineEmits(['follow']);
+
+const handleFollow = () => {
+  emit('follow');
 };
 </script>
 
@@ -88,10 +94,10 @@ const openFollowModal = (type) => {
             </div>
             <div class="flex items-center gap-2">
               <p class="text-sm text-gray-500 cursor-pointer hover:text-primary" @click="openFollowModal('followers')">
-                {{ props.user.followers.length }} followers
+                {{ props.user.followers?.length || 0 }} followers
               </p>
               <p class="text-sm text-gray-500 cursor-pointer hover:text-primary" @click="openFollowModal('following')">
-                {{ props.user.following.length }} following
+                {{ props.user.following?.length || 0 }} following
               </p>
             </div>
           </div>
@@ -115,7 +121,7 @@ const openFollowModal = (type) => {
         <div class="ml-auto flex gap-2" v-else>
           <button 
             class="btn btn-sm btn-outline" 
-            @click="props.onFollow"
+            @click="handleFollow"
             :class="{
               'btn-primary': followButtonText === 'Follow',
               'btn-error': followButtonText === 'Unfollow',

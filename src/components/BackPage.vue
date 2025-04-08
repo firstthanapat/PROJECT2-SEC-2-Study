@@ -6,7 +6,7 @@ const router = useRouter();
 </script>
 
 <template>
-    <div class="fixed left-50 top-8 z-100">
+    <div class="fixed left-50 top-8 z-49">
         <button @click="router.back()" class="btn btn-circle btn-ghost bg-white/80 backdrop-blur-sm shadow-lg transition-all">
             <PhArrowLeft :size="20" />
         </button>

@@ -24,7 +24,6 @@ const fetchUserPosts = async () => {
   }
 };
 
-// Watch for changes in the user to refetch posts
 watch(
   () => authStore.user,
   (newUser) => {
