@@ -11,7 +11,7 @@ const authenDialogStore = useAuthenDialogStore();
 </script>
 
 <template>
-  <div class="card bg-white/80 backdrop-blur-sm shadow-xl">
+  <div class="card bg-white/80 backdrop-blur-sm shadow-sm hover:shadow-md transition-all duration-300">
     <div class="card-body">
       <h2 class="card-title text-2xl mb-4">Join the conversation</h2>
       <p class="text-gray-600 mb-6">

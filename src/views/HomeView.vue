@@ -1,5 +1,5 @@
 <script setup>
-import { useAuthDataStore, useAuthenDialogStore } from "@/stores";
+import { useAuthDataStore } from "@/stores";
 import PostList from "@/components/PostList.vue";
 import UserProfileCard from "@/components/UserProfileCard.vue";
 import { ref, onMounted, computed } from "vue";
@@ -9,17 +9,12 @@ import FeatureCard from "@/components/FeatureCard.vue";
 import LoginCard from "@/components/LoginCard.vue";
 
 const authStore = useAuthDataStore();
-const authenDialogStore = useAuthenDialogStore();
 const posts = ref([]);
 const loading = ref(true);
 
 const isLoggedIn = computed(() => {
   return authStore.user;
 });
-
-const handleLogin = () => {
-  authenDialogStore.open("signIn");
-};
 
 const fetchPosts = async () => {
   try {
@@ -68,9 +63,7 @@ onMounted(() => {
         <div class="w-full lg:w-96">
           <div class="sticky top-24 space-y-6">
             <LoginCard />
-
             <FeatureCard />
-
             <TrendingTopics />
           </div>
         </div>
@@ -95,12 +88,12 @@ onMounted(() => {
           </div>
         </main>
 
-        <aside class="w-full lg:w-80 xl:w-96 mx-auto lg:mx-0">
-          <div class="sticky top-24 space-y-6">
+        <div class="sticky top-13 lg:w-80 xl:w-96 mx-auto lg:mx-0">
+          <div class=" space-y-10">
             <UserProfileCard />
             <TrendingTopics />
           </div>
-        </aside>
+        </div>
       </div>
     </div>
   </div>

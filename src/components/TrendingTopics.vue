@@ -41,7 +41,7 @@ onMounted(() => {
 </script>
 
 <template>
-  <div class="card bg-white/80 backdrop-blur-sm shadow-xl">
+  <div class="card bg-white/80 backdrop-blur-sm shadow-sm hover:shadow-md transition-all duration-300">
     <div class="card-body">
       <h3 class="card-title mb-4">Trending Topics</h3>
       <div v-if="isLoading" class="flex justify-center py-4">

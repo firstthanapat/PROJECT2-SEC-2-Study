@@ -55,7 +55,7 @@ const fullName = computed(() => {
 
 <template>
   <div
-    class="card bg-white/80 backdrop-blur-sm shadow-xl overflow-hidden hover:shadow-2xl transition-all duration-300"
+    class="card bg-white/80 backdrop-blur-sm shadow-sm  overflow-hidden hover:shadow-md transition-all duration-300"
   >
     <div class="card-body p-0">
       <div class="bg-gradient-to-r from-primary to-secondary h-28 relative">

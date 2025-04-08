@@ -5,7 +5,7 @@ import { Fetcher } from "@/libs";
 import Profile from '@/components/profile/Profile.vue';
 import { useAuthDataStore } from '@/stores';
 import { createNotification } from '@/utils/notification';
-
+import BackPage from '@/components/BackPage.vue';
 const route = useRoute();
 const authStore = useAuthDataStore();
 const user = ref(null);
@@ -114,6 +114,11 @@ const handleFollow = async () => {
 </script>
 
 <template>
+  <div class="container mx-auto px-4 py-8">
+    <div class="flex items-center gap-2">
+      <BackPage />
+    </div>
+  </div>
   <div>
     <!-- Login Message -->
     <div v-if="showLoginMessage" class="fixed top-4 right-4 bg-yellow-100 border border-yellow-400 text-yellow-700 px-4 py-3 rounded z-50">

@@ -4,7 +4,7 @@ import { PhPlus, PhMagnifyingGlass } from "@phosphor-icons/vue";
 
 <template>
   <!-- Features Card -->
-  <div class="card bg-white/80 backdrop-blur-sm shadow-xl">
+  <div class="card bg-white/80 backdrop-blur-sm shadow-sm hover:shadow-md transition-all duration-300">
     <div class="card-body">
       <h3 class="card-title mb-4">Why join our community?</h3>
       <div class="space-y-4">

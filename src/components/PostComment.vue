@@ -5,6 +5,8 @@ import { getPostById, getComment, addComment, editComment, deleteComment } from 
 import CommentModal from "./CommentModal.vue";
 import CommentItem from "./CommentItem.vue";
 import { useAuthDataStore } from "@/stores/auth-data";
+import BackPage from "@/components/BackPage.vue";
+
 const authStore = useAuthDataStore();
 const route = useRoute();
 const post = ref(null);
@@ -82,7 +84,8 @@ function formatDate(dateStr) {
 </script>
 
 <template>
-    <div class="w-screen flex justify-center mt-6">
+    <BackPage />
+    <div class="w-screen flex justify-center mt-4">
       <div class="max-w-2xl w-full bg-white shadow-lg rounded-xl p-6">
         <div v-if="post">
           <!-- Header -->
