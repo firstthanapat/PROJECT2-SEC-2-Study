@@ -2,6 +2,7 @@
 import { RouterView } from "vue-router";
 import { AuthenModal, PostFormModal } from "./components/global-modals";
 import SideBar from "./components/layout/SideBar.vue";
+import MobileBottomBar from "./components/layout/MobileBottomBar.vue";
 </script>
 
 <template>
@@ -15,15 +16,19 @@ import SideBar from "./components/layout/SideBar.vue";
       <PostFormModal />
     </Teleport>
 
-    <div class="flex h-full ml-4">
+    <div class="flex h-full">
+      <!-- Desktop Sidebar (hidden on mobile) -->
       <SideBar
-        class="w-16 shrink-0"
+        class="w-16 shrink-0 hidden md:block"
       />
-      <div class="flex flex-col flex-grow">
-        <main class="flex-grow">
+      <div class="flex flex-col flex-grow w-full">
+        <main class="flex-grow pb-16 md:pb-0 md:ml-16">
           <RouterView />
         </main>
       </div>
     </div>
+    
+    <!-- Mobile Bottom Bar (hidden on desktop) -->
+    <MobileBottomBar class="md:hidden" />
   </div>
 </template>

@@ -72,12 +72,12 @@ watch(
 
 <template>
   <dialog
-    class="modal"
+    class="modal modal-top sm:modal-middle bg-white/30 backdrop-invert backdrop-opacity-10"
     :open="isOpen"
     @click="onClose"
   >
     <div
-      class="modal-box"
+      class="modal-box h-screen md:h-fit"
     >
       <!-- Header -->
       <div

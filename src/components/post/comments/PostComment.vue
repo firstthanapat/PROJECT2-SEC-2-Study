@@ -195,7 +195,7 @@ function formatDate(dateStr) {
 </script>
 
 <template>
-  <BackPage />
+  <BackPage class="hidden md:block" />
   <div class="w-screen flex justify-center mt-4">
     <div class="max-w-2xl w-full bg-white shadow-lg rounded-xl p-6">
       <div v-if="post">

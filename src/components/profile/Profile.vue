@@ -69,7 +69,7 @@ const handleReport = (reportData) => {
 </script>
 
 <template>
-  <div class="flex flex-col gap-4 lg:items-center" v-if="props.user">
+  <div class="flex flex-col gap-4 p-4 lg:items-center md:p-6 lg:p-0" v-if="props.user">
     <!-- Profile Header -->
     <div class="flex flex-col lg:flex-row gap-8">
       <!-- Avatar -->

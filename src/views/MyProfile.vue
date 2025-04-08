@@ -55,7 +55,7 @@ const onSelectAvatar = (avatar) => {
 <template>
   <div class="container mx-auto px-4 py-8">
     <div class="flex items-center gap-2">
-      <BackPage />
+      <BackPage class="hidden md:block" />
     </div>
   </div>
   <div v-if="user">

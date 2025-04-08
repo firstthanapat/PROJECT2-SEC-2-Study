@@ -73,7 +73,7 @@ watch(currentTab, () => {
 <template>
     <dialog
       id="authen-modal"
-      class="modal"
+      class="modal modal-bottom sm:modal-middle bg-white/30 backdrop-invert backdrop-opacity-10"
       :open="authenModalStore.isOpen"
       @click="onClickOutside"
     >

@@ -31,7 +31,7 @@ defineProps({
     :open="isOpen"
     @click="onClose"
   >
-    <div class="modal-box max-w-80 max-h-fit !py-0">
+    <div class="modal-box max-w-80 max-h-fit !pb-0">
       <div class="flex items-center flex-col">
         <p class="text-gray-700 font-medium mb-2">Save your post as a draft?</p>
         <p class="text-gray-500 text-sm mb-4">

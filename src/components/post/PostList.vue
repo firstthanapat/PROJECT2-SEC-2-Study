@@ -88,7 +88,7 @@ const handleLogin = () => {
 </script>
 
 <template>
-  <div class="w-screen h-auto flex justify-center">
+  <div class="w-[90%] md:w-screen h-auto flex justify-center ml-auto mr-auto">
     <div
       class="max-w-3xl rounded-xl overflow-hidden mt-5 bg-white shadow-lg border border-gray-300"
     >

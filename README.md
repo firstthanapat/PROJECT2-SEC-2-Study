@@ -57,7 +57,7 @@
 - dashboard จัดการกับ user ที่มีทั้งหมดในระบบ (edit, delete)
 
 ## ภาพรวมการแบ่งงาน
-- 074 -  SignIn (save to store), SignUp, MyProfile (editable eg. firstname, lastname), Notification (like, comment, reploy follow, request-follow), Public-Private account
+- 074 -  SignIn (save to store), SignUp, MyProfile (editable eg. firstname, lastname), Notification (like, comment, reploy follow, request-follow), Public-Private account, responsive UI
 - 078 - Viewing Other Profiles, Search modal (user name), admin dashboard(จัดการ user), follower/following system(only public profile) and modal
 - 090 - like/dislike-comment ,reply-comment ,report-comment
 - 098 - post editpost savepost save-Draft hashtag

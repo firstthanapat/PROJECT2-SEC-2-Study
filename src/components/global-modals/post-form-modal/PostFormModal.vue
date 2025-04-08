@@ -216,7 +216,7 @@ watch(createPostModalStore, (newVal) => {
 <template>
   <dialog
     id="post-form-modal"
-    class="modal"
+    class="modal modal-bottom sm:modal-middle bg-white/30 backdrop-invert backdrop-opacity-10"
     :open="createPostModalStore.isOpen"
     @click="onClickOutside"
   >

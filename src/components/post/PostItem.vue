@@ -194,27 +194,27 @@ const handleLogin = () => {
             <p class="font-bold flex">{{ hashtag }}</p>
           </div>
         </div>
-        <div class="pt-5 flex flex-row items-center space-x-3">
+        <div class="pt-5 flex flex-row items-center">
           <button
             type="button"
             class="flex flex-row items-center w-15"
             @click="authStore.user ? toggleLike(post) : handleLogin()"
           >
             <PhHeart
-              :size="28"
+              :size="24"
               color="#b42b5d"
               weight="fill"
               v-if="post.isLiked && authStore.user"
               class="text-red-500 cursor-pointer"
             />
 
-            <PhHeart :size="28" weight="bold" v-else class="cursor-pointer" />
+            <PhHeart :size="24" weight="bold" v-else class="cursor-pointer" />
 
             <p class="ml-2">{{ post.likes }}</p>
           </button>
           <div class="flex flex-row items-center flex-shrink-0">
             <router-link :to="{ name: 'postComment', params: { id: post.id } }">
-              <PhChat :size="28" weight="bold" class="cursor-pointer" />
+              <PhChat :size="24" weight="bold" class="cursor-pointer" />
             </router-link>
             <p class="ml-2">{{ countComment }}</p>
           </div>

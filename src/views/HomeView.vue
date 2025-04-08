@@ -55,8 +55,8 @@ onMounted(() => {
 
         <div class="sticky top-13 lg:w-80 xl:w-96 mx-auto lg:mx-0">
           <div class="space-y-10">
-            <LoginCard />
-            <FeatureCard />
+            <LoginCard class="hidden md:block" />
+            <FeatureCard class="hidden md:block" />
             <TrendingTopics />
           </div>
         </div>
