@@ -39,9 +39,25 @@
       "avatar": "teams_5.png",
       "createdAt": "2025-04-06T15:54:29.725Z",
       "followers": [
-        "9170",
-        "edd8"
+        "d733",
+        "9170"
       ],
+      "following": [],
+      "isPrivate": true,
+      "pendingFollowers": [
+        "edd8"
+      ]
+    },
+    {
+      "id": "a073",
+      "firstName": "",
+      "lastName": "",
+      "username": "",
+      "password": "",
+      "bio": "",
+      "avatar": "vibrent_21.png",
+      "createdAt": "2025-04-08T10:42:22.116Z",
+      "followers": [],
       "following": [],
       "isPrivate": false
     }
@@ -92,12 +108,34 @@
       "avatar": "teams_5.png"
     },
     {
+      "id": "5",
+      "content": "test",
+      "timestamp": "2025-04-08T04:59:28.310Z",
+      "hashtags": [
+        "#test"
+      ],
+      "userid": "d733",
+      "username": "F",
+      "avatar": "teams_5.png"
+    },
+    {
+      "id": "6",
+      "content": "test",
+      "timestamp": "2025-04-08T04:59:33.204Z",
+      "hashtags": [
+        "#12345"
+      ],
+      "userid": "d733",
+      "username": "F",
+      "avatar": "teams_5.png"
+    },
+    {
       "id": "7",
-      "content": "abccc",
+      "content": "abc",
+      "timestamp": "2025-04-08T04:59:41.499Z",
       "hashtags": [
         "#abc"
       ],
-      "timestamp": "2025-04-08T10:56:07.002Z",
       "userid": "d733",
       "username": "F",
       "avatar": "teams_5.png"
@@ -109,39 +147,6 @@
       "hashtags": [
         "#acbds"
       ],
-      "userid": "d733",
-      "username": "F",
-      "avatar": "teams_5.png"
-    },
-    {
-      "id": "9",
-      "content": "oak",
-      "timestamp": "2025-04-08T10:14:36.857Z",
-      "hashtags": [
-        "#oak"
-      ],
-      "userid": "edd8",
-      "username": "oakk",
-      "avatar": "vibrent_6.png"
-    },
-    {
-      "id": "10",
-      "content": "f",
-      "timestamp": "2025-04-08T10:40:10.596Z",
-      "hashtags": [
-        "#f"
-      ],
-      "userid": "d733",
-      "username": "F",
-      "avatar": "teams_5.png"
-    },
-    {
-      "id": "9",
-      "content": "test",
-      "hashtags": [
-        "#test"
-      ],
-      "timestamp": "2025-04-08T10:56:28.471Z",
       "userid": "d733",
       "username": "F",
       "avatar": "teams_5.png"
@@ -207,6 +212,16 @@
       "postId": null,
       "commentId": null,
       "createdAt": "2025-04-06T20:53:51.455Z",
+      "isRead": false
+    },
+    {
+      "id": "ntf1744109709588",
+      "type": "followed",
+      "fromUserId": "edd8",
+      "toUserId": "d733",
+      "postId": null,
+      "commentId": null,
+      "createdAt": "2025-04-08T10:55:09.588Z",
       "isRead": false
     }
   ]

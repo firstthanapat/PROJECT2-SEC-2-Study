@@ -8,17 +8,17 @@ import SignUpTab from "./tabs/SignUpTab.vue";
 import { PhWarning } from "@phosphor-icons/vue";
 import { avatars } from "@/data/avatar-list";
 
-import { useAuthenDialogStore, useAuthDataStore } from "@/stores";
-const authenDialogStore = useAuthenDialogStore();
+import { useAuthenModalStore, useAuthDataStore } from "@/stores";
+const authenModalStore = useAuthenModalStore();
 const authDataStore = useAuthDataStore();
 const router = useRouter();
-const { currentTab } = storeToRefs(authenDialogStore);
+const { currentTab } = storeToRefs(authenModalStore);
 
 const error = ref(null);
 
-const closeDialog = (e) => {
-  if (e.target.id === "authen-dialog") {
-    authenDialogStore.close();
+const closeModal = (e) => {
+  if (e.target.id === "authen-modal") {
+    authenModalStore.close();
   }
 };
 
@@ -42,7 +42,7 @@ const signUp = async (user) => {
     user = initUser(user);
     await Fetcher.user.post(user);
     authDataStore.setUser(user);
-    authenDialogStore.close();
+    authenModalStore.close();
     error.value = null;
 
     router.push('/');
@@ -55,7 +55,7 @@ const signIn = async ({ username, password }) => {
   try {
     const user = await Auth.signIn(username, password);
     authDataStore.setUser(user);
-    authenDialogStore.close();
+    authenModalStore.close();
     error.value = null;
 
     router.push('/');
@@ -72,10 +72,10 @@ watch(currentTab, () => {
 
 <template>
     <dialog
-      id="authen-dialog"
+      id="authen-modal"
       class="modal"
-      :open="authenDialogStore.isOpen"
-      @click="closeDialog"
+      :open="authenModalStore.isOpen"
+      @click="closeModal"
     >
       <div class="modal-box">
         <div class="tabs tabs-box max-w-fit mb-4">

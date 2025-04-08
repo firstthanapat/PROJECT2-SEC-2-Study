@@ -3,7 +3,6 @@ import { ref, onMounted, watch } from "vue";
 import { useRouter } from "vue-router";
 import UserCard from "@/components/UserCard.vue";
 import { Fetcher } from "@/libs";
-import { useAuthDataStore } from "@/stores";
 
 const props = defineProps({
   isOpen: {
@@ -78,7 +77,7 @@ watch(
 </script>
 
 <template>
-  <div
+  <dialog
     v-if="isOpen"
     class="fixed inset-0 z-50 flex items-center justify-center bg-black/50 backdrop-blur-sm"
   >
@@ -149,5 +148,5 @@ watch(
         </div>
       </div>
     </div>
-  </div>
+  </dialog>
 </template>

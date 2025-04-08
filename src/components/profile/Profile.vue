@@ -8,7 +8,6 @@ import {
 } from "@phosphor-icons/vue";
 import Avatar from "@/components/shared/Avatar.vue";
 import { ref, computed } from "vue";
-import { useRouter } from 'vue-router';
 import FollowModal from './FollowModal.vue';
 
 const currentTab = ref("posts");
@@ -44,7 +43,7 @@ const followButtonText = computed(() => {
   if (props.isFollowing) {
     return 'Unfollow';
   }
-  if (props.user.isPrivate && props.user.pendingFollowers?.includes(authStore.user?.id)) {
+  if (props.user.isPrivate && props.user.pendingFollowers?.includes("")) {
     return 'Requested';
   }
   return 'Follow';

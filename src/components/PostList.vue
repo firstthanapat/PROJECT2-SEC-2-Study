@@ -3,7 +3,7 @@ import { ref, onMounted, computed } from "vue";
 import PostItem from "./PostItem.vue";
 import PostForm from "./PostForm.vue";
 import { getPost, addPost, editPost, deletePost, getDraft, addDraft, deleteDraft } from "../libs/Fetch";
-import { useAuthDataStore, useAuthenDialogStore } from "@/stores";
+import { useAuthDataStore, useAuthenModalStore } from "@/stores";
 import { PhUserCircle } from "@phosphor-icons/vue";
 
 const posts = ref([]);
@@ -13,7 +13,7 @@ const selectedPost = ref(null);
 const allpost = ref(null);
 const draft = ref([])
 const authStore = useAuthDataStore();
-const authenDialogStore = useAuthenDialogStore();
+const authenModalStore = useAuthenModalStore();
 
 
 onMounted(async () => {
@@ -123,7 +123,7 @@ const shuffledPosts = computed(() => {
 
 const handleLogin = () => {
   // openNotification.value = false
-  authenDialogStore.open('signIn');
+  authenModalStore.open('signIn');
 };
 </script>
 

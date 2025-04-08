@@ -21,8 +21,8 @@ const props = defineProps({
 
 const user = ref(props.initialUser);
 
-const closeDialog = (e) => {
-  if (e.target.id === "edit-profile-dialog") {
+const closeModal = (e) => {
+  if (e.target.id === "edit-profile-modal") {
     props.onClose();
   }
 };
@@ -32,8 +32,8 @@ const closeDialog = (e) => {
   <dialog
     :open="isOpen"
     class="modal"
-    id="edit-profile-dialog"
-    @click="closeDialog"
+    id="edit-profile-modal"
+    @click="closeModal"
   >
     <div class="modal-box">
       <form

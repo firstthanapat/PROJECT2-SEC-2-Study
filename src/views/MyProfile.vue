@@ -3,13 +3,13 @@ import { ref, onMounted, onBeforeMount } from "vue";
 import { useRouter } from "vue-router";
 import Profile from "@/components/profile/Profile.vue";
 import { useAuthDataStore } from "@/stores";
-import EditProfileDialog from "@/components/profile/EditProfileDialog.vue";
+import EditProfileModal from "@/components/profile/EditProfileModal.vue";
 import { Fetcher } from "@/libs";
 
 const authDataStore = useAuthDataStore();
 const router = useRouter();
 const user = ref(null);
-const isEditProfileDialogOpen = ref(false);
+const isEditProfileModalOpen = ref(false);
 
 onBeforeMount(() => {
   if (!authDataStore.user) {
@@ -49,16 +49,16 @@ const onEditProfile = (user) => {
 
 <template>
   <div v-if="user">
-    <EditProfileDialog
-      :isOpen="isEditProfileDialogOpen"
-      :onClose="() => (isEditProfileDialogOpen = false)"
+    <EditProfileModal
+      :isOpen="isEditProfileModalOpen"
+      :onClose="() => (isEditProfileModalOpen = false)"
       :initialUser="user"
       :onEditProfile="onEditProfile"
     />
     <Profile
       :user="user"
       :isOwner="true"
-      :onEditProfile="() => (isEditProfileDialogOpen = true)"
+      :onEditProfile="() => (isEditProfileModalOpen = true)"
     />
   </div>
   <div v-else>

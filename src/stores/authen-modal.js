@@ -1,7 +1,7 @@
 import { defineStore } from "pinia";
 import { ref } from "vue";
 
-export const useAuthenDialogStore = defineStore("authenDialog", () => {
+export const useAuthenModalStore = defineStore("authenModal", () => {
   const isOpen = ref(false);
   const currentTab = ref("signIn");
 

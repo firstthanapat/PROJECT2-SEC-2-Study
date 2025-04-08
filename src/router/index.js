@@ -2,7 +2,6 @@ import { createRouter, createWebHistory } from 'vue-router'
 import HomeView from '../views/HomeView.vue';
 import SignUp from '../views/SignUp.vue';
 import PostList from '@/components/PostList.vue';
-import PostForm from '@/components/PostForm.vue';
 import Search from '@/views/Search.vue';
 import Notification from '@/components/Notification.vue';
 import MyProfile from '@/views/MyProfile.vue';

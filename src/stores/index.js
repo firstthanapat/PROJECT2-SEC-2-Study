@@ -1,2 +1,2 @@
 export * from "./auth-data";
-export * from "./authen-dialog";
+export * from "./authen-modal";

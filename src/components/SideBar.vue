@@ -1,7 +1,7 @@
 <script setup>
 import { ref} from 'vue'
 import MainMenu from './MainMenu.vue'
-import { useAuthDataStore, useAuthenDialogStore } from '@/stores';
+import { useAuthDataStore, useAuthenModalStore } from '@/stores';
 import Notification from './Notification.vue';
 import { useRouter } from 'vue-router';
 import { PhHouse, PhMagnifyingGlass, PhPlus, PhSignOut, PhHeart, PhUser } from '@phosphor-icons/vue';
@@ -17,7 +17,7 @@ const toggleNotification = () => {
 }
 
 const authDataStore = useAuthDataStore();
-const authenDialogStore = useAuthenDialogStore();
+const authenModalStore = useAuthenModalStore();
 const user = authDataStore.user;
 
 const navigateTo = (path) => {
@@ -31,7 +31,7 @@ const togglePostform = () => {
 
 const handleLogin = () => {
   openNotification.value = false
-  authenDialogStore.open('signIn');
+  authenModalStore.open('signIn');
 };
 </script>
 

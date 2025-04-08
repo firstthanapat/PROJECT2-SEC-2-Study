@@ -1,12 +1,12 @@
 <script setup>
-import { useAuthenDialogStore } from "@/stores";
+import { useAuthenModalStore } from "@/stores";
 import { PhArrowRight } from "@phosphor-icons/vue";
 
 const handleLogin = () => {
-  authenDialogStore.open("signIn");
+  authenModalStore.open("signIn");
 };
 
-const authenDialogStore = useAuthenDialogStore();
+const authenModalStore = useAuthenModalStore();
 
 </script>
 
@@ -24,7 +24,7 @@ const authenDialogStore = useAuthenDialogStore();
           <PhArrowRight :size="20" />
         </button>
         <button
-          @click="() => authenDialogStore.open('signUp')"
+          @click="() => authenModalStore.open('signUp')"
           class="btn btn-outline btn-lg w-full"
         >
           Create account

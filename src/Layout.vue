@@ -1,6 +1,6 @@
 <script setup>
 import { RouterView } from "vue-router";
-import { AuthenDialog } from "./components/dialogs";
+import { AuthenModal } from "./components/modals";
 import SideBar from "./components/SideBar.vue";
 import { Teleport } from "vue";
 </script>
@@ -8,7 +8,7 @@ import { Teleport } from "vue";
 <template>
   <div class="overflow-x-hidden">
     <Teleport to="body">
-      <AuthenDialog />
+      <AuthenModal />
     </Teleport>
     <div class="flex h-full ml-4">
       <SideBar
