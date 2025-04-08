@@ -2,7 +2,7 @@
 import { ref, onMounted, computed } from 'vue';
 import { useRouter } from 'vue-router';
 import { Fetcher } from "@/libs";
-import UserCard from '@/components/UserCard.vue';
+import SearchUserCard from '@/components/modals/search-modals/SearchUserCard.vue';
 
 const router = useRouter();
 const users = ref([]);
@@ -105,7 +105,7 @@ const filteredUsers = computed(() => {
 
     <div v-else class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
       <div v-for="user in filteredUsers" :key="user.id" class="bg-white/50 backdrop-blur-lg rounded-lg shadow-md border border-white/40 p-6">
-        <UserCard :user="user" size="lg" />
+        <SearchUserCard :user="user" size="lg" />
         
         <div class="mt-4 flex justify-end space-x-2">
           <button

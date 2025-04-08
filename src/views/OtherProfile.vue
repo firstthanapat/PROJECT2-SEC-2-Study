@@ -12,7 +12,6 @@ const isLoading = ref(true);
 const error = ref(null);
 const showLoginMessage = ref(false);
 
-// Computed property to check if current user is following the profile
 const isFollowing = computed(() => {
   if (!authStore.user || !user.value) return false;
   return user.value.followers.includes(authStore.user.id);
@@ -41,7 +40,6 @@ const handleFollow = async () => {
     return;
   }
 
-  // Prevent users from following themselves
   if (authStore.user.id === user.value.id) {
     error.value = 'You cannot follow yourself';
     setTimeout(() => {
@@ -64,13 +62,10 @@ const handleFollow = async () => {
     const profileUser = await profileUserResponse.json();
     
     if (isFollowing.value) {
-      // Unfollow
       currentUser.following = currentUser.following.filter(id => id !== profileUser.id);
       profileUser.followers = profileUser.followers.filter(id => id !== currentUser.id);
     } else {
-      // Follow
       if (profileUser.isPrivate) {
-        // For private profiles, add to pending followers
         if (!profileUser.pendingFollowers) {
           profileUser.pendingFollowers = [];
         }
@@ -78,7 +73,6 @@ const handleFollow = async () => {
           profileUser.pendingFollowers.push(currentUser.id);
         }
       } else {
-        // For public profiles, follow directly
         if (!currentUser.following.includes(profileUser.id)) {
           currentUser.following.push(profileUser.id);
         }
@@ -88,7 +82,6 @@ const handleFollow = async () => {
       }
     }
     
-    // Save changes
     const updateCurrentUserResponse = await Fetcher.user.patch(currentUser.id, currentUser);
     if (!updateCurrentUserResponse.ok) {
       throw new Error('Failed to update current user');
@@ -99,10 +92,9 @@ const handleFollow = async () => {
       throw new Error('Failed to update profile user');
     }
     
-    // Update local state
     user.value = profileUser;
     
-    // Update auth store with latest user data
+
     authStore.setUser(currentUser);
   } catch (err) {
     console.error('Error updating follow status:', err);
