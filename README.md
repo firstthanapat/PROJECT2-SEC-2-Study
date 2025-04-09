@@ -2,13 +2,13 @@
 
 ## รายชื่อสมาชิก
 
-| รหัสนักศึกษา  | ชื่อ-นามสกุล               | GitHub Username |
-|----------------|----------------------------|-----------------|
-| 66130500074    | Ratchapon Klinprathum      | rk-v7           |
-| 66130500078    | Witchapon Kangwanpanitch    | KarnZige        |
-| 66130500090    | Kandil Reemtohsun           | ONESHOEz        |
-| 66130500098    | Thanawat Cauynukul          | Kan             |
-| 66130500103    | Thanapat Khumpiboon         | firstthanapat   |
+| Student ID     | Name                       | GitHub Username | Contribution (%) |
+|----------------|----------------------------|------------------|------------------|
+| 66130500074    | Ratchapon Klinprathum      | rk-v7            | 20%              |
+| 66130500078    | Witchapon Kangwanpanitch   | KarnZige         | 20%              |
+| 66130500090    | Kandil Reemtohsun          | ONESHOEz         | 20%              |
+| 66130500098    | Thanawat Cauynukul         | Kan              | 20%              |
+| 66130500103    | Thanapat Khumpiboon        | firstthanapat    | 20%              |
 
 
 ## รายละเอียด Project
@@ -45,7 +45,7 @@
 - 🚨 ระบบรีพอร์ตโปรไฟล์ (Report Profile) หากมีการละเมิดกฎ
 
 ### 🔔 ระบบแจ้งเตือน
-- ผู้ใช้จะได้รับการแจ้งเตือนเมื่อมีการติดตาม, ไลค์, คอมเมนต์ หรือการกล่าวถึงในโพสต์
+- ผู้ใช้จะได้รับการแจ้งเตือนเมื่อมีการติดตาม, ไลค์, คอมเมนต์ , ตอบกลับคอมเม้นของเรา
 
 ### 🔒 โปรไฟล์สาธารณะ/ส่วนตัว
 - สามารถตั้งค่า Profile เป็นสาธารณะหรือส่วนตัวได้
@@ -53,8 +53,8 @@
 - โปรไฟล์ส่วนตัว: เฉพาะผู้ติดตามที่ได้รับการอนุมัติเท่านั้นที่สามารถดูโพสต์และข้อมูลอื่นๆ ได้
 
 ### 🔒 ระบบหลังบ้าน
-- 🚨 จัดการกับ post ที่ถูก report
-- dashboard จัดการกับ user ที่มีทั้งหมดในระบบ (edit, delete)
+- 📋 dashboard จัดการกับ user ที่มีทั้งหมดในระบบ (edit, delete) และแสดงข้อมูลของ user 
+- 🚨 จัดการกับ post กับ profile ที่ถูก report (delete post)
 
 ## ภาพรวมการแบ่งงาน
 - 074 -  SignIn (save to store), SignUp, MyProfile (editable eg. firstname, lastname), Notification (like, comment, reploy follow, request-follow), Public-Private account, responsive UI
@@ -167,6 +167,16 @@
 </p>
 <p align="center">
   ในหน้า Post จะมีการแสดง Trending คือแสดง Hashtag ที่ปรากฏใน Post และมีการบอกจำนวนด้วย
+</p>
+
+---
+
+### Admin
+<p align="center">
+  <img src="/readmeimg/AdminDashBoard.png" width="400px" />
+</p>
+<p align="center">
+  <img src="/readmeimg/AdminReport.png" width="400px" />
 </p>
 
 
