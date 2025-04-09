@@ -160,4 +160,7 @@ project-root/
 - **Icon**
 - Phosphor-icons -- [Phosphor](https://phosphoricons.com/)
 
+## คลิปสาธิตการใช้งาน
+https://youtu.be/yCdIvXWnMXA
+
 
