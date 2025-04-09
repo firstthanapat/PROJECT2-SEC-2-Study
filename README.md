@@ -59,9 +59,9 @@
 ## ภาพรวมการแบ่งงาน
 - 074 -  SignIn (save to store), SignUp, MyProfile (editable eg. firstname, lastname), Notification (like, comment, reploy follow, request-follow), Public-Private account, responsive UI
 - 078 - Viewing Other Profiles, Search modal (user name), admin dashboard(จัดการ user), follower/following system(only public profile) and modal
-- 090 - like/dislike-comment ,reply-comment ,report-comment
+- 090 - Comment ,Edit comment ,Delete comment ,Reply-comment ,Edit-reply ,Delete reply
 - 098 - post editpost savepost save-Draft hashtag
-- 103 - Notification user like comment or follow  , setting , follow unfollower button
+- 103 - Report post,Report profile
 
 ## ตารางงาน
 | รหัสนักศึกษา| week 2                  | week 3      | week 4      | week 5      |
@@ -75,69 +75,89 @@
 ## 📂 Project Structure
 
 ```
-/src
-├── /assets                
-│   └── /images                    
-├── /components            
-│   ├── /admin              
-│   │   └── AdminLogin.vue
-│   ├── /dialogs            
-│   │   └── tabs
-│   │       └── AuthenDailog.vue
-│   ├── /profile            
-│   │   ├── EditProfileDialog.vue
-│   │   ├── FollowModal.vue
-│   │   └── Profile.vue
-│   ├── /shared             
-│   │   └── Avatar.vue
-│   ├── CommentItem.vue     
-│   ├── CommentModal.vue    
-│   ├── CommentSection.vue  
-│   ├── EditPost.vue        
-│   ├── FeatureCard.vue     
-│   ├── MainMenu.vue        
-│   ├── Notification.vue   
-│   ├── PostComment.vue     
-│   ├── PostForm.vue        
-│   ├── PostItem.vue       
-│   ├── PostList.vue      
-│   ├── PublicPrivateMenu.vue 
-│   ├── RecentSearches.vue  
-│   ├── SearchBox.vue       
-│   ├── SideBar.vue         
-│   ├── TrendingTopics.vue  
-│   ├── UserCard.vue        
-│   ├── UserProfileCard.vue 
-│   └── UserSearchResults.vue 
-├── /data           
-│   └── avatar-list.js
-├── /libs                   
-│   ├── /auth               # Authentication utilities
-│   ├── /fetcher            # Fetcher utilities
-│   ├── Fetch.js            # Fetch API utilities
-│   └── index.js            # Libs index file
-├── /router                
-│   └── index.js            # Vue Router configuration
-├── /stores                 
-│   ├── auth-data.js        # Authentication data store
-│   ├── authen-dialog.js    # Authentication dialog store
-│   └── index.js            # Stores index file
-├── /utils                  # Utility functions
-├── /views                 
-│   ├── AdminDashboard.vue  # Admin dashboard view
-│   ├── AdminUserDetail.vue # Admin user detail view
-│   ├── HomeView.vue        # Home page
-│   ├── MyProfile.vue       # My profile page
-│   ├── OtherProfile.vue    # Other user's profile page
-│   ├── Search.vue          # Search page
-│   └── SignUp.vue          # Sign up page
-├── App.vue                 # Root component
-├── Layout.vue              # Layout component
-└── main.js                 # Application entry point
-```        
+project-root/
+├── .git/                  # Git repository
+├── .vite/                 # Vite build cache
+├── docs/                  # เอกสารและเอกสารประกอบ
+├── data/                  # ข้อมูลและไฟล์ข้อมูล
+├── node_modules/          # Dependencies
+├── public/                # ไฟล์สาธารณะ
+├── src/                   # โค้ดหลักของแอปพลิเคชัน
+│   ├── assets/           # รูปภาพ, ไฟล์ CSS, และไฟล์สื่ออื่นๆ
+│   ├── components/       # Vue components ที่ใช้ซ้ำได้
+│   │   ├── admin/       # Components สำหรับผู้ดูแลระบบ
+│   │   │   └── AdminLogin.vue
+│   │   ├── global-modals/  # Modal components ที่ใช้ทั่วทั้งแอป
+│   │   │   ├── authen-modal/
+│   │   │   └── post-form-modal/
+│   │   ├── home/        # Components สำหรับหน้าหลัก
+│   │   │   ├── LoginCard.vue
+│   │   │   ├── TrendingTopics.vue
+│   │   │   ├── UserProfileCard.vue
+│   │   │   └── FeatureCard.vue
+│   │   ├── layout/      # Components สำหรับโครงสร้างหน้า
+│   │   │   ├── Setting.vue
+│   │   │   ├── SideBar.vue
+│   │   │   └── MobileBottomBar.vue
+│   │   ├── profile/     # Components สำหรับโปรไฟล์
+│   │   │   ├── Profile.vue
+│   │   │   ├── FollowModal.vue
+│   │   │   ├── SelectAvatarModal.vue
+│   │   │   ├── EditProfileModal.vue
+│   │   │   └── ReportProfileModal.vue
+│   │   └── shared/      # Components ที่ใช้ร่วมกัน
+│   │       ├── Avatar.vue
+│   │       ├── BackPage.vue
+│   │       ├── LoadingScreen.vue
+│   │       └── Sheet.vue
+│   ├── constants/        # ค่าคงที่และการตั้งค่าต่างๆ
+│   │   ├── index.js
+│   │   ├── notification.js
+│   │   └── follow.js
+│   ├── data/            # ข้อมูลและไฟล์ข้อมูลภายในแอป
+│   │   └── avatar-list.js
+│   ├── libs/            # ไลบรารีและฟังก์ชันช่วยเหลือ
+│   │   ├── auth/
+│   │   ├── fetcher/
+│   │   ├── Fetch.js
+│   │   └── index.js
+│   ├── router/          # การตั้งค่า Vue Router
+│   │   └── index.js
+│   ├── stores/          # Pinia stores สำหรับ state management
+│   │   ├── index.js
+│   │   ├── create-post-modal.js
+│   │   ├── authen-modal.js
+│   │   └── auth-data.js
+│   ├── views/           # หน้าเพจหลักของแอปพลิเคชัน
+│   │   ├── OtherProfile.vue
+│   │   ├── HomeView.vue
+│   │   ├── MyProfile.vue
+│   │   ├── PostComment.vue
+│   │   ├── AdminUserDetail.vue
+│   │   ├── AdminDashboard.vue
+│   │   └── AdminReports.vue
+│   ├── App.vue          # Component หลักของแอป
+│   ├── Layout.vue       # Layout component หลัก
+│   └── main.js          # จุดเริ่มต้นของแอปพลิเคชัน
+├── .env                  # ตัวแปรสภาพแวดล้อมสำหรับการพัฒนา
+├── .env.production       # ตัวแปรสภาพแวดล้อมสำหรับการผลิต
+├── .gitignore           # รายการไฟล์ที่ Git จะไม่ติดตาม
+├── index.html           # ไฟล์ HTML หลัก
+├── jsconfig.json        # การตั้งค่า JavaScript
+├── package.json         # การตั้งค่าและ dependencies ของโปรเจค
+├── package-lock.json    # ล็อกไฟล์ของ dependencies
+└── vite.config.js       # การตั้งค่า Vite
+```
+
 ## Inspiration
 
 [CTRL G](https://ctrlg.gg/) 
 
 [Threads](https://www.threads.net/)
+
+## References
+
+- **Icon**
+- Phosphor-icons -- [Phosphor](https://phosphoricons.com/)
+
 
