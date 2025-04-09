@@ -103,26 +103,48 @@
       "followers": [],
       "following": [],
       "isPrivate": false
+    },
+    {
+      "id": "73f2",
+      "firstName": "public",
+      "lastName": "profile",
+      "username": "public",
+      "password": "123",
+      "bio": "public profile user",
+      "avatar": "vibrent_22.png",
+      "createdAt": "2025-04-09T04:24:01.674Z",
+      "followers": [],
+      "following": [],
+      "isPrivate": false
+    },
+    {
+      "id": "f570",
+      "firstName": "private",
+      "lastName": "profile",
+      "username": "private",
+      "password": "123",
+      "bio": "private profile Bio",
+      "avatar": "vibrent_1.png",
+      "createdAt": "2025-04-09T04:25:13.377Z",
+      "followers": [],
+      "following": [],
+      "isPrivate": false
+    },
+    {
+      "id": "5c63",
+      "firstName": "18",
+      "lastName": "+",
+      "username": "report",
+      "password": "123",
+      "bio": "ahaha",
+      "avatar": "toon_8.png",
+      "createdAt": "2025-04-09T04:26:51.166Z",
+      "followers": [],
+      "following": [],
+      "isPrivate": false
     }
   ],
   "posts": [
-    {
-      "id": "973b",
-      "content": "test",
-      "hashtags": [
-        "#test"
-      ],
-      "timestamp": "2025-04-08T20:22:04.000Z",
-      "likes": 2,
-      "likedBy": [
-        "edd8",
-        "9170"
-      ],
-      "isLiked": false,
-      "userId": "edd8",
-      "username": "oakk",
-      "avatar": "vibrent_6.png"
-    },
     {
       "id": "9a5d",
       "content": "Yeeeeeeeeeee",
@@ -153,44 +175,12 @@
       "avatar": "teams_7.png"
     },
     {
-      "id": "6b71",
-      "content": "asfasd",
+      "id": "6208",
+      "content": "helloworld",
       "hashtags": [
-        "#test"
+        "#hello"
       ],
-      "timestamp": "2025-04-09T03:35:16.480Z",
-      "likes": 1,
-      "likedBy": [
-        "edd8"
-      ],
-      "isLiked": false,
-      "userId": "edd8",
-      "username": "oakk",
-      "avatar": "vibrent_6.png"
-    },
-    {
-      "id": "98b5",
-      "content": "asfasd",
-      "hashtags": [
-        "#test"
-      ],
-      "timestamp": "2025-04-09T03:35:18.754Z",
-      "likes": 1,
-      "likedBy": [
-        "edd8"
-      ],
-      "isLiked": false,
-      "userId": "edd8",
-      "username": "oakk",
-      "avatar": "vibrent_6.png"
-    },
-    {
-      "id": "0627",
-      "content": "asfasd",
-      "hashtags": [
-        "#test"
-      ],
-      "timestamp": "2025-04-09T03:35:19.214Z",
+      "timestamp": "2025-04-09T04:20:14.972Z",
       "likes": 0,
       "likedBy": [],
       "isLiked": false,
@@ -199,28 +189,12 @@
       "avatar": "vibrent_6.png"
     },
     {
-      "id": "0d6c",
-      "content": "asfasd",
+      "id": "4d3e",
+      "content": "สวัสดีวันพุธ",
       "hashtags": [
-        "#test"
+        "#hi"
       ],
-      "timestamp": "2025-04-09T03:35:25.749Z",
-      "likes": 1,
-      "likedBy": [
-        "edd8"
-      ],
-      "isLiked": false,
-      "userId": "edd8",
-      "username": "oakk",
-      "avatar": "vibrent_6.png"
-    },
-    {
-      "id": "99ec",
-      "content": "heeeee",
-      "hashtags": [
-        "#asdfasd"
-      ],
-      "timestamp": "2025-04-09T03:46:43.919Z",
+      "timestamp": "2025-04-09T04:20:34.476Z",
       "likes": 0,
       "likedBy": [],
       "isLiked": false,
@@ -229,12 +203,12 @@
       "avatar": "vibrent_6.png"
     },
     {
-      "id": "66bb",
-      "content": "testfx",
+      "id": "6102",
+      "content": "sleep mode",
       "hashtags": [
-        "#f"
+        "#sleep"
       ],
-      "timestamp": "2025-04-09T04:10:51.382Z",
+      "timestamp": "2025-04-09T04:21:02.782Z",
       "likes": 0,
       "likedBy": [],
       "isLiked": false,
@@ -243,32 +217,86 @@
       "avatar": "vibrent_6.png"
     },
     {
-      "id": "b562",
-      "content": "zzzzzzzzzzzzzzzzzzzzz",
+      "id": "ec6b",
+      "content": "เช้าที่สดใส",
       "hashtags": [
-        "#zzzzzzzzz"
+        "#morning"
       ],
-      "timestamp": "2025-04-09T04:12:19.263Z",
+      "timestamp": "2025-04-09T04:22:00.852Z",
       "likes": 0,
       "likedBy": [],
       "isLiked": false,
-      "userId": "edd8",
-      "username": "oakk",
-      "avatar": "vibrent_6.png"
+      "userId": "d733",
+      "username": "F",
+      "avatar": "teams_5.png"
     },
     {
-      "id": "305b",
-      "content": "xxxxx",
+      "id": "5393",
+      "content": "this is public profile",
       "hashtags": [
-        "#test"
+        "#publicProfile"
       ],
-      "timestamp": "2025-04-09T04:12:35.350Z",
+      "timestamp": "2025-04-09T04:24:20.838Z",
       "likes": 0,
       "likedBy": [],
       "isLiked": false,
-      "userId": "edd8",
-      "username": "oakk",
-      "avatar": "vibrent_6.png"
+      "userId": "73f2",
+      "username": "public",
+      "avatar": "vibrent_22.png"
+    },
+    {
+      "id": "7cf0",
+      "content": "this is private profile",
+      "hashtags": [
+        "#privateProfile"
+      ],
+      "timestamp": "2025-04-09T04:25:49.354Z",
+      "likes": 0,
+      "likedBy": [],
+      "isLiked": false,
+      "userId": "f570",
+      "username": "private",
+      "avatar": "vibrent_1.png"
+    },
+    {
+      "id": "23bb",
+      "content": "secret post",
+      "hashtags": [],
+      "timestamp": "2025-04-09T04:25:58.735Z",
+      "likes": 0,
+      "likedBy": [],
+      "isLiked": false,
+      "userId": "f570",
+      "username": "private",
+      "avatar": "vibrent_1.png"
+    },
+    {
+      "id": "8fd5",
+      "content": "THIS IS 18+ POST",
+      "hashtags": [
+        "#:)))"
+      ],
+      "timestamp": "2025-04-09T04:27:11.496Z",
+      "likes": 0,
+      "likedBy": [],
+      "isLiked": false,
+      "userId": "5c63",
+      "username": "report",
+      "avatar": "toon_8.png"
+    },
+    {
+      "id": "4bfd",
+      "content": "gOOD MoRNIng !!",
+      "hashtags": [
+        "#hello"
+      ],
+      "timestamp": "2025-04-09T04:28:07.226Z",
+      "likes": 0,
+      "likedBy": [],
+      "isLiked": false,
+      "userId": "5c63",
+      "username": "report",
+      "avatar": "toon_8.png"
     }
   ],
   "comments": [
@@ -438,7 +466,7 @@
       "username": "Anonymous",
       "avatar": "",
       "timestamp": "2025-04-08T21:23:19.479Z",
-      "postId": "973b"
+      "postId": null
     },
     {
       "id": "163d",
@@ -502,7 +530,7 @@
       "username": "oakk",
       "avatar": "vibrent_6.png",
       "timestamp": "2025-04-09T02:43:23.600Z",
-      "postId": "973b"
+      "postId": null
     },
     {
       "id": "08aa",
@@ -828,6 +856,16 @@
       "toUsername": "oakk",
       "createdAt": "2025-04-09T04:06:40.525Z",
       "isRead": false
+    },
+    {
+      "id": "0809",
+      "type": "followed",
+      "fromUsername": "public",
+      "toUsername": "oakk",
+      "createdAt": "2025-04-09T04:24:36.938Z",
+      "isRead": false,
+      "postId": null,
+      "commentId": null
     }
   ],
   "reports": [
@@ -1068,6 +1106,17 @@
       "isLiked": false,
       "userId": "edd8",
       "username": "oakk"
+    },
+    {
+      "id": "7896",
+      "content": "เช้าที่สดใส",
+      "hashtags": [],
+      "timestamp": "2025-04-09T04:21:53.151Z",
+      "likes": 0,
+      "likedBy": [],
+      "isLiked": false,
+      "userId": "d733",
+      "username": "F"
     }
   ]
 }
