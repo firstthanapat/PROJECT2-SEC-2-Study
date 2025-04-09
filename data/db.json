@@ -343,6 +343,16 @@
           "avatar": "teams_7.png",
           "timestamp": "2025-04-08T22:21:47.268Z",
           "postId": "d120"
+        },
+        {
+          "id": "e14e",
+          "parentId": "f350",
+          "text": "ffff",
+          "userId": "9170",
+          "username": "kk123",
+          "avatar": "teams_7.png",
+          "timestamp": "2025-04-09T03:05:37.892Z",
+          "postId": "d120"
         }
       ]
     },
@@ -428,6 +438,83 @@
       "avatar": "vibrent_6.png",
       "timestamp": "2025-04-09T02:43:23.600Z",
       "postId": "973b"
+    },
+    {
+      "id": "08aa",
+      "text": "asfdasd",
+      "userId": "edd8",
+      "username": "oakk",
+      "avatar": "vibrent_6.png",
+      "timestamp": "2025-04-09T02:58:06.143Z",
+      "postId": "6a7f"
+    },
+    {
+      "id": "7ab3",
+      "text": "xxxxxx",
+      "userId": "edd8",
+      "username": "oakk",
+      "avatar": "vibrent_6.png",
+      "timestamp": "2025-04-09T02:58:24.872Z",
+      "postId": "6a7f"
+    },
+    {
+      "id": "2312",
+      "text": "fffffffff",
+      "userId": "edd8",
+      "username": "oakk",
+      "avatar": "vibrent_6.png",
+      "timestamp": "2025-04-09T03:00:08.464Z",
+      "postId": "d120"
+    },
+    {
+      "id": "dde1",
+      "text": "xxxxxxxx",
+      "userId": "9170",
+      "username": "kk123",
+      "avatar": "teams_7.png",
+      "timestamp": "2025-04-09T03:00:21.992Z",
+      "postId": "1507",
+      "replies": [
+        {
+          "id": "4314",
+          "parentId": "dde1",
+          "text": "fff",
+          "userId": "9170",
+          "username": "kk123",
+          "avatar": "teams_7.png",
+          "timestamp": "2025-04-09T03:04:05.093Z",
+          "postId": "1507"
+        }
+      ]
+    },
+    {
+      "id": "1dbb",
+      "text": "fffffffff",
+      "userId": "9170",
+      "username": "kk123",
+      "avatar": "teams_7.png",
+      "timestamp": "2025-04-09T03:03:23.209Z",
+      "postId": "1507"
+    },
+    {
+      "id": "4314",
+      "parentId": "dde1",
+      "text": "fff",
+      "userId": "9170",
+      "username": "kk123",
+      "avatar": "teams_7.png",
+      "timestamp": "2025-04-09T03:04:05.093Z",
+      "postId": "1507"
+    },
+    {
+      "id": "e14e",
+      "parentId": "f350",
+      "text": "ffff",
+      "userId": "9170",
+      "username": "kk123",
+      "avatar": "teams_7.png",
+      "timestamp": "2025-04-09T03:05:37.892Z",
+      "postId": "d120"
     }
   ],
   "notifications": [
@@ -547,6 +634,34 @@
       "toUsername": "oakk",
       "commentId": null,
       "createdAt": "2025-04-09T02:50:27.829Z",
+      "isRead": false
+    },
+    {
+      "id": "a0eb",
+      "type": "commented",
+      "postId": "1507",
+      "commentId": "1dbb",
+      "fromUsername": "kk123",
+      "toUsername": "oakk"
+    },
+    {
+      "id": "cfd7",
+      "type": "reply-comment",
+      "postId": "1507",
+      "commentId": "dde1",
+      "fromUsername": "kk123",
+      "toUsername": "kk123",
+      "createdAt": "2025-04-09T03:04:05.114Z",
+      "isRead": false
+    },
+    {
+      "id": "3a42",
+      "type": "reply-comment",
+      "postId": "d120",
+      "commentId": "f350",
+      "fromUsername": "kk123",
+      "toUsername": "oakk",
+      "createdAt": "2025-04-09T03:05:37.913Z",
       "isRead": false
     }
   ],

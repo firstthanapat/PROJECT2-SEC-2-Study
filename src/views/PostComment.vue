@@ -62,6 +62,18 @@ const addNewComment = async (comment) => {
       comments.value.push(addedItem);
     }
     showCommentModal.value = false;
+    
+    if (authStore.user.id !== post.value.userId) {
+      await Fetcher.notification.post({
+        type: NOTIFICATION_TYPES.Commented,
+        postId: post.value.id,
+        commentId: addedItem.id,
+        fromUsername: authStore.user.username,
+        toUsername: post.value.username,
+        createdAt: new Date().toISOString(),
+        isRead: false
+      });
+    }
   } catch (error) {
     console.error(error);
   }
