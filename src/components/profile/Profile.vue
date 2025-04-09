@@ -228,12 +228,12 @@ onMounted(() => {
 
       <!-- Posts -->
       <div v-if="currentTab === 'posts'" class="flex justify-center">
-        <PostList :posts="posts" :hideInput="true" />
+        <PostList :posts="posts" :hideInput="true" :fetchPosts="fetchPosts" />
       </div>
 
       <!-- Liked -->
       <div v-if="currentTab === 'liked'">
-        <PostList :posts="liked" :hideInput="true" />
+        <PostList :posts="liked" :hideInput="true" :fetchPosts="fetchLiked" />
       </div>
     </template>
 

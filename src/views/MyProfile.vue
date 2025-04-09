@@ -45,6 +45,8 @@ const onEditProfile = (user) => {
     .catch((err) => {
       console.log(err);
     });
+
+  isEditProfileModalOpen.value = false;
 };
 
 const onSelectAvatar = (avatar) => {

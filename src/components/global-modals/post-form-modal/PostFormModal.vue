@@ -6,6 +6,10 @@ import { Fetcher } from "@/libs";
 import DraftModal from "./sub-modals/DraftModal.vue";
 import ConfirmModal from "./sub-modals/ConfirmModal.vue";
 import Avatar from "@/components/shared/Avatar.vue";
+import { useRouter } from "vue-router";
+
+const router = useRouter();
+
 const isConfirmModalOpen = ref(false);
 const isDraftModalOpen = ref(false);
 
@@ -86,7 +90,7 @@ const addPost = async () => {
     };
 
     const response = await Fetcher.post.post(newPost.value);
-    console.log(response);
+    const data = await response.json();
 
     const draftId = newPost.value.id;
     const isFromDraft = drafts.value.some((d) => d.id === draftId);
@@ -95,8 +99,17 @@ const addPost = async () => {
       const response = await Fetcher.draft.delete(draftId);
       console.log(response);
     }
+
+    router.push(`/post/${data.id}`); 
   } catch (error) {
     console.error(error);
+  } finally {
+    createPostModalStore.close();
+    newPost.value = {
+      content: "",
+      hashtags: [],
+    };
+    selectedTags.value = [];
   }
 };
 
@@ -113,6 +126,13 @@ const editPost = async () => {
     await Fetcher.post.patch(newPost.value.id, payload);
   } catch (error) {
     console.error(error);
+  } finally {
+    createPostModalStore.close();
+    newPost.value = {
+      content: "",
+      hashtags: [],
+    };
+    selectedTags.value = [];
   }
 };
 
@@ -282,7 +302,7 @@ watch(createPostModalStore, (newVal) => {
               Post
             </button>
             <button
-              v-if="newPost.id !== undefined && newPost.isDraft === false"
+              v-if="newPost.id !== undefined && !newPost.isDraft"
               type="submit"
               class="bg-blue-500 text-white px-4 py-2 rounded-md hover:bg-blue-600"
             >

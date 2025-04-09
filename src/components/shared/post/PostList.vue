@@ -21,6 +21,10 @@ const props = defineProps({
   hideInput: {
     type: Boolean,
     default: false
+  },
+  fetchPosts: {
+    type: Function,
+    required: true,
   }
 });
 
@@ -61,7 +65,10 @@ const handleUpdateLikes = async (postId, { likes, likedBy }) => {
 const handleDeletePost = async (postId) => {
   try {
     const response = await Fetcher.post.delete(postId);
-    console.log(response);
+
+    if (response.ok) {
+      props.fetchPosts();
+    }
   } catch (error) {
     console.error(error.message);
   }

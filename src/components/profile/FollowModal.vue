@@ -56,7 +56,7 @@ const fetchFollowList = async () => {
 };
 
 const handleUserClick = (user) => {
-  router.push(`/profile/${user.id}`);
+  router.push(`/users/${user.id}`);
   props.onClose();
 };
 

@@ -95,6 +95,7 @@ async function acceptFollowRequest(notification) {
   });
 
   await Fetcher.notification.delete(notification.id);
+  props.onClose();
   } catch (error) {
     console.error("Error accepting follow request:", error);
   }
@@ -131,6 +132,7 @@ async function declineFollowRequest(notification) {
   });
 
   await Fetcher.notification.delete(notification.id);
+  props.onClose();
   } catch (error) {
     console.error("Error declining follow request:", error);
   }

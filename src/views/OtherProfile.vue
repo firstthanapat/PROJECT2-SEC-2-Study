@@ -1,5 +1,5 @@
 <script setup>
-import { ref, onMounted, computed } from 'vue';
+import { ref, onMounted, computed, watch } from 'vue';
 import { useRoute } from 'vue-router';
 import { Fetcher } from "@/libs";
 import Profile from '@/components/profile/Profile.vue';
@@ -45,6 +45,13 @@ onMounted(async () => {
     isLoading.value = false;
   }
 });
+
+watch(route, async (newValue) => {
+  const userId = newValue.params.id;
+  const response = await Fetcher.user.get(userId);
+  if (!response.ok) throw new Error('Failed to fetch user');
+  user.value = await response.json();
+}, { deep: true });
 
 const handleFollow = async () => {
   if (!authStore.user) {
