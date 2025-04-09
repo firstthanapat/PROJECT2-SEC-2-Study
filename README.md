@@ -173,10 +173,10 @@
 
 ### Admin
 <p align="center">
-  <img src="/readmeimg/AdminDashBoard.png" width="400px" />
+  <img src="/readmeimg/AdminDashBoard.PNG" width="400px" />
 </p>
 <p align="center">
-  <img src="/readmeimg/AdminReport.png" width="400px" />
+  <img src="/readmeimg/AdminReport.PNG" width="400px" />
 </p>
 
 
