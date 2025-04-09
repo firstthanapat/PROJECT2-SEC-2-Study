@@ -40,8 +40,15 @@ const initUser = (user) => {
 const signUp = async (user) => {
   try {
     user = initUser(user);
-    await Fetcher.user.post(user);
-    authDataStore.setUser(user);
+    const response = await Fetcher.user.post(user);
+
+    if (!response.ok) { 
+      error.value = "Failed to sign up";
+      return;
+    }
+
+    const data = await response.json();
+    authDataStore.setUser(data);
     authenModalStore.close();
     error.value = null;
 

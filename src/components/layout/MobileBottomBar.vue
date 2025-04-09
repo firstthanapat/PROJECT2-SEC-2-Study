@@ -1,13 +1,25 @@
 <script setup>
-import { ref } from 'vue'
-import { useAuthDataStore, useAuthenModalStore, usePostFormModalStore } from '@/stores';
-import { useRouter } from 'vue-router';
-import { PhHouse, PhMagnifyingGlass, PhPlus, PhHeart, PhUser } from '@phosphor-icons/vue';
-import SearchTab from './tabs/search/SearchTab.vue';
-import NotificationTab from './tabs/notification/NotificationTab.vue';
+import { ref } from "vue";
+import {
+  useAuthDataStore,
+  useAuthenModalStore,
+  usePostFormModalStore,
+} from "@/stores";
+import { useRouter } from "vue-router";
+import {
+  PhHouse,
+  PhMagnifyingGlass,
+  PhPlus,
+  PhHeart,
+  PhUser,
+  PhSlidersHorizontal
+} from "@phosphor-icons/vue";
+import SearchTab from "./tabs/search/SearchTab.vue";
+import NotificationTab from "./tabs/notification/NotificationTab.vue";
+import Setting from "./Setting.vue";
 
-const isSearchTabOpen = ref(false)
-const isNotificationTabOpen = ref(false)
+const isSearchTabOpen = ref(false);
+const isNotificationTabOpen = ref(false);
 
 const router = useRouter();
 const authDataStore = useAuthDataStore();
@@ -15,41 +27,46 @@ const authenModalStore = useAuthenModalStore();
 const createPostModalStore = usePostFormModalStore();
 
 const navigateTo = (path) => {
-  isNotificationTabOpen.value = false
-  isSearchTabOpen.value = false
+  isNotificationTabOpen.value = false;
+  isSearchTabOpen.value = false;
   router.push(path);
 };
 
 const togglePostform = () => {
   createPostModalStore.open();
-}
+};
 
 const handleLogin = () => {
-  authenModalStore.open('signIn');
+  authenModalStore.open("signIn");
 };
 
 const toggleSearchTab = () => {
-  isSearchTabOpen.value = !isSearchTabOpen.value
-  isNotificationTabOpen.value = false
-}
+  isSearchTabOpen.value = !isSearchTabOpen.value;
+  isNotificationTabOpen.value = false;
+};
 
 const toggleNotificationTab = () => {
-  isNotificationTabOpen.value = !isNotificationTabOpen.value
-  isSearchTabOpen.value = false
-}
+  isNotificationTabOpen.value = !isNotificationTabOpen.value;
+  isSearchTabOpen.value = false;
+};
 </script>
 
 <template>
   <div>
     <!-- Tabs -->
-    <NotificationTab :isOpen="isNotificationTabOpen" :onClose="toggleNotificationTab" />
+    <NotificationTab
+      :isOpen="isNotificationTabOpen"
+      :onClose="toggleNotificationTab"
+    />
     <SearchTab :onClose="toggleSearchTab" :isOpen="isSearchTabOpen" />
-    
+
     <!-- Mobile Bottom Bar -->
-    <nav class="fixed bottom-0 left-0 right-0 h-16 bg-white shadow-lg z-50 border-t border-gray-200">
+    <nav
+      class="fixed bottom-0 left-0 right-0 h-16 bg-white shadow-lg z-50 border-t border-gray-200"
+    >
       <div class="flex items-center justify-around h-full">
         <!-- Home -->
-        <button 
+        <button
           @click="navigateTo('/')"
           class="flex-1 h-full flex flex-col items-center justify-center hover:bg-gray-100 transition-colors duration-200"
           :class="{ 'bg-gray-100': $route.path === '/' }"
@@ -59,7 +76,7 @@ const toggleNotificationTab = () => {
         </button>
 
         <!-- Search -->
-        <button 
+        <button
           @click="toggleSearchTab"
           class="flex-1 h-full flex flex-col items-center justify-center hover:bg-gray-100 transition-colors duration-200"
           :class="{ 'bg-gray-100': isSearchTabOpen }"
@@ -69,17 +86,19 @@ const toggleNotificationTab = () => {
         </button>
 
         <!-- New Post -->
-        <button 
+        <button
           @click="authDataStore.user ? togglePostform() : handleLogin()"
           class="flex-1 h-full flex flex-col items-center justify-center hover:bg-gray-100 transition-colors duration-200"
         >
-          <div class="flex items-center justify-center w-12 h-12 bg-primary rounded-full">
+          <div
+            class="flex items-center justify-center w-12 h-12 bg-primary rounded-full"
+          >
             <PhPlus :size="22" color="white" />
           </div>
         </button>
 
         <!-- Notifications -->
-        <button 
+        <button
           @click="authDataStore.user ? toggleNotificationTab() : handleLogin()"
           class="flex-1 h-full flex flex-col items-center justify-center hover:bg-gray-100 transition-colors duration-200"
           :class="{ 'bg-gray-100': isNotificationTabOpen }"
@@ -89,8 +108,10 @@ const toggleNotificationTab = () => {
         </button>
 
         <!-- Profile -->
-        <button 
-          @click="authDataStore.user ? navigateTo('/my-profile') : handleLogin()"
+        <button
+          @click="
+            authDataStore.user ? navigateTo('/my-profile') : handleLogin()
+          "
           class="flex-1 h-full flex flex-col items-center justify-center hover:bg-gray-100 transition-colors duration-200"
           :class="{ 'bg-gray-100': $route.path === '/my-profile' }"
         >
@@ -109,7 +130,7 @@ button {
 }
 
 button::after {
-  content: '';
+  content: "";
   position: absolute;
   top: 50%;
   left: 50%;

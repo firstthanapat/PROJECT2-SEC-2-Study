@@ -1,6 +1,6 @@
 <script setup>
 import { ref} from 'vue'
-import MainMenu from './MainMenu.vue'
+import Setting from './Setting.vue'
 import { useAuthDataStore, useAuthenModalStore, usePostFormModalStore } from '@/stores';
 import { useRouter } from 'vue-router';
 import { PhHouse, PhMagnifyingGlass, PhPlus, PhHeart, PhUser } from '@phosphor-icons/vue';
@@ -100,9 +100,9 @@ const toggleNotificationTab = () => {
         </button>
       </div>
 
-      <!-- Main Menu -->
-      <div class="mt-auto">
-        <MainMenu />
+      <!-- Setting -->
+      <div class="mt-auto" v-if="authDataStore.user">
+        <Setting />
       </div>
     </aside>
   </div>

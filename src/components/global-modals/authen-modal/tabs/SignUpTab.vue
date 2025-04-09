@@ -1,6 +1,6 @@
 <script setup>
 import { ref } from "vue";
-
+import { PhWarning } from "@phosphor-icons/vue";
 const props = defineProps({
   onSignUp: {
     type: Function,
@@ -16,9 +16,41 @@ const data = ref({
   password: "",
   bio: "",
 });
+const error = ref("");
+
+const validateForm = () => {
+  error.value = "";
+  if (currentStep.value === 1) {
+    if (data.value.firstName.trim() === "") {
+      error.value = "First name is required";
+      return false;
+    }
+    if (data.value.lastName.trim() === "") {
+      error.value = "Last name is required";
+      return false;
+    }
+  }
+  if (currentStep.value === 2) {
+    if (data.value.username.trim() === "") {
+      error.value = "Username is required";
+      return false;
+    }
+    if (data.value.password.trim() === "") {
+      error.value = "Password is required";
+      return false;
+    }
+  }
+
+  if (error.value) {
+    return false;
+  }
+  return true;
+};
 
 const nextStep = () => {
-  currentStep.value++;
+  if (validateForm()) {
+    currentStep.value++;
+  }
 };
 
 const prevStep = () => {
@@ -26,7 +58,6 @@ const prevStep = () => {
     currentStep.value--;
   }
 };
-
 </script>
 
 <template>
@@ -52,7 +83,7 @@ const prevStep = () => {
           <div v-if="currentStep === 1" class="space-y-4">
             <div class="form-control w-full">
               <label class="label">
-                <span class="label-text">ชื่อ</span>
+                <span class="label-text">First Name</span>
               </label>
               <input
                 type="text"
@@ -64,7 +95,7 @@ const prevStep = () => {
 
             <div class="form-control w-full">
               <label class="label">
-                <span class="label-text">นามสกุล</span>
+                <span class="label-text">Last Name</span>
               </label>
               <input
                 type="text"
@@ -78,7 +109,7 @@ const prevStep = () => {
           <div v-if="currentStep === 2" class="space-y-4">
             <div class="form-control w-full">
               <label class="label">
-                <span class="label-text">ชื่อผู้ใช้งาน</span>
+                <span class="label-text">Username</span>
               </label>
               <input
                 type="text"
@@ -89,7 +120,7 @@ const prevStep = () => {
             </div>
             <div class="form-control w-full">
               <label class="label">
-                <span class="label-text">รหัสผ่าน</span>
+                <span class="label-text">Password</span>
               </label>
               <input
                 type="password"
@@ -103,7 +134,7 @@ const prevStep = () => {
           <div v-if="currentStep === 3" class="space-y-4">
             <div class="form-control w-full">
               <label class="label">
-                <span class="label-text">ข้อมูลสั้นๆ</span>
+                <span class="label-text">Bio</span>
               </label>
               <textarea
                 placeholder="Tell us about yourself"
@@ -114,7 +145,7 @@ const prevStep = () => {
           </div>
           <div v-if="currentStep === 4" class="space-y-4">
             <div class="form-control w-full">
-              <h2 class="text-xl font-bold mb-4">สรุปข้อมูล</h2>
+              <h2 class="text-xl font-bold mb-4">Summary</h2>
 
               <div class="bg-base-200 p-4 rounded-lg space-y-2">
                 <div class="flex justify-between">
@@ -138,6 +169,10 @@ const prevStep = () => {
                 </div>
               </div>
             </div>
+          </div>
+          <div v-if="error" class="alert alert-error alert-soft mt-4">
+            <PhWarning class="w-6 h-6 shrink-0 stroke-current" />
+            <span>{{ error }}</span>
           </div>
           <div v-if="currentStep !== 4">
             <button

@@ -12,6 +12,8 @@ import FollowModal from "./FollowModal.vue";
 import ReportProfileModal from "./ReportProfileModal.vue";
 import { FOLLOW_ACTION_TYPES } from "@/constants";
 import { useAuthDataStore } from "@/stores";
+import Setting from "@/components/layout/Setting.vue";
+
 const currentTab = ref("posts");
 const showReportModal = ref(false);
 const authDataStore = useAuthDataStore();
@@ -121,6 +123,9 @@ const handleReport = (reportData) => {
 
         <!-- Edit Profile -->
         <div class="ml-auto flex gap-2" v-if="props.isOwner">
+          <div class="block md:hidden">
+            <Setting />
+          </div>
           <button class="btn btn-sm btn-outline" @click="props.onEditProfile">
             <PhPencilLine class="w-4 h-4 text-gray-500" />
             Edit Profile

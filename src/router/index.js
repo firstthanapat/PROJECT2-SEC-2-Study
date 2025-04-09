@@ -1,6 +1,5 @@
 import { createRouter, createWebHistory } from 'vue-router'
 import HomeView from '../views/HomeView.vue';
-import SignUp from '../views/SignUp.vue';
 import PostList from '@/components/post/PostList.vue';
 import Notification from '@/components/layout/tabs/notification/NotificationTab.vue';
 import MyProfile from '@/views/MyProfile.vue';
@@ -15,11 +14,6 @@ const router = createRouter({
       path: '/',  
       name: 'home',
       component: HomeView,
-    },
-    {
-      path: '/sign-up',
-      name: 'signup',
-      component: SignUp,
     },
     {
       path: '/posts',
