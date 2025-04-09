@@ -18,23 +18,24 @@ const isLoggedIn = computed(() => {
 
 const fetchPosts = async () => {
   try {
-    loading.value = true;
     const response = await Fetcher.post.get();
     const data = await response.json();
-    posts.value = Array.isArray(data) ? data : [];
-    console.log("Fetched posts:", posts.value);
-  } catch (error) {
-    console.error("Error fetching posts:", error);
-    posts.value = [];
-  } finally {
-    loading.value = false;
-  }
-};
 
-onMounted(() => {
-  if (isLoggedIn.value) {
-    fetchPosts();
+    const users = await Fetcher.user.get();
+    const userData = await users.json();
+    const userMap = new Map(userData.map(user => [user.id, user]));
+
+    posts.value = data.map(post => ({
+      ...post,
+      user: userMap.get(post.userId)
+    })).filter(post => post.user.isPrivate === false || post.user.followers.includes(authStore.user?.id) || post.user.id === authStore.user?.id);
+
+  } catch (error) {
+    console.log("Error fetching data:",error);
   }
+}
+onMounted(() => {
+  fetchPosts();
   console.log("Auth status:", {
     user: authStore.user,
     isLoggedIn: isLoggedIn.value,

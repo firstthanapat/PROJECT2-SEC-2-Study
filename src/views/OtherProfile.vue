@@ -81,7 +81,7 @@ const handleFollow = async () => {
       profileUser.followers.push(currentUser.id);
 
       await Fetcher.notification.post({
-        type: NOTIFICATION_TYPES.Follow,
+        type: NOTIFICATION_TYPES.Followed,
         fromUsername: currentUser.username,
         toUsername: profileUser.username,
         createdAt: new Date().toISOString(),
