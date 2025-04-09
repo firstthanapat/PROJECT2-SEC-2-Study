@@ -1,13 +1,15 @@
 <script setup>
 import { ref, onMounted, computed, watch } from 'vue';
-import { useRoute } from 'vue-router';
+import { useRoute, useRouter } from 'vue-router';
 import { Fetcher } from "@/libs";
 import Profile from '@/components/profile/Profile.vue';
 import { useAuthDataStore } from '@/stores';
 import BackPage from '@/components/shared/BackPage.vue';
 import { addReport } from '@/libs/Fetch';
 import { FOLLOW_ACTION_TYPES, NOTIFICATION_TYPES } from '@/constants';
+
 const route = useRoute();
+const router = useRouter();
 const authStore = useAuthDataStore();
 const user = ref(null);
 const isLoading = ref(true);
@@ -34,6 +36,9 @@ const followType = computed(() => {
 
 onMounted(async () => {
   try {
+    if (route.params.id === authStore.user.id) {
+      router.replace({ name: 'my-profile' });
+    }
     const userId = route.params.id;
     const response = await Fetcher.user.get(userId);
     if (!response.ok) throw new Error('Failed to fetch user');
@@ -47,6 +52,9 @@ onMounted(async () => {
 });
 
 watch(route, async (newValue) => {
+  if (newValue.params.id === authStore.user.id) {
+    router.replace({ name: 'my-profile' });
+  }
   const userId = newValue.params.id;
   const response = await Fetcher.user.get(userId);
   if (!response.ok) throw new Error('Failed to fetch user');
