@@ -167,17 +167,8 @@ const handleReport = async (reportData) => {
 
   try {
     await addReport(`${import.meta.env.VITE_API_URL}/reports`, reportData);
-    // Show success message
-    const successMessage = ref('Report submitted successfully');
-    setTimeout(() => {
-      successMessage.value = null;
-    }, 3000);
   } catch (err) {
     console.error('Error submitting report:', err);
-    error.value = 'Failed to submit report';
-    setTimeout(() => {
-      error.value = null;
-    }, 3000);
   }
 };
 </script>
@@ -204,11 +195,6 @@ const handleReport = async (reportData) => {
     <!-- Error State -->
     <div v-else-if="error" class="fixed top-4 right-4 bg-red-100 border border-red-400 text-red-700 px-4 py-3 rounded z-50">
       {{ error }}
-    </div>
-
-    <!-- Success Message -->
-    <div v-if="successMessage" class="fixed top-4 right-4 bg-green-100 border border-green-400 text-green-700 px-4 py-3 rounded z-50">
-      {{ successMessage }}
     </div>
 
     <!-- Profile Content -->

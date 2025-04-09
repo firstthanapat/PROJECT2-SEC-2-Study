@@ -40,6 +40,10 @@ const props = defineProps({
     type: Function,
     required: true,
   },
+  onReport: {
+    type: Function,
+    required: false
+  },
   followType: {
     type: String,
     required: false,
