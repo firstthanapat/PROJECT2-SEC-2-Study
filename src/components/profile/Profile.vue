@@ -79,7 +79,7 @@ const handleReport = (reportData) => {
 };
 
 const fetchPosts = async () => {
-  if (!props.isOwner && !props.isAdmin && props.user.isPrivate && !props.user.followers.includes(authDataStore?.user?.id)) {
+  if (!props.isOwner && !props.isAdmin && props.user?.isPrivate && !props.user.followers.includes(authDataStore?.user?.id)) {
     posts.value = [];
     return;
   }
@@ -89,7 +89,7 @@ const fetchPosts = async () => {
 }
 
 const fetchLiked = async () => {
-  if (!props.isOwner && !props.isAdmin && props.user.isPrivate && !props.user.followers.includes(authDataStore?.user?.id)) {
+  if (!props.isOwner && !props.isAdmin && props.user?.isPrivate && !props.user.followers.includes(authDataStore?.user?.id)) {
     liked.value = [];
     return;
   }
