@@ -67,40 +67,16 @@ const deletePost = async (postId) => {
   }
 };
 
-const banUser = async (userId) => {
-  if (!confirm('Are you sure you want to ban this user?')) return;
-  
-  try {
-    const response = await fetch(`${import.meta.env.VITE_API_URL}/users/${userId}`, {
-      method: 'PATCH',
-      headers: {
-        'Content-Type': 'application/json',
-      },
-      body: JSON.stringify({ isBanned: true }),
-    });
-
-    if (!response.ok) throw new Error('Failed to ban user');
-    
-    // Update reports that reference this user
-    reports.value = reports.value.map(report => {
-      if (report.userId === userId) {
-        return { ...report, status: 'reviewed', user: { ...report.user, isBanned: true } };
-      }
-      return report;
-    });
-  } catch (err) {
-    console.error('Error banning user:', err);
-  }
-};
-
 const filteredReports = computed(() => {
-  return reports.value.filter(report => {
-    if (statusFilter.value !== 'all' && report.status !== statusFilter.value) return false;
-    if (typeFilter.value !== 'all' && report.reportType !== typeFilter.value) return false;
-    if (categoryFilter.value === 'post' && !report.postId) return false;
-    if (categoryFilter.value === 'profile' && !report.userId) return false;
-    return true;
-  });
+  return reports.value
+    .filter(report => {
+      if (statusFilter.value !== 'all' && report.status !== statusFilter.value) return false;
+      if (typeFilter.value !== 'all' && report.reportType !== typeFilter.value) return false;
+      if (categoryFilter.value === 'post' && !report.postId) return false;
+      if (categoryFilter.value === 'profile' && !report.userId) return false;
+      return true;
+    })
+    .sort((a, b) => new Date(b.timestamp) - new Date(a.timestamp));
 });
 
 const getStatusColor = (status) => {
@@ -142,10 +118,12 @@ const getStatusColor = (status) => {
         class="px-4 py-2 rounded-lg border"
       >
         <option value="all">All Types</option>
-        <option value="เนื้อหาไม่เหมาะสม">เนื้อหาไม่เหมาะสม</option>
-        <option value="ชื่อผู้ใช้ไม่เหมาะสม">ชื่อผู้ใช้ไม่เหมาะสม</option>
-        <option value="ส่งข้อความคุกคาม">ส่งข้อความคุกคาม</option>
-        <option value="อื่นๆ">อื่นๆ</option>
+        <option value="Inappropriate Content">Inappropriate Content</option>
+        <option value="Inappropriate Username">Inappropriate Username</option>
+        <option value="Harassment">Harassment</option>
+        <option value="Hate Speech/Racism">Hate Speech/Racism</option>
+        <option value="Spam">Spam</option>
+        <option value="Other">Other</option>
       </select>
 
       <select
@@ -208,7 +186,6 @@ const getStatusColor = (status) => {
               <p v-if="report.post" class="text-gray-600">{{ report.post.content }}</p>
               <p v-else class="text-gray-600">
                 {{ report.user.firstName }} {{ report.user.lastName }}
-                <span v-if="report.user.isBanned" class="text-red-500 ml-2">(Banned)</span>
               </p>
             </div>
           </div>
@@ -228,13 +205,6 @@ const getStatusColor = (status) => {
             class="px-4 py-2 bg-red-500 text-white rounded-lg hover:bg-red-600"
           >
             Delete Post
-          </button>
-          <button
-            v-if="report.status === 'pending' && report.userId"
-            @click="banUser(report.userId)"
-            class="px-4 py-2 bg-red-500 text-white rounded-lg hover:bg-red-600"
-          >
-            Ban User
           </button>
           <button
             v-if="report.status === 'pending'"

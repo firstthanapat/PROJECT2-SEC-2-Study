@@ -21,10 +21,10 @@ const props = defineProps({
 const emit = defineEmits(['submit']);
 
 const reportTypes = [
-  'เนื้อหาไม่เหมาะสม',
-  'ชื่อผู้ใช้ไม่เหมาะสม',
-  'ส่งข้อความคุกคาม',
-  'อื่นๆ'
+  'Inappropriate Content',
+  'Inappropriate Username',
+  'Harassment',
+  'Other'
 ];
 
 const selectedType = ref('');
@@ -36,7 +36,7 @@ const handleSubmit = () => {
     reporterId: authStore.user.id,
     reporterName: authStore.user.username,
     reportType: selectedType.value,
-    additionalInfo: selectedType.value === 'อื่นๆ' ? otherReason.value : '',
+    additionalInfo: selectedType.value === 'Other' ? otherReason.value : '',
     timestamp: new Date().toISOString(),
     status: 'pending',
     user: props.user
@@ -52,7 +52,7 @@ const handleSubmit = () => {
 
     <div class="relative bg-white p-6 rounded-xl shadow-xl w-96 max-w-full">
       <div class="flex justify-between items-center mb-8">
-        <h2 class="text-xl font-bold text-gray-800">รายงานผู้ใช้</h2>
+        <h2 class="text-xl font-bold text-gray-800">Report User</h2>
         <button 
           @click="onClose"
           class="text-gray-500 hover:text-gray-700"
@@ -75,10 +75,10 @@ const handleSubmit = () => {
           <label :for="type">{{ type }}</label>
         </div>
 
-        <div v-if="selectedType === 'อื่นๆ'" class="mt-4">
+        <div v-if="selectedType === 'Other'" class="mt-4">
           <textarea
             v-model="otherReason"
-            placeholder="กรุณาระบุเหตุผล..."
+            placeholder="Please specify the reason..."
             class="w-full p-2 border rounded-md focus:outline-none focus:ring-2 focus:ring-blue-400"
             rows="3"
           ></textarea>
@@ -90,14 +90,14 @@ const handleSubmit = () => {
           @click="onClose"
           class="px-4 py-2 border rounded-md hover:bg-gray-100"
         >
-          ยกเลิก
+          Cancel
         </button>
         <button
           @click="handleSubmit"
           class="px-4 py-2 bg-red-500 text-white rounded-md hover:bg-red-600"
-          :disabled="!selectedType || (selectedType === 'อื่นๆ' && !otherReason)"
+          :disabled="!selectedType || (selectedType === 'Other' && !otherReason)"
         >
-          รายงาน
+          Report
         </button>
       </div>
     </div>
