@@ -74,85 +74,101 @@
 
 ## Features
 
-<h3 align='center'>SignIn and SingUp</h3>
-<table>
-  <tr align='center'>
-    <td><img src="/readmeimg/SignIn.png" width="1000px" /></td>
-    <td><img src="/readmeimg/SignUp.png" width="1000px" /></td>
-    <td>หากเราต้องการที่จะใช้งานต้องมีการ SignIn แต่หากเข้ามาใช้งานครั้งแรกต้องมีการ SignUp</td>
-  </tr>
-</table>
+### SignIn and SignUp
+<p align="center">
+  <img src="/readmeimg/SignIn.png" width="400px" />
+  <img src="/readmeimg/SignUp.png" width="400px" />
+</p>
+<p align="center">
+  หากเราต้องการที่จะใช้งานต้องมีการ SignIn แต่หากเข้ามาใช้งานครั้งแรกต้องมีการ SignUp
+</p>
 
-<h3 align='center'>Post</h3>
-<table>
-  <tr align='center'>
-    <td><img src="/readmeimg/createPost.png" width="1000px" /></td>
-    <td><img src="/readmeimg/editanddelelelist.png" width="1000px" /></td>
-    <td><img src="/readmeimg/editmodal.png" width="1000px" /></td>
-    <td>สามารถที่จะเขียน Post และสามารถเขียน hashtag ได้ และสามารถที่จะ edit หรือ delete Post ได้ด้วย และสามารถกด like ได้ด้วย </td>
-  </tr>
-</table>
+---
 
-<h3 align='center'>Comment</h3>
-<table>
-  <tr align='center'>
-    <td><img src="/readmeimg/CommentView.png" width="1000px" /></td>
-    <td><img src="/readmeimg/commentedit.png" width="1000px" /></td>
-    <td>สามารถที่จะเขียน Comment และ reply ได้ และสามารถที่จะ edit หรือ deleteได้ด้วย<td>
-  </tr>
-</table>
+### Post
+<p align="center">
+  <img src="/readmeimg/createPost.png" width="300px" />
+  <img src="/readmeimg/editanddelelelist.png" width="300px" />
+  <img src="/readmeimg/editmodal.png" width="300px" />
+</p>
+<p align="center">
+  สามารถที่จะเขียน Post และสามารถเขียน hashtag ได้ และสามารถที่จะ edit หรือ delete Post ได้ด้วย และสามารถกด like ได้ด้วย
+</p>
 
-<h3 align='center'>Notification</h3>
-<table>
-  <tr align='center'>
-    <td><img src="/readmeimg/noti.png" width="1000px" /></td>
-    <td>จะแสดง Notification หากมีการ กด like หรือ มีการ follow หรือ Comment จะมีการแจ้งเตือนมาในส่วนนี้<td>
-  </tr>
-</table>
+---
 
-<h3 align='center'>MyProfile</h3>
-<table>
-  <tr align='center'>
-    <td><img src="/readmeimg/MyprofileIcon.png" width="1000px" /></td>
-    <td><img src="/readmeimg/Myprofile.png" width="1000px" /></td>
-    <td>จะมีปุ่มIcon รูปคนจะเป็นการไปยังหน้า Profile ของตัวเอง จะแสดง Post ทั้งหมด และ Like ที่เราได้ไปกดไว้<td>
-  </tr>
-</table>
+### Comment
+<p align="center">
+  <img src="/readmeimg/CommentView.png" width="400px" />
+  <img src="/readmeimg/commentedit.png" width="400px" />
+</p>
+<p align="center">
+  สามารถที่จะเขียน Comment และ reply ได้ และสามารถที่จะ edit หรือ delete ได้ด้วย
+</p>
 
-<h3 align='center'>Privacy Setting</h3>
-<table>
-  <tr align='center'>
-    <td><img src="/readmeimg/Privacy.png" width="1000px" /></td>
-    <td>จะสามารถที่จะปรับ Profile ของเราได้ว่าต้องการเป็น public หรือ private<td>
-  </tr>
-</table>
+---
 
-<h3 align='center'>Search</h3>
-<table>
-  <tr align='center'>
-    <td><img src="/readmeimg/searchicon.png" width="1000px" /></td>
-    <td><img src="/readmeimg/search.png" width="1000px" /></td>
-    <td>จะมี Icon แว่นขยายสามารถที่จะ Search User ที่มีได้<td>
-  </tr>
-</table>
+### Notification
+<p align="center">
+  <img src="/readmeimg/noti.png" width="400px" />
+</p>
+<p align="center">
+  จะแสดง Notification หากมีการกด like หรือมีการ follow หรือ Comment จะมีการแจ้งเตือนมาในส่วนนี้
+</p>
 
+---
 
-<h3 align='center'>Report</h3>
-<table>
-  <tr align='center'>
-    <td><img src="/readmeimg/report.png" width="1000px" /></td>
-     <td><img src="/readmeimg/reportform.png" width="1000px" /></td>
-    <td>สามารถกด report ได้ตรงหน้า profile คนอื่น และอีกที่คือ ตรง Post<td>
-  </tr>
-</table>
+### MyProfile
+<p align="center">
+  <img src="/readmeimg/MyprofileIcon.png" width="400px" />
+  <img src="/readmeimg/Myprofile.png" width="400px" />
+</p>
+<p align="center">
+  จะมีปุ่ม Icon รูปคนจะเป็นการไปยังหน้า Profile ของตัวเอง จะแสดง Post ทั้งหมด และ Like ที่เราได้ไปกดไว้
+</p>
 
-<h3 align='center'>Trending</h3>
-<table>
-  <tr align='center'>
-    <td><img src="/readmeimg/Trendinglist.png" width="1000px" /></td>
-    <td>ในหน้า Post จะมีการแสดง Trending คือแสดง Hashtag ที่ปรากฏใน Post และมีการบอกจำนวนด้วย <td>
-  </tr>
-</table>
+---
+
+### Privacy Setting
+<p align="center">
+  <img src="/readmeimg/Privacy.png" width="400px" />
+</p>
+<p align="center">
+  จะสามารถที่จะปรับ Profile ของเราได้ว่าต้องการเป็น public หรือ private
+</p>
+
+---
+
+### Search
+<p align="center">
+  <img src="/readmeimg/searchicon.png" width="300px" />
+  <img src="/readmeimg/search.png" width="400px" />
+</p>
+<p align="center">
+  จะมี Icon แว่นขยายสามารถที่จะ Search User ที่มีได้
+</p>
+
+---
+
+### Report
+<p align="center">
+  <img src="/readmeimg/report.png" width="400px" />
+  <img src="/readmeimg/reportform.png" width="400px" />
+</p>
+<p align="center">
+  สามารถกด report ได้ตรงหน้า profile คนอื่น และอีกที่คือ ตรง Post
+</p>
+
+---
+
+### Trending
+<p align="center">
+  <img src="/readmeimg/Trendinglist.png" width="400px" />
+</p>
+<p align="center">
+  ในหน้า Post จะมีการแสดง Trending คือแสดง Hashtag ที่ปรากฏใน Post และมีการบอกจำนวนด้วย
+</p>
+
 
 ## Component Diagram
 ![componentdiagram](/readmeimg/Component.png)
