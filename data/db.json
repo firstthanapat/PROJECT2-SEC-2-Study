@@ -636,6 +636,37 @@
       "avatar": "vibrent_6.png",
       "timestamp": "2025-04-09T03:57:40.778Z",
       "postId": null
+    },
+    {
+      "id": "197e",
+      "text": "asd",
+      "userId": "edd8",
+      "username": "oakk",
+      "avatar": "vibrent_6.png",
+      "timestamp": "2025-04-09T10:25:58.395Z",
+      "postId": "6208",
+      "replies": [
+        {
+          "id": "9b23",
+          "parentId": "197e",
+          "text": "asdasd",
+          "userId": "edd8",
+          "username": "oakk",
+          "avatar": "vibrent_6.png",
+          "timestamp": "2025-04-09T10:26:20.687Z",
+          "postId": "6208"
+        }
+      ]
+    },
+    {
+      "id": "9b23",
+      "parentId": "197e",
+      "text": "asdasd",
+      "userId": "edd8",
+      "username": "oakk",
+      "avatar": "vibrent_6.png",
+      "timestamp": "2025-04-09T10:26:20.687Z",
+      "postId": "6208"
     }
   ],
   "notifications": [
@@ -866,6 +897,16 @@
       "isRead": false,
       "postId": null,
       "commentId": null
+    },
+    {
+      "id": "7f87",
+      "type": "reply-comment",
+      "postId": "6208",
+      "commentId": "197e",
+      "fromUsername": "oakk",
+      "toUsername": "oakk",
+      "createdAt": "2025-04-09T10:26:20.704Z",
+      "isRead": false
     }
   ],
   "reports": [

@@ -72,6 +72,88 @@
 | **098**   | - Create component posts and plan your work |  - Add Page PostList and PostForm      |    - Add Hashtag toggleTag and jsonserver db.json Fetch    | Add Editpost and removepost  |
 | **103**   | - Create component for my scope of work | -add overview messages that display in notification section,follow button section, and the settings section | - update notification ui <br> -add all menu components | - update theme selection in menu and mainmenu component   |
 
+## Features
+
+<h3 align='center'>SignIn and SingUp</h3>
+<table>
+  <tr align='center'>
+    <td><img src="/readmeimg/SignIn.png" width="1000px" /></td>
+    <td><img src="/readmeimg/SignUp.png" width="1000px" /></td>
+    <td>หากเราต้องการที่จะใช้งานต้องมีการ SignIn แต่หากเข้ามาใช้งานครั้งแรกต้องมีการ SignUp</td>
+  </tr>
+</table>
+
+<h3 align='center'>Post</h3>
+<table>
+  <tr align='center'>
+    <td><img src="/readmeimg/createPost.png" width="1000px" /></td>
+    <td><img src="/readmeimg/editanddelelelist.png" width="1000px" /></td>
+    <td><img src="/readmeimg/editmodal.png" width="1000px" /></td>
+    <td>สามารถที่จะเขียน Post และสามารถเขียน hashtag ได้ และสามารถที่จะ edit หรือ delete Post ได้ด้วย และสามารถกด like ได้ด้วย </td>
+  </tr>
+</table>
+
+<h3 align='center'>Comment</h3>
+<table>
+  <tr align='center'>
+    <td><img src="/readmeimg/CommentView.png" width="1000px" /></td>
+    <td><img src="/readmeimg/commentedit.png.png" width="1000px" /></td>
+    <td>สามารถที่จะเขียน Comment และ reply ได้ และสามารถที่จะ edit หรือ deleteได้ด้วย<td>
+  </tr>
+</table>
+
+<h3 align='center'>Notification</h3>
+<table>
+  <tr align='center'>
+    <td><img src="/readmeimg/noti.png" width="1000px" /></td>
+    <td>จะแสดง Notification หากมีการ กด like หรือ มีการ follow หรือ Comment จะมีการแจ้งเตือนมาในส่วนนี้<td>
+  </tr>
+</table>
+
+<h3 align='center'>MyProfile</h3>
+<table>
+  <tr align='center'>
+    <td><img src="/readmeimg/MyprofileIcon.png" width="1000px" /></td>
+    <td><img src="/readmeimg/Myprofile.png" width="1000px" /></td>
+    <td>จะมีปุ่มIcon รูปคนจะเป็นการไปยังหน้า Profile ของตัวเอง จะแสดง Post ทั้งหมด และ Like ที่เราได้ไปกดไว้<td>
+  </tr>
+</table>
+
+<h3 align='center'>Privacy Setting</h3>
+<table>
+  <tr align='center'>
+    <td><img src="/readmeimg/Privacy.png" width="1000px" /></td>
+    <td>จะสามารถที่จะปรับ Profile ของเราได้ว่าต้องการเป็น public หรือ private<td>
+  </tr>
+</table>
+
+<h3 align='center'>Search</h3>
+<table>
+  <tr align='center'>
+    <td><img src="/readmeimg/searchicon.png" width="1000px" /></td>
+    <td><img src="/readmeimg/search.png" width="1000px" /></td>
+    <td>จะมี Icon แว่นขยายสามารถที่จะ Search User ที่มีได้<td>
+  </tr>
+</table>
+
+
+<h3 align='center'>Report</h3>
+<table>
+  <tr align='center'>
+    <td><img src="/readmeimg/report.png" width="1000px" /></td>
+     <td><img src="/readmeimg/reportform.png" width="1000px" /></td>
+    <td>สามารถกด report ได้ตรงหน้า profile คนอื่น และอีกที่คือ ตรง Post<td>
+  </tr>
+</table>
+
+<h3 align='center'>Trending</h3>
+<table>
+  <tr align='center'>
+    <td><img src="/readmeimg/Trendinglist.png" width="1000px" /></td>
+    <td>ในหน้า Post จะมีการแสดง Trending คือแสดง Hashtag ที่ปรากฏใน Post และมีการบอกจำนวนด้วย <td>
+  </tr>
+</table>
+
 ## 📂 Project Structure
 
 ```
@@ -149,6 +231,9 @@ project-root/
 └── vite.config.js       # การตั้งค่า Vite
 ```
 
+## คลิปสาธิตการใช้งาน
+https://youtu.be/yCdIvXWnMXA
+
 ## Inspiration
 
 [CTRL G](https://ctrlg.gg/) 
@@ -158,9 +243,9 @@ project-root/
 ## References
 
 - **Icon**
-- Phosphor-icons -- [Phosphor](https://phosphoricons.com/)
+    - Phosphor-icons -- [Phosphor](https://phosphoricons.com/)
 
-## คลิปสาธิตการใช้งาน
-https://youtu.be/yCdIvXWnMXA
+- **Avatar**
+    - Avatar by Alohe -- [Alohe](https://github.com/alohe/avatars)
 
 
