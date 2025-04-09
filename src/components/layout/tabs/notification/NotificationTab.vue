@@ -4,6 +4,8 @@ import { useAuthDataStore } from "@/stores";
 import { Fetcher } from "@/libs";
 import { NOTIFICATION_TYPES } from "@/constants";
 import Sheet from "@/components/shared/Sheet.vue";
+import NotificationCard from "./NotificationCard.vue";
+
 const authDataStore = useAuthDataStore();
 const tabs = ref(["All", ...Object.values(NOTIFICATION_TYPES)]);
 const activeTab = ref(tabs.value[0]);
@@ -26,45 +28,113 @@ const props = defineProps({
   },
 });
 
-const getTimeAgo = (createdAt) => {
-  const now = new Date();
-  const created = new Date(createdAt);
-  const diffMs = now - created;
-  const diffMins = Math.floor(diffMs / 1000 / 60);
-
-  if (diffMins < 60) return `${diffMins}m ago`;
-  const diffHours = Math.floor(diffMins / 60);
-  if (diffHours < 24) return `${diffHours}h ago`;
-  const diffDays = Math.floor(diffHours / 24);
-  return `${diffDays}d ago`;
-};
-
-const renderMessage = (notification) => {
-  const username = notification.fromUsername;
-  const timeAgo = getTimeAgo(notification.createdAt);
-
-  switch (notification.type) {
-    case NOTIFICATION_TYPES.Liked:
-      return `<strong>${username}</strong> liked your post.<br><span class="text-xs text-gray-400">${timeAgo}</span>`;
-    case NOTIFICATION_TYPES.Commented:
-      return `<strong>${username}</strong> commented on your post.<br><span class="text-xs text-gray-400">${timeAgo}</span>`;
-    case NOTIFICATION_TYPES.FollowRequest:
-      return `<strong>${username}</strong> sent you a follow request.<br><span class="text-xs text-gray-400">${timeAgo}</span>`;
-    case NOTIFICATION_TYPES.FollowAccept:
-      return `<strong>${username}</strong> accepted your follow request.<br><span class="text-xs text-gray-400">${timeAgo}</span>`;
-    case NOTIFICATION_TYPES.Followed:
-      return `<strong>${username}</strong> started following you.<br><span class="text-xs text-gray-400">${timeAgo}</span>`;
-    case NOTIFICATION_TYPES.ReplyComment:
-      return `<strong>${username}</strong> replied to your comment.<br><span class="text-xs text-gray-400">${timeAgo}</span>`;
-    default:
-      return `<strong>${username}</strong> did something.<br><span class="text-xs text-gray-400">${timeAgo}</span>`;
-  }
-};
-
 const handleTabChange = (tab) => {
   activeTab.value = tab;
   fetchNotifications();
 };
+
+async function fetchNotifications() {
+  try {
+    notifications.value = [];
+    const response = await Fetcher.notification.getByToUsername(
+      authDataStore?.user?.username,
+      activeTab.value === "All" ? null : activeTab.value
+    );
+    if (!response.ok) {
+      throw new Error("Failed to fetch notifications");
+    }
+    const notificationRaw = await response.json();
+
+    for (const n of notificationRaw) {
+      const response = await Fetcher.user.getByUsername(n.fromUsername);
+      if (!response.ok) {
+        throw new Error("Failed to fetch user");
+      }
+      const users = await response.json();
+      notifications.value.push({
+        ...n,
+        avatar: users[0].avatar,
+      });
+    }
+  } catch (error) {
+    console.error("Error fetching notifications:", error);
+  }
+}
+
+async function acceptFollowRequest(notification) {
+  try { 
+    const currentUserResponse = await Fetcher.user.getByUsername(authDataStore?.user?.username);
+    if (!currentUserResponse.ok) {
+      throw new Error("Failed to fetch current user");
+  }
+  const currentUser = (await currentUserResponse.json())[0];
+
+  const targetUserResponse = await Fetcher.user.getByUsername(notification.fromUsername);
+  if (!targetUserResponse.ok) {
+    throw new Error("Failed to fetch target user");
+  }
+  const targetUser = (await targetUserResponse.json())[0];
+
+  await Fetcher.user.patch(currentUser.id, {
+    followers: [...currentUser.followers, targetUser.id],
+    pendingFollowers: currentUser.pendingFollowers.filter(
+      (follower) => follower !== targetUser.id
+    ),
+  });
+
+  await Fetcher.user.patch(targetUser.id, {
+    following: [...targetUser.following, currentUser.id],
+  });
+
+  await Fetcher.notification.post({
+    type: NOTIFICATION_TYPES.FollowAccept,
+    fromUsername: currentUser.username,
+    toUsername: targetUser.username,
+    createdAt: new Date().toISOString(),
+    isRead: false,
+  });
+
+  await Fetcher.notification.delete(notification.id);
+  } catch (error) {
+    console.error("Error accepting follow request:", error);
+  }
+}
+
+async function declineFollowRequest(notification) {
+  try {
+    const currentUserResponse = await Fetcher.user.getByUsername(
+      authDataStore?.user?.username
+    );
+    if (!currentUserResponse.ok) {
+    throw new Error("Failed to fetch current user");
+  }
+  const currentUser = (await currentUserResponse.json())[0];
+
+  const targetUserResponse = await Fetcher.user.getByUsername(notification.fromUsername);
+  if (!targetUserResponse.ok) {
+    throw new Error("Failed to fetch target user");
+  }
+  const targetUser = (await targetUserResponse.json())[0];
+
+  await Fetcher.user.patch(currentUser.id, {
+    pendingFollowers: currentUser.pendingFollowers.filter(
+      (follower) => follower !== targetUser.id
+    ),  
+  });
+
+  await Fetcher.notification.post({
+    type: NOTIFICATION_TYPES.FollowDecline,
+    fromUsername: currentUser.username,
+    toUsername: targetUser.username,
+    createdAt: new Date().toISOString(),
+    isRead: false,
+  });
+
+  await Fetcher.notification.delete(notification.id);
+  } catch (error) {
+    console.error("Error declining follow request:", error);
+  }
+}
 
 watch(
   props,
@@ -75,22 +145,6 @@ watch(
   },
   { deep: true }
 );
-
-async function fetchNotifications() {
-  try {
-    const response = await Fetcher.notification.getByUsername(
-      authDataStore?.user?.username,
-      activeTab.value === "All" ? null : activeTab.value
-    );
-    if (!response.ok) {
-      throw new Error("Failed to fetch notifications");
-    }
-    const data = await response.json();
-    notifications.value = data;
-  } catch (error) {
-    console.error("Error fetching notifications:", error);
-  }
-}
 </script>
 
 <template>
@@ -120,8 +174,13 @@ async function fetchNotifications() {
           v-for="n in sortedNotifications"
           :key="n.id"
           class="rounded-lg p-3 transition-colors duration-200 hover:bg-base-200"
-          v-html="renderMessage(n)"
-        />
+        >
+          <NotificationCard
+            :notification="n"
+            :onAccept="acceptFollowRequest"
+            :onDecline="declineFollowRequest"
+          />
+        </div>
       </div>
 
       <!-- Empty State -->

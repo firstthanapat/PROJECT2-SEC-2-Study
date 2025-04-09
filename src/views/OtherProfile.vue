@@ -6,7 +6,7 @@ import Profile from '@/components/profile/Profile.vue';
 import { useAuthDataStore } from '@/stores';
 import BackPage from '@/components/shared/BackPage.vue';
 import { addReport } from '@/libs/Fetch';
-
+import { FOLLOW_ACTION_TYPES, NOTIFICATION_TYPES } from '@/constants';
 const route = useRoute();
 const authStore = useAuthDataStore();
 const user = ref(null);
@@ -21,12 +21,15 @@ const isFollowing = computed(() => {
 
 const followType = computed(() => {
   if (isFollowing.value) {
-    return 'Unfollow';
+    return FOLLOW_ACTION_TYPES.Unfollow;
+  }
+  if (user.value?.isPrivate && !user.value?.pendingFollowers?.includes(authStore.user?.id)) {
+    return FOLLOW_ACTION_TYPES.FollowRequest;
   }
   if (user.value?.isPrivate && user.value?.pendingFollowers?.includes(authStore.user?.id)) {
-    return 'Requested';
+    return FOLLOW_ACTION_TYPES.UnfollowRequest;
   }
-  return 'Follow';
+  return FOLLOW_ACTION_TYPES.Follow;
 });
 
 onMounted(async () => {
@@ -73,33 +76,53 @@ const handleFollow = async () => {
     }
     const profileUser = await profileUserResponse.json();
     
-    if (isFollowing.value) {
+    if (followType.value === FOLLOW_ACTION_TYPES.Follow) {
+      currentUser.following.push(profileUser.id);
+      profileUser.followers.push(currentUser.id);
+
+      await Fetcher.notification.post({
+        type: NOTIFICATION_TYPES.Follow,
+        fromUsername: currentUser.username,
+        toUsername: profileUser.username,
+        createdAt: new Date().toISOString(),
+        isRead: false,
+        postId: null,
+        commentId: null
+      });
+
+    } else if (followType.value === FOLLOW_ACTION_TYPES.Unfollow) {
       currentUser.following = currentUser.following.filter(id => id !== profileUser.id);
       profileUser.followers = profileUser.followers.filter(id => id !== currentUser.id);
-    } else {
-      if (profileUser.isPrivate) {
-        if (!profileUser.pendingFollowers) {
-          profileUser.pendingFollowers = [];
-        }
-        if (!profileUser.pendingFollowers.includes(currentUser.id)) {
-          profileUser.pendingFollowers.push(currentUser.id);
-        }
-      } else {
-        if (!currentUser.following.includes(profileUser.id)) {
-          currentUser.following.push(profileUser.id);
-        }
-        if (!profileUser.followers.includes(currentUser.id)) {
-          profileUser.followers.push(currentUser.id);
-        }
+    } else if (followType.value === FOLLOW_ACTION_TYPES.FollowRequest) {
+      profileUser.pendingFollowers.push(currentUser.id);
+
+      await Fetcher.notification.post({
+        type: NOTIFICATION_TYPES.FollowRequest,
+        fromUsername: currentUser.username,
+        toUsername: profileUser.username,
+        createdAt: new Date().toISOString(),
+        requestBy: currentUser.id,
+        isRead: false,
+        postId: null,
+        commentId: null
+      });
+    } else if (followType.value === FOLLOW_ACTION_TYPES.UnfollowRequest) {
+      profileUser.pendingFollowers = profileUser.pendingFollowers.filter(id => id !== currentUser.id);
+
+      const response = await Fetcher.notification.getByFromUsername(currentUser.username, NOTIFICATION_TYPES.FollowRequest);
+      if (!response.ok) {
+        throw new Error('Failed to fetch notification');
       }
+      const notification = await response.json();
+      await Fetcher.notification.delete(notification[0].id);
     }
     
-    const updateCurrentUserResponse = await Fetcher.user.patch(currentUser.id, currentUser);
+    const updateCurrentUserResponse = await Fetcher.user.patch(currentUser.id, { following: currentUser.following });
     if (!updateCurrentUserResponse.ok) {
       throw new Error('Failed to update current user');
     }
     
-    const updateProfileUserResponse = await Fetcher.user.patch(profileUser.id, profileUser);
+    const updateProfileUserResponse = await Fetcher.user.patch(profileUser.id, { followers: profileUser.followers, pendingFollowers: profileUser.pendingFollowers });
     if (!updateProfileUserResponse.ok) {
       throw new Error('Failed to update profile user');
     }
@@ -175,6 +198,7 @@ const handleReport = async (reportData) => {
       :isFollowing="isFollowing"
       :onFollow="handleFollow"
       :onReport="handleReport"
+      :followType="followType"
     />
 
     <!-- Not Found State -->

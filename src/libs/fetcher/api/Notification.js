@@ -9,8 +9,12 @@ export default class NotificationAPI {
     return fetch(`${this.baseUrl}/notifications`);
   }
 
-  getByUsername(username, type = null) {
+  getByToUsername(username, type = null) {
     return fetch(`${this.baseUrl}/notifications?toUsername=${username}${type ? `&type=${type}` : ""}`);
+  }
+
+  getByFromUsername(username, type = null) {
+    return fetch(`${this.baseUrl}/notifications?fromUsername=${username}${type ? `&type=${type}` : ""}`);
   }
 
   post(notification) {
@@ -23,5 +27,16 @@ export default class NotificationAPI {
     });
   }
 
-  
+  patch(id, notification) {
+    return fetch(`${this.baseUrl}/notifications/${id}`, {
+      method: "PATCH",
+      body: JSON.stringify(notification),
+    });
+  }
+
+  delete(id) {
+    return fetch(`${this.baseUrl}/notifications/${id}`, {
+      method: "DELETE",
+    });
+  }
 } 

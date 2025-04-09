@@ -1,14 +1,15 @@
 <script setup>
-import { ref } from "vue";
+import { ref, onMounted } from "vue";
 import { useRouter } from "vue-router";
 import { useAuthDataStore } from "@/stores";
+import { Fetcher } from "@/libs";
 
 const router = useRouter();
 const authStore = useAuthDataStore();
 
 const isMenuOpen = ref(false);
 const isSettingOpen = ref(false);
-const isPrivateProfile = ref(false);
+const isPrivateProfile = ref(authStore.user.isPrivate || false);
 
 // Toggle MainMenu
 const toggleMenu = () => {
@@ -31,6 +32,25 @@ const handleLogout = async () => {
   await router.replace("/");
   router.go(0);
 };
+
+const handlePrivateProfile = async () => {
+  const response = await Fetcher.user.patch(authStore.user.id, { isPrivate: !isPrivateProfile.value });
+  if (response.ok) {
+    isPrivateProfile.value = !isPrivateProfile.value;
+  }
+};
+
+const fetchUserPrivacy = async () => {
+  const response = await Fetcher.user.get(authStore.user.id);
+  if (response.ok) {
+    const data = await response.json();
+    isPrivateProfile.value = data.isPrivate;
+  }
+};
+
+onMounted(() => {
+  fetchUserPrivacy();
+});
 </script>
 
 <template>
@@ -135,7 +155,7 @@ const handleLogout = async () => {
             type="checkbox"
             class="toggle toggle-lg"
             :checked="isPrivateProfile"
-            @change="isPrivateProfile = !isPrivateProfile"
+            @change="handlePrivateProfile"
           />
         </div>
       </div>

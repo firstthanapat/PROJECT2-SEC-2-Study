@@ -37,10 +37,8 @@ const handleUpdateLikes = async (postId, {likes, likedBy}) => {
       await Fetcher.notification.post({
         type: NOTIFICATION_TYPES.Liked,
         postId: postId,
-        userId: likedBy,
         fromUsername: authStore.user.username,
         toUsername: post.username,
-        postId: postId,
         commentId: null,
         createdAt: new Date().toISOString(),
         isRead: false
@@ -71,7 +69,16 @@ const fetchPosts = async () => {
   try {
     const response = await Fetcher.post.get();
     const data = await response.json();
-    posts.value = data;
+
+    const users = await Fetcher.user.get();
+    const userData = await users.json();
+    const userMap = new Map(userData.map(user => [user.id, user]));
+
+    posts.value = data.map(post => ({
+      ...post,
+      user: userMap.get(post.userId)
+    })).filter(post => post.user.isPrivate === false || post.user.followers.includes(authStore.user.id) || post.user.id === authStore.user.id);
+
   } catch (error) {
     console.log("Error fetching data:",error);
   }

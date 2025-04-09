@@ -9,15 +9,10 @@
 </template>
 
 <script setup>
-import { ref, onMounted } from 'vue'
+import { ref } from 'vue'
 
-const isLoading = ref(true)
+const isLoading = ref(false)
 
-onMounted(() => {
-  setTimeout(() => {
-    isLoading.value = false
-  }, 200)
-})
 </script>
 
 <style scoped>

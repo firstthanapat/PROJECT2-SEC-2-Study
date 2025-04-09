@@ -4,15 +4,17 @@ import {
   PhPencilLine,
   PhLock,
   PhHeart,
-  PhWarning
+  PhWarning,
 } from "@phosphor-icons/vue";
 import Avatar from "@/components/shared/Avatar.vue";
 import { ref } from "vue";
-import FollowModal from './FollowModal.vue';
-import ReportProfileModal from './ReportProfileModal.vue';
-
+import FollowModal from "./FollowModal.vue";
+import ReportProfileModal from "./ReportProfileModal.vue";
+import { FOLLOW_ACTION_TYPES } from "@/constants";
+import { useAuthDataStore } from "@/stores";
 const currentTab = ref("posts");
 const showReportModal = ref(false);
+const authDataStore = useAuthDataStore();
 
 const props = defineProps({
   user: {
@@ -30,8 +32,13 @@ const props = defineProps({
   followType: {
     type: String,
     required: false,
-    default: "Follow",
-    validator: (value) => ["Follow", "Unfollow", "Requested"].includes(value),
+    default: FOLLOW_ACTION_TYPES.Follow,
+    validator: (value) =>
+      [
+        FOLLOW_ACTION_TYPES.Follow,
+        FOLLOW_ACTION_TYPES.Unfollow,
+        FOLLOW_ACTION_TYPES.Requested,
+      ].includes(value),
   },
   isFollowing: {
     type: Boolean,
@@ -40,23 +47,17 @@ const props = defineProps({
   },
   onFollow: {
     type: Function,
-    required: false
-  }
+    required: false,
+  },
 });
 
 const isFollowModalOpen = ref(false);
 const followModalType = ref("followers");
 
 const openFollowModal = (type) => {
-  if (!props.isOwner && props.user.isPrivate) return;
+  if (!props.isOwner && props.user.isPrivate && !props.user.followers.includes(authDataStore?.user?.id)) return;
   followModalType.value = type;
   isFollowModalOpen.value = true;
-};
-
-const emit = defineEmits(['follow']);
-
-const handleFollow = () => {
-  emit('follow');
 };
 
 const handleReport = (reportData) => {
@@ -65,11 +66,13 @@ const handleReport = (reportData) => {
   }
   showReportModal.value = false;
 };
-
 </script>
 
 <template>
-  <div class="flex flex-col gap-4 p-4 lg:items-center md:p-6 lg:p-0" v-if="props.user">
+  <div
+    class="flex flex-col gap-4 p-4 lg:items-center md:p-6 lg:p-0"
+    v-if="props.user"
+  >
     <!-- Profile Header -->
     <div class="flex flex-col lg:flex-row gap-8">
       <!-- Avatar -->
@@ -100,10 +103,16 @@ const handleReport = (reportData) => {
               </p>
             </div>
             <div class="flex items-center gap-2">
-              <p class="text-sm text-gray-500 cursor-pointer hover:text-primary" @click="openFollowModal('followers')">
+              <p
+                class="text-sm text-gray-500 cursor-pointer hover:text-primary"
+                @click="openFollowModal('followers')"
+              >
                 {{ props.user.followers.length }} followers
               </p>
-              <p class="text-sm text-gray-500 cursor-pointer hover:text-primary" @click="openFollowModal('following')">
+              <p
+                class="text-sm text-gray-500 cursor-pointer hover:text-primary"
+                @click="openFollowModal('following')"
+              >
                 {{ props.user.following.length }} following
               </p>
             </div>
@@ -118,19 +127,30 @@ const handleReport = (reportData) => {
           </button>
         </div>
         <div class="ml-auto flex gap-2" v-else>
-          <button 
-            class="btn btn-sm btn-outline" 
+          <button
+            class="btn btn-sm btn-outline"
             @click="props.onFollow"
             :class="{
-              'btn-primary': props.followType === 'Follow',
-              'btn-error': props.followType === 'Unfollow',
-              'btn-warning': props.followType === 'Requested',
+              'btn-primary': props.followType === FOLLOW_ACTION_TYPES.Follow,
+              'btn-error': props.followType === FOLLOW_ACTION_TYPES.Unfollow,
+              'btn-warning':
+                props.followType === FOLLOW_ACTION_TYPES.FollowRequest,
+              'btn-warning':
+                props.followType === FOLLOW_ACTION_TYPES.UnfollowRequest,
             }"
           >
             <PhHeart class="w-4 h-4" />
-            {{ followType }}
+            {{
+              followType === FOLLOW_ACTION_TYPES.FollowRequest
+                ? "Request"
+                : followType === FOLLOW_ACTION_TYPES.UnfollowRequest
+                ? "Unfollow Request"
+                : followType === FOLLOW_ACTION_TYPES.Follow
+                ? "Follow"
+                : "Unfollow"
+            }}
           </button>
-          <button 
+          <button
             class="btn btn-sm btn-outline btn-error"
             @click="showReportModal = true"
           >
@@ -142,7 +162,7 @@ const handleReport = (reportData) => {
     </div>
 
     <!-- Tabs -->
-    <div v-if="!props.user.isPrivate || props.isOwner">
+    <div v-if="!props.user.isPrivate || props.isOwner || props.user.followers.includes(authDataStore?.user?.id)">
       <div class="tabs tabs-bordered">
         <a
           class="tab"
@@ -183,7 +203,7 @@ const handleReport = (reportData) => {
     <ReportProfileModal
       v-if="showReportModal"
       :is-open="showReportModal"
-      :on-close="() => showReportModal = false"
+      :on-close="() => (showReportModal = false)"
       :user="user"
       @submit="handleReport"
     />
