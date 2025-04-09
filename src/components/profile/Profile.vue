@@ -31,6 +31,11 @@ const props = defineProps({
     type: Boolean,
     required: true,
   },
+  isAdmin: {
+    type: Boolean,
+    required: false,
+    default: false
+  },
   onEditProfile: {
     type: Function,
     required: true,
@@ -61,7 +66,7 @@ const isFollowModalOpen = ref(false);
 const followModalType = ref("followers");
 
 const openFollowModal = (type) => {
-  if (!props.isOwner && props.user.isPrivate && !props.user.followers.includes(authDataStore?.user?.id)) return;
+  if (!props.isOwner && !props.isAdmin && props.user.isPrivate && !props.user.followers.includes(authDataStore?.user?.id)) return;
   followModalType.value = type;
   isFollowModalOpen.value = true;
 };
@@ -74,12 +79,20 @@ const handleReport = (reportData) => {
 };
 
 const fetchPosts = async () => {
+  if (!props.isOwner && !props.isAdmin && props.user.isPrivate && !props.user.followers.includes(authDataStore?.user?.id)) {
+    posts.value = [];
+    return;
+  }
   const response = await Fetcher.post.getByUserId(props.user?.id);
   const data = await response.json();
   posts.value = data;
 }
 
 const fetchLiked = async () => {
+  if (!props.isOwner && !props.isAdmin && props.user.isPrivate && !props.user.followers.includes(authDataStore?.user?.id)) {
+    liked.value = [];
+    return;
+  }
   const response = await Fetcher.post.get();
   const data = await response.json();
   liked.value = data.filter(post => post.likedBy.includes(props.user?.id));
@@ -187,8 +200,17 @@ onMounted(() => {
       </div>
     </div>
 
-    <!-- Tabs -->
-    <div v-if="!props.user.isPrivate || props.isOwner || props.user.followers.includes(authDataStore?.user?.id)">
+    <!-- Private Profile Message -->
+    <div v-if="!props.isOwner && !props.isAdmin && props.user.isPrivate && !props.user.followers.includes(authDataStore?.user?.id)" 
+         class="flex flex-col items-center justify-center py-8">
+      <PhLock class="w-12 h-12 mb-4 text-gray-400" />
+      <h3 class="text-xl font-semibold mb-2">This profile is private</h3>
+      <p class="text-gray-500 text-center">Follow this user to see their posts</p>
+    </div>
+
+    <!-- Tabs and Posts (Only show if not private or is follower) -->
+    <template v-else>
+      <!-- Tabs -->
       <div class="tabs tabs-bordered">
         <a
           class="tab"
@@ -203,21 +225,17 @@ onMounted(() => {
           >Liked</a
         >
       </div>
-    </div>
-    <div v-else>
-      <div class="flex flex-col items-center text-gray-500">
-        <PhLock class="w-10 h-10 text-gray-500" />
-        This profile is private
+
+      <!-- Posts -->
+      <div v-if="currentTab === 'posts'" class="flex justify-center">
+        <PostList :posts="posts" :hideInput="true" />
       </div>
-    </div>
 
-    <div v-if="currentTab === 'posts'" class="flex justify-center">
-      <PostList :posts="posts" />
-    </div>
-
-    <div v-if="currentTab === 'liked'">
-      <PostList :posts="liked" />
-    </div>
+      <!-- Liked -->
+      <div v-if="currentTab === 'liked'">
+        <PostList :posts="liked" :hideInput="true" />
+      </div>
+    </template>
 
     <!-- Connections Modal -->
     <FollowModal

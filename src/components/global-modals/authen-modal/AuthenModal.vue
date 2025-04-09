@@ -46,13 +46,13 @@ const signUp = async (user) => {
       error.value = "Failed to sign up";
       return;
     }
-
-    const data = await response.json();
-    authDataStore.setUser(data);
     authenModalStore.close();
     error.value = null;
 
-    router.push('/');
+    setTimeout(() => {
+      authenModalStore.open('signIn');
+    }, 200);
+
   } catch (e) {
     error.value = e.message;
   }

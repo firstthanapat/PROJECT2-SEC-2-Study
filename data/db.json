@@ -102,6 +102,50 @@
       "followers": [],
       "following": [],
       "isPrivate": false
+    },
+    {
+      "id": "2a6a",
+      "firstName": "public",
+      "lastName": "profile",
+      "username": "public",
+      "password": "123",
+      "bio": "public profile",
+      "avatar": "vibrent_16.png",
+      "createdAt": "2025-04-09T03:14:04.916Z",
+      "followers": [],
+      "following": [],
+      "isPrivate": false
+    },
+    {
+      "id": "1f46",
+      "firstName": "private",
+      "lastName": "profile",
+      "username": "private",
+      "password": "123",
+      "bio": "private profile",
+      "avatar": "teams_7.png",
+      "createdAt": "2025-04-09T03:14:55.560Z",
+      "followers": [
+        "65d0"
+      ],
+      "following": [],
+      "isPrivate": true,
+      "pendingFollowers": []
+    },
+    {
+      "id": "65d0",
+      "firstName": "Witchapon",
+      "lastName": "Kangwanpanitch",
+      "username": "kk",
+      "password": "123",
+      "bio": "Bio lorem",
+      "avatar": "teams_1.png",
+      "createdAt": "2025-04-09T03:16:58.887Z",
+      "followers": [],
+      "following": [
+        "1f46"
+      ],
+      "isPrivate": false
     }
   ],
   "posts": [
@@ -129,10 +173,11 @@
         "#test"
       ],
       "timestamp": "2025-04-08T20:22:04.000Z",
-      "likes": 2,
+      "likes": 3,
       "likedBy": [
         "edd8",
-        "9170"
+        "9170",
+        "2a6a"
       ],
       "isLiked": false,
       "userId": "edd8",
@@ -214,6 +259,50 @@
       "userId": "9170",
       "username": "kk123",
       "avatar": "teams_7.png"
+    },
+    {
+      "id": "7634",
+      "content": "this is private profile",
+      "hashtags": [
+        "#privateprofile"
+      ],
+      "timestamp": "2025-04-09T03:15:43.329Z",
+      "likes": 1,
+      "likedBy": [
+        "2a6a"
+      ],
+      "isLiked": false,
+      "userId": "1f46",
+      "username": "private",
+      "avatar": "teams_7.png"
+    },
+    {
+      "id": "3300",
+      "content": "this is public profile",
+      "hashtags": [
+        "#publicprofile"
+      ],
+      "timestamp": "2025-04-09T03:16:02.764Z",
+      "likes": 0,
+      "likedBy": [],
+      "isLiked": false,
+      "userId": "2a6a",
+      "username": "public",
+      "avatar": "vibrent_16.png"
+    },
+    {
+      "id": "729f",
+      "content": "hello world",
+      "hashtags": [
+        "#helo"
+      ],
+      "timestamp": "2025-04-09T03:31:45.767Z",
+      "likes": 0,
+      "likedBy": [],
+      "isLiked": false,
+      "userId": "2a6a",
+      "username": "public",
+      "avatar": "vibrent_16.png"
     }
   ],
   "comments": [
@@ -662,6 +751,62 @@
       "fromUsername": "kk123",
       "toUsername": "oakk",
       "createdAt": "2025-04-09T03:05:37.913Z",
+      "isRead": false
+    },
+    {
+      "id": "54cb",
+      "type": "followed",
+      "fromUsername": "kk",
+      "toUsername": "oakk",
+      "createdAt": "2025-04-09T03:17:33.453Z",
+      "isRead": false,
+      "postId": null,
+      "commentId": null
+    },
+    {
+      "id": "86f6",
+      "type": "followed",
+      "fromUsername": "kk",
+      "toUsername": "fffffffffffff",
+      "createdAt": "2025-04-09T03:17:39.539Z",
+      "isRead": false,
+      "postId": null,
+      "commentId": null
+    },
+    {
+      "id": "0886",
+      "type": "follow-accept",
+      "fromUsername": "private",
+      "toUsername": "kk",
+      "createdAt": "2025-04-09T03:22:26.603Z",
+      "isRead": false
+    },
+    {
+      "id": "93cb",
+      "type": "follow-accept",
+      "fromUsername": "private",
+      "toUsername": "public",
+      "createdAt": "2025-04-09T03:23:06.739Z",
+      "isRead": false
+    },
+    {
+      "id": "03d3",
+      "type": "liked",
+      "postId": "973b",
+      "fromUsername": "public",
+      "toUsername": "oakk",
+      "commentId": null,
+      "createdAt": "2025-04-09T03:24:22.182Z",
+      "isRead": false
+    },
+    {
+      "id": "7ffa",
+      "type": "liked",
+      "postId": "7634",
+      "fromUsername": "public",
+      "toUsername": "private",
+      "commentId": null,
+      "createdAt": "2025-04-09T03:24:24.311Z",
       "isRead": false
     }
   ],

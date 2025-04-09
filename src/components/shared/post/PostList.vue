@@ -18,6 +18,10 @@ const props = defineProps({
     type: Array,
     required: true,
   },
+  hideInput: {
+    type: Boolean,
+    default: false
+  }
 });
 
 const comment = ref([]);
@@ -82,7 +86,7 @@ const handleLogin = () => {
     <div
       class="max-w-3xl rounded-xl overflow-hidden mt-5 bg-white shadow-lg border border-gray-300"
     >
-      <div class="max-w-180 m-auto bg-white border border-gray-200 p-6">
+      <div v-if="!hideInput" class="max-w-180 m-auto bg-white border border-gray-200 p-6">
         <div class="h-10 w-full flex justify-between items-center">
           <div class="flex justify-center items-center">
             <div class="mr-3">

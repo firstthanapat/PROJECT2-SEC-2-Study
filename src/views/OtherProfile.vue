@@ -94,6 +94,9 @@ const handleFollow = async () => {
       currentUser.following = currentUser.following.filter(id => id !== profileUser.id);
       profileUser.followers = profileUser.followers.filter(id => id !== currentUser.id);
     } else if (followType.value === FOLLOW_ACTION_TYPES.FollowRequest) {
+      if (!profileUser.pendingFollowers) {
+        profileUser.pendingFollowers = [];
+      }
       profileUser.pendingFollowers.push(currentUser.id);
 
       await Fetcher.notification.post({
@@ -107,6 +110,9 @@ const handleFollow = async () => {
         commentId: null
       });
     } else if (followType.value === FOLLOW_ACTION_TYPES.UnfollowRequest) {
+      if (!profileUser.pendingFollowers) {
+        profileUser.pendingFollowers = [];
+      }
       profileUser.pendingFollowers = profileUser.pendingFollowers.filter(id => id !== currentUser.id);
 
       const response = await Fetcher.notification.getByFromUsername(currentUser.username, NOTIFICATION_TYPES.FollowRequest);

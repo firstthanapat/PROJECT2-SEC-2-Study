@@ -119,7 +119,7 @@ const togglePasswordVisibility = () => {
     <!-- User Details -->
     <div v-else-if="user" class="max-w-4xl mx-auto">
       <div class="bg-white/50 backdrop-blur-lg rounded-lg shadow-md border border-white/40 p-6">
-        <Profile :user="user" :isOwner="false" />
+        <Profile :user="user" :isOwner="false" :isAdmin="true" />
         
         <!-- Edit Form -->
         <div v-if="isEditing" class="mt-6 space-y-4">
