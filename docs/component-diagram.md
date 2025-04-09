@@ -1,6 +1,6 @@
 # Component Diagram
 
-## Application Structure
+## Application Structure and Data Flow
 
 ```mermaid
 ---
@@ -9,103 +9,152 @@ config:
   layout: elk
 ---
 flowchart LR
- subgraph Views["Views"]
-        D["HomeView"]
-        C["RouterView"]
-        E["MyProfile"]
-        F["OtherProfile"]
-        G["PostComment"]
-        H["AdminDashboard"]
-        I["AdminUserDetail"]
-        J["AdminReports"]
-  end
- subgraph HomeComponents["HomeComponents"]
-        K["PostList"]
-        L["UserProfileCard"]
-        M["TrendingTopics"]
-        N["LoginCard"]
-        O["FeatureCard"]
-  end
- subgraph ProfileComponents["ProfileComponents"]
-        P["ProfileHeader"]
-        Q["ProfileStats"]
-        R["ProfileActions"]
-  end
- subgraph PostComponents["PostComponents"]
-        S["CommentList"]
-        T["CommentForm"]
-        U["PostActions"]
-  end
- subgraph AdminComponents["AdminComponents"]
-        V["UserManagement"]
-        W["SystemStats"]
-        X["UserDetails"]
-        Y["UserActions"]
-        Z["ReportList"]
-        AA["ReportActions"]
-  end
- subgraph SharedComponents["SharedComponents"]
-        AB["Avatar"]
-        AC["FollowModal"]
-        AD["ReportProfileModal"]
-        AE["Setting"]
-  end
- subgraph Stores["Stores"]
-        AF["AuthDataStore"]
-        AG["PostDataStore"]
-        AH["AdminDataStore"]
-  end
-    A["App"] --> B["Layout"]
-    B --> C
-    C --> D & E & F & G & H & I & J
-    D --> K & L & M & N & O
-    E --> P & Q & R
-    F -.-> E
-    G --> S & T & U
-    H --> V & W
-    I --> X & Y
-    J --> Z & AA
-    L --> AB & AC & AD & AE
-    AF -.-> D & E & F & H
-    AG -.-> D & G
-    AH -.-> H & I & J
-     D:::component
-     C:::component
-     E:::component
-     F:::component
-     G:::component
-     H:::component
-     I:::component
-     J:::component
-     K:::component
-     L:::component
-     M:::component
-     N:::component
-     O:::component
-     P:::component
-     Q:::component
-     R:::component
-     S:::component
-     T:::component
-     U:::component
-     V:::component
-     W:::component
-     X:::component
-     Y:::component
-     Z:::component
-     AA:::component
-     AB:::component
-     AC:::component
-     AD:::component
-     AE:::component
-     AF:::store
-     AG:::store
-     AH:::store
-     A:::component
-     B:::component
+    %% Main Application Flow
+    subgraph App["Application Flow"]
+        direction TB
+        A["App.vue"] --> B["Layout.vue"]
+        B --> C["RouterView"]
+    end
+
+    %% Views and Their Components
+    subgraph Views["Views"]
+        direction TB
+        C --> D["HomeView"]
+        C --> E["MyProfile"]
+        C --> F["OtherProfile"]
+        C --> G["PostComment"]
+        C --> H["AdminDashboard"]
+        C --> I["AdminUserDetail"]
+        C --> J["AdminReports"]
+    end
+
+    %% Home Components
+    subgraph Home["Home Components"]
+        direction TB
+        D --> K["PostList"]
+        D --> L["UserProfileCard"]
+        D --> M["TrendingTopics"]
+        D --> N["LoginCard"]
+        D --> O["FeatureCard"]
+    end
+
+    %% Profile Components
+    subgraph Profile["Profile Components"]
+        direction TB
+        E --> P["Profile.vue"]
+        F --> P
+        P --> Q["EditProfileModal"]
+        P --> R["FollowModal"]
+        P --> S["ReportProfileModal"]
+        P --> T["SelectAvatarModal"]
+    end
+
+    %% Post Components
+    subgraph Post["Post Components"]
+        direction TB
+        G --> U["CommentList"]
+        G --> V["CommentForm"]
+        G --> W["PostActions"]
+    end
+
+    %% Admin Components
+    subgraph Admin["Admin Components"]
+        direction TB
+        H --> X["UserManagement"]
+        H --> Y["SystemStats"]
+        I --> Z["UserDetails"]
+        I --> AA["UserActions"]
+        J --> AB["ReportList"]
+        J --> AC["ReportActions"]
+    end
+
+    %% Stores and Data Flow
+    subgraph Stores["Data Stores"]
+        direction TB
+        AD["AuthDataStore"] -.-> D
+        AD -.-> E
+        AD -.-> F
+        AD -.-> H
+        AE["PostDataStore"] -.-> D
+        AE -.-> G
+        AF["AdminDataStore"] -.-> H
+        AF -.-> I
+        AF -.-> J
+    end
+
+    %% Component Styling
     classDef component fill:#f9f,stroke:#333,stroke-width:2px
     classDef store fill:#bbf,stroke:#333,stroke-width:2px
+    classDef view fill:#ff9,stroke:#333,stroke-width:2px
+
+    class A,B,C component
+    class D,E,F,G,H,I,J view
+    class K,L,M,N,O,P,Q,R,S,T,U,V,W,X,Y,Z,AA,AB,AC component
+    class AD,AE,AF store
 ```
+
+## Component Interactions and Data Flow
+
+### Authentication Flow
+1. `App.vue` → `Layout.vue` → `RouterView`
+2. `AuthDataStore` manages authentication state
+3. `LoginCard` component handles user login
+4. Authentication state flows to all protected views
+
+### Home View Flow
+1. `HomeView` displays:
+   - `PostList`: Shows posts from `PostDataStore`
+   - `UserProfileCard`: Shows user info from `AuthDataStore`
+   - `TrendingTopics`: Shows trending data
+   - `FeatureCard`: Shows featured content
+
+### Profile Flow
+1. `Profile.vue` is shared between `MyProfile` and `OtherProfile`
+2. Profile components:
+   - `EditProfileModal`: Updates user profile
+   - `FollowModal`: Handles follow/unfollow actions
+   - `ReportProfileModal`: Handles profile reporting
+   - `SelectAvatarModal`: Handles avatar selection
+
+### Post and Comment Flow
+1. `PostComment` view:
+   - `CommentList`: Displays comments from `PostDataStore`
+   - `CommentForm`: Adds new comments
+   - `PostActions`: Handles post interactions
+
+### Admin Flow
+1. `AdminDashboard`:
+   - `UserManagement`: Manages users
+   - `SystemStats`: Shows system statistics
+2. `AdminUserDetail`:
+   - `UserDetails`: Shows user information
+   - `UserActions`: Handles user management actions
+3. `AdminReports`:
+   - `ReportList`: Shows reported content
+   - `ReportActions`: Handles report actions
+
+## Data Store Interactions
+
+### AuthDataStore
+- Manages user authentication
+- Provides user data to:
+  - HomeView
+  - MyProfile
+  - OtherProfile
+  - AdminDashboard
+
+### PostDataStore
+- Manages posts and comments
+- Provides data to:
+  - HomeView (posts)
+  - PostComment (comments)
+
+### AdminDataStore
+- Manages admin functionality
+- Provides data to:
+  - AdminDashboard
+  - AdminUserDetail
+  - AdminReports
 
 ## Component Descriptions
 
