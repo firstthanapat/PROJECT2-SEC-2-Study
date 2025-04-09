@@ -1,9 +1,9 @@
 <script setup>
 import { ref, onMounted } from "vue";
 import { useRoute } from "vue-router";
-import { getPostById, getComment, addComment, editComment, deleteComment } from "../../../libs/Fetch.js";
-import CommentModal from "./CommentModal.vue";
-import CommentItem from "./CommentItem.vue";
+import { getPostById, getComment, addComment, editComment, deleteComment } from "@/libs/Fetch.js";
+import CommentModal from "@/components/shared/post/comments/CommentModal.vue";
+import CommentItem from "@/components/shared/post/comments/CommentItem.vue";
 import { useAuthDataStore, useAuthenModalStore } from "@/stores";
 import BackPage from "@/components/shared/BackPage.vue";
 import { NOTIFICATION_TYPES } from "@/constants";

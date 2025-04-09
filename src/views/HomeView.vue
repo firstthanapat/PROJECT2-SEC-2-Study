@@ -1,6 +1,6 @@
 <script setup>
 import { useAuthDataStore } from "@/stores";
-import PostList from "@/components/post/PostList.vue";
+import PostList from "@/components/shared/post/PostList.vue";
 import UserProfileCard from "@/components/profile/Profile.vue";
 import { ref, onMounted, computed } from "vue";
 import TrendingTopics from "@/components/home/TrendingTopics.vue";

@@ -19,16 +19,16 @@ import MobileBottomBar from "./components/layout/MobileBottomBar.vue";
     <div class="flex h-full">
       <!-- Desktop Sidebar (hidden on mobile) -->
       <SideBar
-        class="w-16 shrink-0 hidden md:block"
+        class="w-16 shrink-0 hidden lg:block"
       />
       <div class="flex flex-col flex-grow w-full">
-        <main class="flex-grow pb-16 md:pb-0 md:ml-16">
+        <main class="flex-grow pb-16 lg:pb-0 lg:ml-16">
           <RouterView />
         </main>
       </div>
     </div>
     
     <!-- Mobile Bottom Bar (hidden on desktop) -->
-    <MobileBottomBar class="md:hidden" />
+    <MobileBottomBar class="lg:hidden" />
   </div>
 </template>

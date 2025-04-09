@@ -7,16 +7,20 @@ import {
   PhWarning,
 } from "@phosphor-icons/vue";
 import Avatar from "@/components/shared/Avatar.vue";
-import { ref } from "vue";
+import { ref, onMounted } from "vue";
 import FollowModal from "./FollowModal.vue";
 import ReportProfileModal from "./ReportProfileModal.vue";
 import { FOLLOW_ACTION_TYPES } from "@/constants";
 import { useAuthDataStore } from "@/stores";
 import Setting from "@/components/layout/Setting.vue";
-
+import PostList from "@/components/shared/post/PostList.vue";
+import { Fetcher } from "@/libs";
 const currentTab = ref("posts");
 const showReportModal = ref(false);
 const authDataStore = useAuthDataStore();
+
+const posts = ref([]);
+const liked = ref([]);
 
 const props = defineProps({
   user: {
@@ -68,11 +72,28 @@ const handleReport = (reportData) => {
   }
   showReportModal.value = false;
 };
+
+const fetchPosts = async () => {
+  const response = await Fetcher.post.getByUserId(props.user?.id);
+  const data = await response.json();
+  posts.value = data;
+}
+
+const fetchLiked = async () => {
+  const response = await Fetcher.post.get();
+  const data = await response.json();
+  liked.value = data.filter(post => post.likedBy.includes(props.user?.id));
+}
+
+onMounted(() => {
+  fetchPosts();
+  fetchLiked();
+})
 </script>
 
 <template>
   <div
-    class="flex flex-col gap-4 p-4 lg:items-center md:p-6 lg:p-0"
+    class="flex flex-col gap-4 px-4 lg:items-center md:py-6 md:px-14 lg:p-0"
     v-if="props.user"
   >
     <!-- Profile Header -->
@@ -177,12 +198,6 @@ const handleReport = (reportData) => {
         >
         <a
           class="tab"
-          :class="{ 'tab-active': currentTab === 'saved' }"
-          @click="currentTab = 'saved'"
-          >Saved</a
-        >
-        <a
-          class="tab"
           :class="{ 'tab-active': currentTab === 'liked' }"
           @click="currentTab = 'liked'"
           >Liked</a
@@ -194,6 +209,14 @@ const handleReport = (reportData) => {
         <PhLock class="w-10 h-10 text-gray-500" />
         This profile is private
       </div>
+    </div>
+
+    <div v-if="currentTab === 'posts'" class="flex justify-center">
+      <PostList :posts="posts" />
+    </div>
+
+    <div v-if="currentTab === 'liked'">
+      <PostList :posts="liked" />
     </div>
 
     <!-- Connections Modal -->

@@ -8,7 +8,7 @@
     "build": "vite build",
     "preview": "vite preview",
     "serve": "vue-cli-service serve",
-    "json-server": "json-server --watch ./data/db.json --port 5000"
+    "json-server": "json-server --watch ./data/db.json --port 8000"
 
   },
   "dependencies": {

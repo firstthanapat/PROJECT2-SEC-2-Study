@@ -5,7 +5,7 @@ import { useAuthDataStore, usePostFormModalStore } from "@/stores";
 import { Fetcher } from "@/libs";
 import DraftModal from "./sub-modals/DraftModal.vue";
 import ConfirmModal from "./sub-modals/ConfirmModal.vue";
-
+import Avatar from "@/components/shared/Avatar.vue";
 const isConfirmModalOpen = ref(false);
 const isDraftModalOpen = ref(false);
 
@@ -241,11 +241,7 @@ watch(createPostModalStore, (newVal) => {
         </div>
 
         <div class="flex items-center space-x-2 mb-6">
-          <img
-            :src="`images/avatars/${authStore.user?.avatar}`"
-            alt="Avatar"
-            class="w-10 h-10 rounded-full"
-          />
+          <Avatar :avatar="authStore.user?.avatar" class="w-14 h-14 rounded-full" />
           <p class="w-full h-10 p-2 rounded-md" v-if="authStore.user != null">
             {{ authStore.user.username }}
           </p>

@@ -1,10 +1,8 @@
 import { createRouter, createWebHistory } from 'vue-router'
-import HomeView from '../views/HomeView.vue';
-import PostList from '@/components/post/PostList.vue';
-import Notification from '@/components/layout/tabs/notification/NotificationTab.vue';
+import HomeView from '@/views/HomeView.vue';
 import MyProfile from '@/views/MyProfile.vue';
-import OtherProfile from '../views/OtherProfile.vue';
-import PostComment from '@/components/post/comments/PostComment.vue';
+import OtherProfile from '@/views/OtherProfile.vue';
+import PostComment from '@/views/PostComment.vue';
 import AdminReports from '@/views/AdminReports.vue';
 
 const router = createRouter({
@@ -15,16 +13,6 @@ const router = createRouter({
       name: 'home',
       component: HomeView,
     },
-    {
-      path: '/posts',
-      name: 'postlist',
-      component: PostList,
-    },
-    {
-      path: '/notification',
-      name: 'notification',
-      component: Notification,
-    }, 
     {
       path: '/my-profile',
       name: 'my-profile',

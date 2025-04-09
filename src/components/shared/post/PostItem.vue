@@ -1,21 +1,19 @@
 <script setup>
 import ReportModal from "./ReportModal.vue";
-import { addReport } from "../../libs/Fetch";
+import { addReport } from "@/libs/Fetch";
 import { ref, onMounted } from "vue";
-import { getComment } from "../../libs/Fetch";
-
+import { getComment } from "@/libs/Fetch";
 import { useAuthDataStore, useAuthenModalStore } from "@/stores";
-
 import {
   PhHeart,
   PhChat,
   PhDotsThreeVertical,
   PhWarning,
-  PhBookmarkSimple,
   PhTrash,
   PhPen,
 } from "@phosphor-icons/vue";
-
+import Avatar from "@/components/shared/Avatar.vue";
+import { useRouter } from "vue-router";
 const swithdot = ref(false);
 const authStore = useAuthDataStore();
 const showReportModal = ref(false);
@@ -35,6 +33,7 @@ const authenModalStore = useAuthenModalStore();
 const comment = ref(props.comments);
 const postt = ref(props.post);
 const countComment = ref(0);
+const router = useRouter();
 
 const checkIfUserLiked = (likedBy, userId) => {
   return likedBy.includes(userId);
@@ -127,16 +126,16 @@ const handleLogin = () => {
   <div class="flex flex-col">
     <div class="flex">
       <div class="mr-3">
-        <img
-          :src="`images/avatars/${props.post?.avatar}`"
-          alt="Avatar"
-          class="w-10 h-10 rounded-full"
-        />
+        <router-link :to="{ name: 'otherProfile', params: { id: post.userId } }">
+          <Avatar :avatar="post.avatar"  class="w-16 h-16" />
+        </router-link>
       </div>
       <div class="w-150">
         <div class="flex flex-row justify-between w-full">
           <div class="flex items-center mb-2">
-            <h2 class="font-bold mr-2">{{ post.username }}</h2>
+            <router-link :to="{ name: 'otherProfile', params: { id: post.userId } }" class="mr-2">
+              <h2 class="font-bold">{{ post.username }}</h2>
+            </router-link>
             <p class="text-gray-400">
               {{ formatTime(post.timestamp) }}
             </p>
@@ -159,12 +158,6 @@ const handleLogin = () => {
                 <a class="flex justify-between">
                   <p class="text-sm">Edit</p>
                   <PhPen :size="18" weight="bold" />
-                </a>
-              </li>
-              <li>
-                <a class="text-sm flex justify-between mt-2">
-                  <p>Save</p>
-                  <PhBookmarkSimple :size="18" weight="bold" />
                 </a>
               </li>
               <li class="mt-2">
