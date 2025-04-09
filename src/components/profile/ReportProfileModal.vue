@@ -18,7 +18,7 @@ const props = defineProps({
   }
 });
 
-const emit = defineEmits(['submit']);
+const emit = defineEmits(['submit', 'close']);
 
 const reportTypes = [
   'Inappropriate Content',
@@ -31,6 +31,11 @@ const selectedType = ref('');
 const otherReason = ref('');
 
 const handleSubmit = () => {
+  if (!authStore.user) {
+    emit('close');
+    return;
+  }
+  
   const reportData = {
     userId: props.user.id,
     reporterId: authStore.user.id,
