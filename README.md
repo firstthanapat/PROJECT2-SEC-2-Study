@@ -97,7 +97,7 @@
 <table>
   <tr align='center'>
     <td><img src="/readmeimg/CommentView.png" width="1000px" /></td>
-    <td><img src="/readmeimg/commentedit.png.png" width="1000px" /></td>
+    <td><img src="/readmeimg/commentedit.png" width="1000px" /></td>
     <td>สามารถที่จะเขียน Comment และ reply ได้ และสามารถที่จะ edit หรือ deleteได้ด้วย<td>
   </tr>
 </table>
@@ -153,6 +153,10 @@
     <td>ในหน้า Post จะมีการแสดง Trending คือแสดง Hashtag ที่ปรากฏใน Post และมีการบอกจำนวนด้วย <td>
   </tr>
 </table>
+
+## Component Diagram
+![componentdiagram](/readmeimg/Component.png)
+[Click here for full view](https://miro.com/app/board/uXjVIEjnUhM=/?share_link_id=799609842572)
 
 ## 📂 Project Structure
 
